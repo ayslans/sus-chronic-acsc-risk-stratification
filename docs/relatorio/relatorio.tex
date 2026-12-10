@@ -1,0 +1,340 @@
+% Relatório de resultados — carga de condições crônicas não-mentais no SUS
+% Compilar a partir desta pasta: python gerar_tabelas.py ; pdflatex ; biber ; pdflatex ; pdflatex
+\documentclass[11pt, a4paper, article, oneside, english, brazil]{abntex2}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{xpatch}
+\usepackage[autostyle]{csquotes}
+\usepackage{float}
+\setlrmarginsandblock{2.5cm}{2cm}{*}
+\setulmarginsandblock{2.5cm}{2cm}{*}
+\checkandfixthelayout
+
+% ---------------------------------------------------------------------------
+% Citações pela ABNT NBR 10520:2023 com abntex2 + biblatex-abnt (biber).
+% Indireta: autoria e ano; direta: autoria, ano e página.
+% ---------------------------------------------------------------------------
+\usepackage[style=abnt, backend=biber, language=brazilian, extradate,
+  maxcitenames=3, mincitenames=1, uniquelist=false, uniquename=init]{biblatex}
+\addbibresource{referencias.bib}
+\renewcommand*{\UpperOrSCCite}[1]{#1}
+\DefineBibliographyExtras{brazilian}{\protected\def\bibrangedash{-}}
+\makeatletter
+\xpatchbibmacro{cite}
+  {\setunit{\addcomma}\usebibmacro{cite:extradate}}
+  {\setunit{\compcitedelim}\usebibmacro{cite:labeldate+extradate}}
+  {}{\PackageWarning{biblatex}{Ajuste da macro cite (NBR 10520) nao aplicado}}
+\xpatchbibmacro{textcite}
+  {\setunit{\addcomma}\usebibmacro{cite:extradate}}
+  {\setunit{\compcitedelim}\usebibmacro{cite:labeldate+extradate}}
+  {}{\PackageWarning{biblatex}{Ajuste da macro textcite (NBR 10520) nao aplicado}}
+\makeatother
+
+% símbolos que vêm dos textos das tabelas geradas
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{00F7}{\ensuremath{\div}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\newfloat{quadro}{loq}{Quadro}% ABNT distingue quadro (texto) de tabela (números)
+\graphicspath{{../output/}}
+\input{tabelas/numeros.tex}
+
+\titulo{Carga de condições crônicas não-mentais no SUS: estrutura espacial, previsibilidade e potencial de intervenções digitais focalizadas}
+\tituloestrangeiro{Burden of non-mental chronic conditions in the Brazilian Unified Health System: spatial structure, predictability and the potential of targeted digital interventions}
+\autor{Relatório técnico de resultados}
+\data{Dezembro de 2026}
+\instituicao{Projeto art\_ll\_healthcare}
+
+\hypersetup{pdftitle={Carga de condições crônicas não-mentais no SUS}, colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue}
+
+\begin{document}
+\selectlanguage{brazil}
+\frenchspacing
+
+\maketitle
+
+\begin{resumoumacoluna}
+Este relatório apresenta a linha de base da carga de diabetes mellitus (CID-10 E10--E14), hipertensão (I10--I13,
+I15), insuficiência cardíaca (I50) e doença pulmonar obstrutiva crônica (J44) no Sistema Único de Saúde, entre 2015 e
+2023, para o Ceará e para os 5.570 municípios do Brasil. Foram analisadas \BRinternacoes{} internações SUS
+(R\$~\BRcusto{} bilhões) e \BRobitos{} óbitos de residentes. A carga, padronizada por idade, é espacialmente
+estruturada (índice de Moran $\approx$~\BRmoran{} em todos os anos) e previsível de um ano para o outro ($R^2 \approx
+0{,}68$). Uma rede neural \emph{multilayer perceptron} (MLP) implementada em NumPy empata com a regressão linear e é
+menos estável que ela nas análises de sensibilidade. Em cenários de intervenção digital, priorizar municípios evita
+de 1,4 a 2,6 vezes mais internações que distribuir a mesma cobertura por igual; uma cota por unidade da federação
+custa de 4\% a 8\% dessa eficiência em troca de equidade regional. A amostra passou por \VALtotal{} testes de
+validação (\VALok{} sem ressalvas), incluindo a conferência dos totais com o TabNet/DATASUS, que coincidiram em todas
+as UFs, anos e condições.
+
+\textbf{Palavras-chave}: doenças crônicas; DATASUS; epidemiologia espacial; aprendizado de máquina; saúde digital.
+\end{resumoumacoluna}
+
+% ==========================================================================================================
+\section{Introdução}
+
+As quatro condições estudadas integram a lista brasileira de internações por condições sensíveis à atenção
+primária \parencite{alfradique2009}: são internações que, em boa parte, poderiam ser evitadas por acompanhamento
+ambulatorial efetivo. Isso as torna alvo natural de intervenções digitais de acompanhamento contínuo, como
+telemonitoramento ou agentes conversacionais.
+
+A pergunta do estudo é se essa carga é espacialmente estruturada e previsível no nível municipal e quanto uma
+intervenção digital evitaria se fosse focalizada. O argumento segue uma cadeia em que cada etapa só faz sentido se a
+anterior se confirmar (Quadro~\ref{qua:cadeia}).
+
+\begin{quadro}[htbp]
+\centering
+\caption{Cadeia de hipóteses do estudo}\label{qua:cadeia}
+\small
+\begin{tabular}{p{2.2cm} p{5cm} p{7cm}}
+\toprule
+Etapa & Hipótese & Método \\ \midrule
+1. Medir & Há carga relevante e heterogênea & Taxas brutas (CE); razão observado/esperado padronizada por idade (Brasil) \\
+2. Localizar & A carga não é espacialmente aleatória & Moran global por ano e por região; LISA com correção FDR \\
+3. Prever & O risco em $t+1$ é previsível com dados de $t$ & MLP, persistência e MQO; validação temporal e fora da região \\
+4. Valorar & Focalizar evita mais que distribuir & Backtest em 2023 e projeção para 2024 sob hipóteses de cobertura e efeito \\
+\bottomrule
+\end{tabular}
+\fonte{Elaboração própria (2026).}
+\end{quadro}
+
+% ==========================================================================================================
+\section{Métodos}
+
+\subsection{Dados}
+
+Os microdados do SIH (autorizações de internação reduzidas, grupo RD) e do SIM (declarações de óbito) vêm do
+DATASUS \parencite{datasus2026}, obtidos pelo pacote PySUS \parencite{pysus2026} e gravados em Parquet
+particionado por sistema, UF, ano e mês. A população municipal (estimativas anuais, Censos 2010 e 2022, estrutura
+etária e proporção de idosos) vem do SIDRA \parencite{ibge2026}; a cobertura de planos de assistência médica, dos
+dados abertos da ANS \parencite{ans2026}. As agregações usam DuckDB \parencite{raasveldt2019}.
+
+Decisões de tratamento:
+\begin{itemize}
+\item o ano é o de competência da AIH no SIH e o do óbito no SIM;
+\item cada evento é atribuído ao município de \emph{residência}, inclusive quando ocorreu em outra UF;
+\item AIHs de longa permanência (\texttt{IDENT = 5}) são excluídas, pois repetem a mesma internação a cada competência;
+\item no Distrito Federal, os códigos de região administrativa usados pelo SIH em 2015--2017 (5300xx) foram
+  atribuídos a Brasília (530010);
+\item códigos de município e de CID são mantidos como texto, preservando zeros à esquerda.
+\end{itemize}
+
+\subsection{Padronização por idade e suavização}
+
+No recorte nacional, a razão observado/esperado (O/E) de cada município e ano usa a padronização indireta: o
+esperado é a soma, nas faixas etárias (0--39, 40--49, \ldots, 80+), da taxa nacional do ano multiplicada pela
+população municipal da faixa, estimada com a estrutura etária do Censo 2022. Para estabilizar municípios pequenos, a
+razão é suavizada por Bayes empírico \parencite{marshall1991}. Como o SIH registra apenas o SUS, a internação é
+interpretada como uso de serviço; o óbito, de registro universal, é o desfecho mais próximo da carga de doença.
+
+\subsection{Análise espacial}
+
+A autocorrelação espacial foi medida pelo índice de Moran global \parencite{moran1950} e por indicadores locais
+\parencite{anselin1995}, com matriz de contiguidade \emph{Queen} sobre a malha municipal do IBGE (municípios sem
+vizinho recebem o mais próximo), em PySAL \parencite{rey2007}. A significância dos indicadores locais foi corrigida
+para comparações múltiplas pela taxa de falsas descobertas \parencite{benjamini1995}.
+
+\subsection{Modelagem preditiva}
+
+A unidade de análise é o município-ano $t$, com alvo em $t+1$: a taxa de internação (CE) ou a razão O/E suavizada
+(Brasil) e, na classificação, o pertencimento ao quartil superior do ano. As 16--17 variáveis explicativas incluem a
+carga em $t$ e $t-1$, a defasagem espacial, óbitos, letalidade, custo médio, permanência, perfil etário, composição
+por condição, cobertura de planos, porte e indicadores de tendência e de pandemia. O treino usa alvos até 2021 e o
+teste, 2022--2023.
+
+A MLP (entrada $\to$ 32 ELU $\to$ 16 ELU $\to$ 1) foi implementada exclusivamente em NumPy, com inicialização
+He/Xavier, \emph{mini-batch}, parada antecipada por validação e média de cinco sementes. As referências de
+comparação são a persistência ($\hat{y}_{t+1} = y_t$) e a regressão linear por mínimos quadrados (MQO). No recorte
+nacional, o modelo também foi avaliado treinando em quatro regiões e testando na quinta.
+
+\subsection{Cenários de intervenção}
+
+Supõe-se uma intervenção que cobre uma fração $c \in \{10, 30, 50\}\%$ da população e reduz as internações da
+população coberta com risco relativo $RR \in \{0{,}95;\ 0{,}90;\ 0{,}80\}$. Esse intervalo é conservador diante das
+meta-análises de telemonitoramento na insuficiência cardíaca \parencite{inglis2015}; o efeito é uma hipótese, não
+uma estimativa deste estudo. Compararam-se a alocação uniforme, a priorização pela taxa atual (persistência), pela
+previsão da MLP (ranking nacional ou com cota por UF) e pela taxa realizada (oráculo, teto \emph{ex post}).
+
+% ==========================================================================================================
+\section{Validação da amostra}
+
+A Tabela~\ref{tab:checklist} resume a bateria de validação. Dois problemas encontrados por ela foram corrigidos antes
+das análises: 14.535 registros de AIH de longa permanência que repetiam internações e cerca de 393 mil internações do
+Distrito Federal (2015--2017) sem município de residência válido.
+
+\input{tabelas/validacao_checklist.tex}
+
+A comparação externa com o TabNet \parencite{tabnet2026}, que não passa pelo PySUS, coincidiu exatamente em todas
+as UFs, anos e condições comparáveis (Tabela~\ref{tab:tabnet}). Isso valida, de uma vez, a extração, o espelho de
+dados do PySUS, os filtros de CID e de AIH e a atribuição de residência. Os cerca de cem óbitos por condição que
+constam no SIM com UF conhecida e município ignorado entram nesta comparação, mas não nas análises municipais.
+
+\input{tabelas/validacao_tabnet.tex}
+
+Os pontos de atenção remanescentes são três. Primeiro, 166 municípios foram sinalizados para auditoria de registro,
+121 deles porque um único hospital responde por 80\% ou mais das internações de residentes, com permanência média
+inferior a três dias (Tabela~\ref{tab:auditoria}). Segundo, a MLP é menos estável que a regressão linear nas
+análises de sensibilidade (Tabela~\ref{tab:sensibilidade}). Terceiro, há município-anos com razão O/E bruta acima de
+5, concentrados nos mesmos municípios.
+
+\input{tabelas/validacao_auditoria.tex}
+
+% ==========================================================================================================
+\section{Resultados: Ceará}
+
+No Ceará foram \CEinternacoes{} internações SUS (R\$~\CEcusto{} milhões) e \CEobitos{} óbitos pelas quatro
+condições entre residentes. A insuficiência cardíaca tem a maior taxa de internação e o diabetes é a única condição
+em alta (Tabela~\ref{tab:ce-taxas}). A carga é espacialmente estruturada (Moran $\approx$~\CEmoran{} em todos os
+anos), com um agrupamento de alta internação no extremo sul do estado (Figura~\ref{fig:ce-mapa}).
+
+\input{tabelas/ce_taxas.tex}
+
+\begin{figure}[htbp]
+\centering
+\caption{Ceará: taxa média de internação (2015--2023) e agrupamentos LISA}\label{fig:ce-mapa}
+\includegraphics[width=0.95\textwidth]{figures/fig2_mapa_lisa.png}
+\fonte{Elaboração própria (2026), com dados do DATASUS e do IBGE.}
+\end{figure}
+
+Com apenas 920 observações de treino, as redes isoladas variam muito entre sementes; a média de cinco redes supera
+a regressão linear na previsão da taxa, mas não supera a persistência na classificação de alto risco
+(Tabela~\ref{tab:ce-modelos}).
+
+\input{tabelas/ce_modelos.tex}
+
+% ==========================================================================================================
+\section{Resultados: Brasil}
+
+\subsection{Carga e padrões regionais}
+
+A Tabela~\ref{tab:br-carga} apresenta a carga do período. A insuficiência cardíaca concentra o maior número de
+internações; o diabetes, o maior número de óbitos. As taxas por condição e ano estão na Tabela~\ref{tab:br-taxas}, e
+a queda de 2020--2021 reflete o represamento de atendimentos na pandemia (Figura~\ref{fig:br-tendencia}).
+
+\input{tabelas/br_carga.tex}
+\input{tabelas/br_taxas.tex}
+
+\begin{figure}[htbp]
+\centering
+\caption{Brasil: tendências por condição e razão O/E padronizada por região}\label{fig:br-tendencia}
+\includegraphics[width=\textwidth]{brasil/figures/fig1_tendencia_regioes.png}
+\fonte{Elaboração própria (2026), com dados do DATASUS e do IBGE.}
+\end{figure}
+
+A comparação entre internação e óbito separa acesso de doença (Tabela~\ref{tab:br-regioes}). O Sudeste tem as
+menores razões nos dois desfechos e a maior cobertura de planos, o que indica que parte da internação SUS
+\enquote{baixa} reflete uso de saúde suplementar. O Sul tem excesso nos dois desfechos, que não se explica por
+acesso.
+
+\input{tabelas/br_regioes.tex}
+
+\subsection{Estrutura espacial}
+
+A autocorrelação é positiva e significativa em todos os anos (Tabela~\ref{tab:br-moran}) e não depende da matriz de
+vizinhança (Tabela~\ref{tab:moran-vizinhanca}). Os agrupamentos de alta internação concentram-se no Sul e numa faixa
+entre o Maranhão e o Pará; os de alto óbito, no litoral do Nordeste e no eixo entre São Paulo e o Paraná
+(Figura~\ref{fig:br-mapas}). Com a correção para comparações múltiplas, 82 dos 511 municípios do grupo Alto-Alto de
+internação permanecem significativos; os mapas para publicação devem usar essa versão.
+
+\input{tabelas/br_moran_ano.tex}
+\input{tabelas/validacao_moran_vizinhancas.tex}
+
+\begin{figure}[htbp]
+\centering
+\caption{Brasil: razão O/E suavizada (2015--2023) e agrupamentos LISA, internação e óbito}\label{fig:br-mapas}
+\includegraphics[width=0.92\textwidth]{brasil/figures/fig2_mapas_lisa.png}
+\fonte{Elaboração própria (2026), com dados do DATASUS e do IBGE.}
+\end{figure}
+
+\subsection{Previsibilidade}
+
+O risco do ano seguinte é bem previsível (Tabela~\ref{tab:br-regressao} e Figura~\ref{fig:br-regressao}). A regressão
+linear e a média de cinco MLPs empatam: o intervalo de confiança da diferença inclui zero
+(Tabela~\ref{tab:bootstrap}). Treinado em quatro regiões, o modelo mantém desempenho na quinta
+(Tabela~\ref{tab:br-loro}). Na classificação do quartil superior, a MLP supera a persistência por pouco
+(Tabela~\ref{tab:br-classificacao}), com boa calibração, e mantém AUC superior em diferentes limiares
+(Tabela~\ref{tab:limiar}). As análises de sensibilidade mostram, porém, que a MLP é menos estável que a regressão
+linear (Tabela~\ref{tab:sensibilidade}): a relação entre as variáveis é essencialmente linear, e a regressão linear
+deve ser o modelo de referência.
+
+\input{tabelas/br_regressao.tex}
+\input{tabelas/validacao_bootstrap.tex}
+\input{tabelas/br_fora_regiao.tex}
+
+\begin{figure}[htbp]
+\centering
+\caption{Brasil: curva de perda da MLP e valores previstos contra observados no teste}\label{fig:br-regressao}
+\includegraphics[width=\textwidth]{brasil/figures/fig3_mlp_regressao.png}
+\fonte{Elaboração própria (2026).}
+\end{figure}
+
+\input{tabelas/br_classificacao.tex}
+\input{tabelas/validacao_limiar.tex}
+\input{tabelas/validacao_sensibilidade.tex}
+
+\subsection{Cenários de focalização}
+
+Com a mesma cobertura, priorizar municípios evita muito mais internações que a alocação uniforme e chega perto do
+teto teórico (Tabela~\ref{tab:br-focalizacao}); com 30\% de cobertura, a razão entre as duas estratégias tem intervalo
+de confiança de 1,64 a 1,74 (Tabela~\ref{tab:bootstrap}) e não depende do efeito assumido. A MLP e a persistência
+ficam próximas: o ganho vem de priorizar pelo território, não do modelo. Sem cota, a cobertura se concentra no Sul
+e no Nordeste (Tabela~\ref{tab:br-equidade} e Figura~\ref{fig:br-cenarios}). A Tabela~\ref{tab:br-projecao} projeta
+o impacto para 2024.
+
+\input{tabelas/br_focalizacao.tex}
+\input{tabelas/br_equidade.tex}
+
+\begin{figure}[htbp]
+\centering
+\caption{Brasil: internações evitadas por estratégia e cobertura por região}\label{fig:br-cenarios}
+\includegraphics[width=\textwidth]{brasil/figures/fig5_cenarios_equidade.png}
+\fonte{Elaboração própria (2026).}
+\end{figure}
+
+\input{tabelas/br_projecao.tex}
+
+% ==========================================================================================================
+\section{Discussão}
+
+A carga das quatro condições é estruturada no território e persistente no tempo, mesmo após padronização por
+idade, suavização e correção para comparações múltiplas. Essa persistência é o que torna o risco previsível e a
+focalização vantajosa; ao mesmo tempo, explica por que regras simples, como manter a prioridade dos municípios de
+maior taxa atual, alcançam resultados próximos aos da MLP. A contribuição de modelos não lineares, com as variáveis
+disponíveis, é robustez de ranqueamento em alguns recortes, e não ganho de acurácia.
+
+A internação SUS não deve ser lida isoladamente como medida de doença. O contraste entre o Sudeste, com baixa
+internação e alta cobertura de planos, e o Sul, com excesso nos dois desfechos, mostra que o acesso e a oferta
+moldam o indicador.
+
+\subsection{Limitações}
+
+\begin{itemize}
+\item A cobertura de planos é um retrato atual, aplicado como constante no período.
+\item O Bayes empírico é global, e não espacial.
+\item O efeito das intervenções é assumido; a referência citada trata da insuficiência cardíaca e tende a superestimar
+  o efeito para as demais condições.
+\item Os 166 municípios sinalizados podem conter erros de registro; os resultados sem eles estão na
+  Tabela~\ref{tab:sensibilidade}.
+\item A DPOC do SIH não pôde ser conferida no TabNet.
+\end{itemize}
+
+\section{Conclusão}
+
+O estudo oferece uma linha de base reprodutível e validada da carga de condições crônicas não-mentais no SUS, com
+evidência de estrutura espacial, de previsibilidade e de ganho substancial da focalização territorial de
+intervenções digitais. Os próximos passos são a suavização espacial (modelos BYM), a inclusão da cobertura da
+atenção primária, a análise por condição e a avaliação causal quando houver implantação real.
+
+\printbibliography[title={Referências}]
+
+\end{document}

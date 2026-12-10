@@ -1,0 +1,942 @@
+\documentclass{ieeeaccess}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{url}
+\usepackage{bm}
+\makeatletter
+\AtBeginDocument{\DeclareMathVersion{bold}
+\SetSymbolFont{operators}{bold}{T1}{times}{b}{n}
+\SetSymbolFont{NewLetters}{bold}{T1}{times}{b}{it}
+\SetMathAlphabet{\mathrm}{bold}{T1}{times}{b}{n}
+\SetMathAlphabet{\mathit}{bold}{T1}{times}{b}{it}
+\SetMathAlphabet{\mathbf}{bold}{T1}{times}{b}{n}
+\SetMathAlphabet{\mathtt}{bold}{OT1}{pcr}{b}{n}
+\SetSymbolFont{symbols}{bold}{OMS}{cmsy}{b}{n}
+\renewcommand\boldmath{\@nomath\boldmath\mathversion{bold}}}
+\makeatother
+
+% Uniform table spacing
+\renewcommand{\arraystretch}{1.08}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{0pt}
+
+% Author-supplied information still missing is marked with \insertdata{...}
+\newcommand{\insertdata}[1]{\textbf{[INSERIR DADO: #1]}}
+
+\begin{document}
+\history{Date of publication xxxx 00, 0000, date of current version xxxx 00, 0000.}
+\doi{10.1109/ACCESS.2026.0000000}
+
+\title{Spatially Structured and Predictable: Municipal Risk Stratification of Chronic Ambulatory Care-Sensitive Conditions in Brazil for Targeting Digital Care}
+
+\author{\uppercase{\insertdata{First Author full name}}\authorrefmark{1},
+\uppercase{\insertdata{Second Author full name}}\authorrefmark{2}, AND
+\uppercase{\insertdata{Third Author full name}}\authorrefmark{1}}
+
+\address[1]{\insertdata{Department, Institution, City, State, Country} (e-mail: \insertdata{e-mail})}
+\address[2]{\insertdata{Department, Institution, City, State, Country} (e-mail: \insertdata{e-mail})}
+\tfootnote{\insertdata{Funding statement, e.g., ``This work was supported in part by ... under Grant ...''; write ``This work did not receive external funding'' if applicable.}}
+
+\markboth
+{\insertdata{Surname} \headeretal: Municipal Risk Stratification of Chronic Ambulatory Care-Sensitive Conditions in Brazil}
+{\insertdata{Surname} \headeretal: Municipal Risk Stratification of Chronic Ambulatory Care-Sensitive Conditions in Brazil}
+
+\corresp{Corresponding author: \insertdata{Name} (e-mail: \insertdata{e-mail}).}
+
+\begin{abstract}
+Chronic conditions that timely primary care can control still generate millions of public hospital admissions in Brazil, and digital monitoring programmes cannot be deployed everywhere at once. This study asks whether the municipal burden of heart failure, diabetes, hypertension and chronic obstructive pulmonary disease is spatially structured and predictable one year ahead, and how much prioritised deployment would avert. Public microdata for all 5,570 municipalities from 2015 to 2023 covered 4,339,630 public admissions and 1,750,573 deaths and reproduced the official totals exactly. Admissions were expressed as age-standardised, empirical Bayes-smoothed observed-to-expected ratios, and spatial autocorrelation was tested with false discovery rate control. Persistence, ordinary least squares and a multilayer perceptron ensemble were compared under temporal and leave-one-region-out validation, and a 2023 backtest compared seven allocation strategies. Burden was spatially clustered in every year (mean Moran's index 0.295, permutation p at most 0.001), and 82 high-high municipalities survived correction. Ordinary least squares improved the coefficient of determination over persistence by 0.049 (95\% confidence interval 0.033 to 0.067), reaching 0.683, and the ensemble (0.678) did not differ from it. Both identified top-quartile municipalities with an area under the curve of about 0.93, against 0.918 for persistence. At 30\% population coverage, ranking by least squares averted 1.71 times more admissions than uniform allocation, but no more than ranking by the current crude rate (difference 0.2\%, interval $-0.2$\% to 0.6\%); excluding 166 municipalities flagged for audit lowered the ratio to 1.65. In this setting, the benefit appears to depend on prioritisation rather than on model choice.
+\end{abstract}
+
+\begin{keywords}
+Ambulatory care-sensitive conditions, health equity, machine learning, risk stratification, spatial autocorrelation, telemonitoring.
+\end{keywords}
+
+\titlepgskip=-21pt
+
+\maketitle
+
+%=====================================================================
+\section{Introduction}
+\label{sec:introduction}
+\PARstart{B}{razil's} Unified Health System (Sistema \'Unico de Sa\'ude, SUS) provides universal, tax-funded care to a population of more than 200 million people \cite{ibge} spread over 5,570 municipalities with marked regional and social inequalities; health has been a constitutional right and a duty of the state since 1988 \cite{padilha2025}. Chronic non-communicable diseases weigh heavily on this system: across Brazilian states, income inequality is associated with higher diabetes morbidity \cite{gaspar2021}, and older adults with multimorbidity are more than twice as likely to be hospitalised as those without it \cite{shi2021}. A subset of these conditions is classified as ambulatory care-sensitive: for them, timely and effective primary care can reduce the likelihood of hospital admission, so their admission rates have been used as an indicator of primary care performance since the work of Billings \emph{et al.} \cite{billings1993}. Brazil adopted its own list in 2009 \cite{alfradique2009}; between 2000 and 2022, these conditions accounted for 56.3 million admissions, 20.8\% of all SUS admissions, with a declining rate that stagnated between 2015 and 2019 \cite{oliveira2026}. A systematic review found an inverse association between primary care accessibility and avoidable admissions in most of the 51 studies analysed \cite{rosano2013}.
+
+The scale of the problem remains large. Between 2015 and 2023, residents of Brazilian municipalities had 4,339,630 SUS admissions with heart failure (HF), diabetes mellitus (DM), hypertension or chronic obstructive pulmonary disease (COPD) as principal diagnosis, at a reimbursed cost of BRL 5.34 billion, and 1,750,573 deaths had one of these conditions as underlying cause (Section~\ref{sec:results}). Fig.~\ref{fig:burden} shows that heart failure dominates admissions, that admission rates fell sharply in the pandemic years of 2020 and 2021, and that age-standardised admission ratios differ persistently between regions: the South stayed above the national expectation throughout the period, whereas the Southeast stayed below it.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_burden.pdf}
+\caption{\textbf{Burden of chronic ambulatory care-sensitive conditions in Brazil, 2015--2023.} (a) Crude SUS admission rate by condition. (b) Age-standardised observed-to-expected (O/E) admission ratio by region; dashed line: national expectation. Grey band: pandemic years. Heart failure dominates admissions, and regional differences persist after age standardisation.}
+\label{fig:burden}
+\end{figure*}
+
+Digital and remote interventions are one response to this burden. For heart failure, a meta-analysis of 92 studies with 36,549 patients found that home telemonitoring reduced first heart failure hospitalisation by 19\% and total heart failure hospitalisations by 15\% \cite{scholte2023}. The TIM-HF2 trial reported fewer days lost to unplanned cardiovascular admissions or death with remote patient management \cite{koehler2018}, an effect that a pre-specified analysis found across the ejection fraction spectrum \cite{kerwagen2023}. Such programmes require staff, devices and connectivity, so a health system that adopts them must decide where to start. That decision is usually informed by current admission rates or by administrative boundaries, and both approaches have weaknesses. Crude municipal rates are dominated by sampling noise in small municipalities and confounded by age structure; uniform or per-capita allocation ignores the concentration of risk; and a purely national ranking may concentrate coverage in a few regions.
+
+Three questions therefore remain open for the Brazilian SUS. First, is the age-standardised municipal burden of chronic ambulatory care-sensitive conditions spatially structured, or does it behave as independent noise across neighbouring municipalities? Second, can next-year municipal risk be predicted from data already available in routine information systems, and does a nonlinear model add value over simple baselines? Third, how many admissions would a prioritised deployment of a digital intervention avert compared with uniform coverage, and at what cost in regional equity?
+
+This article addresses the three questions with a nationwide, fully public and reproducible pipeline. Its contributions are as follows:
+\begin{enumerate}
+\item A validated municipal panel for 2015--2023 that reproduces the official DATASUS totals exactly and documents 28 data quality checks, including the removal of duplicated long-stay records and the correction of residence codes.
+\item Evidence that the age-standardised burden is spatially structured in every year and within every region, with clusters that survive false discovery rate correction and alternative neighbourhood definitions.
+\item A leakage-controlled comparison of persistence, ordinary least squares (OLS) and a multilayer perceptron (MLP) ensemble under temporal and leave-one-region-out validation, which indicates that the relationship between current indicators and next-year risk is close to linear and that OLS is a competitive reference model.
+\item A counterfactual backtest that quantifies the averted admissions of seven allocation strategies against the current-rate rule that managers already use, with and without municipalities flagged for audit, and makes the trade-off between efficiency and regional equity explicit.
+\end{enumerate}
+
+The remainder of the article is organised as follows. Section~\ref{sec:related} reviews related work. Section~\ref{sec:methods} describes the data, the measurement, the models and the validation protocol. Section~\ref{sec:results} reports the results, Section~\ref{sec:discussion} discusses them, and Section~\ref{sec:conclusion} concludes.
+
+%=====================================================================
+\section{Literature Review}
+\label{sec:related}
+
+\subsection{Data Infrastructure for Ambulatory Care-Sensitive Conditions in Brazil}
+The SUS Hospital Information System (SIH) records every publicly reimbursed admission, including principal diagnosis, age, municipality of residence, in-hospital death, length of stay and reimbursed value, and the Mortality Information System (SIM) records every death certificate with its underlying cause \cite{datasus}. Both are released as public microdata by DATASUS and summarised in the TabNet portal \cite{tabnet}. The Brazilian list of ambulatory care-sensitive conditions groups International Classification of Diseases, 10th revision (ICD-10) codes into 20 diagnostic groups; in 2006 these groups represented 28.3\% of SUS admissions, and congestive heart failure was among the three most frequent \cite{alfradique2009}. A national series for 2000--2022 shows that these admissions fell in most states and regions, dropped in 2020 and 2021 and rose again in 2022 \cite{oliveira2026}, a pandemic pattern also visible in the present data (Fig.~\ref{fig:burden}). Open-source tools now automate the classification of admissions according to this list \cite{nedel2019} and the download of the raw files \cite{pysus}, which lowers the cost of nationwide analyses.
+
+\subsection{Limitations of Current Primary Care Interventions}
+The Family Health Programme, later the Family Health Strategy (FHS), is the main vehicle of primary care expansion in Brazil. Ecological panel studies associated its expansion with faster declines in admissions for ambulatory care-sensitive chronic diseases between 1999 and 2007, with chronic disease admission rates 13\% lower in municipalities with high enrolment \cite{macinko2010} and greater declines in states with higher coverage \cite{dourado2011}. Similar associations were reported for Belo Horizonte, where sensitive admissions fell by 17.9\% between 2003 and 2006 \cite{mendonca2012}, and for mortality from heart and cerebrovascular diseases in 1,622 municipalities \cite{rasella2014}. Standardised rates of sensitive admissions fell by 45\% between 2001 and 2016 \cite{pinto2018}.
+
+More recent studies extend and qualify this evidence. In 143 municipalities of Par\'a, in the Brazilian Amazon, a 40\% increase in FHS coverage between 2008 and 2017 was associated with a 22\% reduction in preventable hospitalisations \cite{carneiro2021}. In a cohort of 1.2 million adults in Rio de Janeiro, each additional FHS consultation was associated with a 3\% lower rate of ambulatory care-sensitive admissions \cite{hone2022}. Across 3,500 municipalities, sensitive admission rates fell by about 2\% per year for every ten-point increase in a national primary care quality score, whereas each additional bed per 1,000 inhabitants was associated with rates about 6.4\% higher \cite{santos2023}. The net monetary benefit of the FHS was positive on average but varied with the intensity of coverage \cite{ferreira2023}.
+
+The evidence is not uniform. A first-difference analysis of 5,506 municipalities between 2000 and 2014 found that FHS expansion was not significantly associated with a reduction in admissions for any of the 19 conditions of the list \cite{dasilva2017}, and a cohort in Porto Alegre found that higher primary care quality did not predict fewer avoidable admissions, whereas age, schooling and ethnicity did \cite{goncalves2016}. In 5,411 municipalities, two indicators of primary care quality showed significant associations with only four of 24 hospitalisation and mortality outcomes \cite{mrejen2021}. Interventions that reduced sensitive admissions elsewhere typically combined a primary care physician with care management and coordination across professional groups \cite{duminy2022}. Taken together, these studies suggest that admissions for these conditions depend partly on social determinants that primary care coverage alone may not change, and that their reduction may require complementary interventions directed at the people and places with the highest residual risk.
+
+Remote monitoring is one such complementary intervention, and its evidence base is strongest for heart failure. A meta-analysis by Scholte \emph{et al.} pooled 65 non-invasive and 27 invasive home telemonitoring studies with 36,549 patients: telemonitoring reduced all-cause mortality (odds ratio 0.84), first heart failure hospitalisation (odds ratio 0.81) and total heart failure hospitalisations (incidence rate ratio 0.85), although the telemonitoring methods remained diverse \cite{scholte2023}. In the TIM-HF2 trial, with 1,538 patients in the full analysis set, remote patient management reduced the percentage of days lost to unplanned cardiovascular admissions or death from 6.64\% to 4.88\% and all-cause mortality (hazard ratio 0.70) \cite{koehler2018}; the point estimates favoured the intervention in all ejection fraction subgroups, with incidence rate ratios from 0.72 to 0.93 \cite{kerwagen2023}. These trials indicate that remote programmes can reduce condition-specific admissions in selected heart failure populations, but they do not indicate which municipalities of a country should receive a programme first. The trials select eligible patients; a health system must first select places, and that selection is the problem addressed here.
+
+\subsection{Computational Models Applied to Small-Area Health Data}
+Two methodological traditions are relevant. The first is disease mapping. Crude ratios in small areas are unstable, and empirical Bayes estimators shrink them towards a common mean in proportion to their variance \cite{marshall1991}; recent proposals combine this stabilisation with spatial interpolation \cite{hsu2023}. Fully Bayesian models, such as the Besag--York--Molli\'e model and its scaled reparameterisation, add spatially structured random effects \cite{besag1991}, \cite{riebler2016}, \cite{macnab2022}. In Paran\'a State, a Bayesian spatiotemporal model of admissions for cardiovascular diseases sensitive to primary care found standardised hospitalisation ratios above two in nearly half of small and medium-sized municipalities but in no large one \cite{bonfim2024}, which illustrates why small-area instability must be handled explicitly. Spatial dependence is usually tested with Moran's index \cite{moran1950}, \cite{westerholt2023}, its population-adjusted variants \cite{assuncao1999} and local indicators of spatial association (LISA) \cite{anselin1995}, implemented in open libraries such as PySAL \cite{rey2022}. In the graph signal processing view, a municipal indicator is a signal on the vertices of an adjacency graph, and its smoothness with respect to that graph is a quadratic form of the graph operator \cite{shuman2013}, \cite{ortega2018}, \cite{leus2023}; Moran's index is one such normalised quadratic form. This view connects disease mapping with signal processing tools for filtering, sampling and prediction on irregular domains, and it makes explicit that a spatial lag (the mean of the neighbours) is a graph filter applied to the municipal signal. The present study uses the simplest such filter as a predictor and leaves richer graph models for future work.
+
+The second tradition is predictive modelling of tabular data. For medium-sized tabular datasets, tree ensembles often outperform deep networks \cite{grinsztajn2022}, whereas carefully regularised simple MLPs can be competitive \cite{kadra2021}. Ensembles of independently initialised networks reduce variance and improve calibration \cite{lakshminarayanan2017}. Reporting guidelines for prediction models in health, now harmonised for regression and machine learning in TRIPOD+AI, require a transparent description of predictors, outcome, validation and performance measures \cite{collins2024}.
+
+\subsection{Methodological Gaps in the Literature}
+The studies above leave four gaps. First, the Brazilian literature on ambulatory care-sensitive conditions is mostly explanatory: it estimates associations between coverage and admission rates, but it does not evaluate whether future municipal risk can be predicted out of sample. Second, local cluster maps of these admissions are often reported without correction for multiple testing, although uncorrected LISA maps are known to produce false clusters \cite{castro2006}. Third, machine learning studies in health often report random cross-validation on panel or spatial data, which leaks information across time and space and overstates performance \cite{roberts2017}; the appropriate validation design depends on how the training data are distributed relative to the prediction domain \cite{linnenbrink2026}. Fourth, prioritisation algorithms can reproduce inequities when the target variable reflects access to care rather than need. Obermeyer \emph{et al.} showed that a widely used commercial algorithm, which predicted health care costs instead of illness, assigned the same risk score to Black patients who were considerably sicker than White patients; correcting the disparity would raise the share of Black patients selected for additional care from 17.7\% to 46.5\% \cite{obermeyer2019}. Guiding principles for health care algorithms now ask that equity be considered across the whole algorithm life cycle, from problem formulation to monitoring \cite{chin2023}. Public admission rates are a comparable proxy, because they depend on the use of private health plans and on the supply of public beds as well as on disease. Studies that rank areas by such rates seldom report how the ranking distributes coverage across regions.
+
+\subsection{Research Gap and Proposed Solution}
+No study, to our knowledge, has combined a validated nationwide panel of chronic ambulatory care-sensitive conditions, spatial inference with multiple-testing control, out-of-sample prediction under temporal and spatial validation, and an explicit evaluation of allocation strategies with their regional equity consequences. This article addresses that combination. Its scope is the prioritisation of municipalities for a generic digital or remote monitoring programme. It does not estimate the causal effect of any intervention: the effect sizes in the allocation scenarios are assumptions informed by the trials and meta-analyses cited above, and the results quantify the value of targeting under those assumptions.
+
+%=====================================================================
+\section{Methodology}
+\label{sec:methods}
+The study follows the hypothesis chain in Fig.~\ref{fig:pipeline}. Each step is meaningful only if the previous one holds: the burden must be relevant and heterogeneous (measure), spatially non-random (locate), predictable from data available at the time of decision (predict), and only then is the value of prioritisation assessed (value). The prediction component is reported following the TRIPOD+AI statement \cite{collins2024}.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_pipeline.pdf}
+\caption{\textbf{Methodological pipeline.} Public microdata are validated, age-standardised and smoothed, analysed for spatial structure, used to predict next-year risk under temporal and leave-one-region-out (LORO) validation, and used to compare allocation strategies in a 2023 backtest.}
+\label{fig:pipeline}
+\end{figure*}
+
+Table~\ref{tab:notation} lists the main notation.
+
+\begin{table}[!t]
+\caption{\textbf{Main Notation}}
+\label{tab:notation}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lp{62mm}@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$m$, $t$, $a$ & Municipality, year and age band \\
+$O_{m,t}$, $E_{m,t}$ & Observed and age-expected admissions \\
+$R_{m,t}$ & Crude observed-to-expected ratio, $O_{m,t}/E_{m,t}$ \\
+$\hat{\theta}_{m,t}$ & Empirical Bayes-smoothed ratio (regression target at $t{+}1$) \\
+$P_{m,t}$, $s_{m,a}$ & Population and 2022 Census share of age band $a$ \\
+$r_{a,t}$ & National admission rate in age band $a$ and year $t$ \\
+$\mathbf{W}$ & Row-standardised Queen adjacency matrix \\
+$I$, $I_m$ & Global and local Moran statistics \\
+$c$, $\rho$ & Covered population fraction and assumed relative risk \\
+$f_m(c)$ & Covered fraction of municipality $m$ \\
+$A(c,\rho)$ & Averted admissions of an allocation strategy \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Data Description}
+The unit of analysis is the municipality-year. The study covers all 27 federative units, all 5,570 municipalities and the years 2015--2023. Table~\ref{tab:sources} lists the sources.
+
+\begin{table}[!t]
+\caption{\textbf{Data Sources}}
+\label{tab:sources}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{22mm}p{57mm}@{}}
+\toprule
+Source & Content used \\
+\midrule
+SIH-RD \cite{datasus} & SUS admissions: principal diagnosis, age, municipality of residence, in-hospital death, reimbursed value, length of stay \\
+SIM-DO \cite{datasus} & Deaths: underlying cause, age, municipality of residence \\
+IBGE SIDRA \cite{ibge} & Municipal population (estimates and 2022 Census; 2023 interpolated) and 2022 Census age structure \\
+IBGE meshes \cite{ibge} & Municipal polygons, names, federative unit and region \\
+ANS PDA-047 \cite{ans} & Private health plan beneficiaries by municipality (current snapshot) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Conditions}
+Four chronic, non-mental conditions of the Brazilian list were selected because they are the target population of the remote monitoring programmes discussed in Section~\ref{sec:introduction}: diabetes (ICD-10 E10--E14), heart failure (I50), hypertension (I10--I13, I15) and COPD (J44). An admission was counted when its principal diagnosis belonged to these codes, and a death when its underlying cause did.
+
+\subsubsection{Outcome}
+The regression target is the empirical Bayes-smoothed, age-standardised admission observed-to-expected ratio of municipality $m$ in year $t{+}1$ (Section~\ref{sec:std}). The classification target is a binary indicator of whether that ratio lies in the top quartile of the national distribution of year $t{+}1$, which defines high-risk municipalities. By construction, 25\% of municipality-years are positive; in the test set, 2,786 of 11,140 (25.0\%) were positive, so no class rebalancing was needed.
+
+\subsubsection{Predictors}
+Seventeen predictors, all measured in year $t$ or earlier, were used: (1) smoothed admission ratio in $t$; (2) smoothed admission ratio in $t{-}1$; (3) spatial lag of the admission ratio (mean of neighbours); (4) smoothed death ratio; (5) crude admission rate (per 10,000 inhabitants); (6) in-hospital case fatality (proportion); (7) mean reimbursed value per admission (BRL); (8) mean length of stay (days); (9) share of the population aged 60 years or more (\%); (10) private health plan coverage (proportion); (11)--(14) share of admissions due to diabetes, hypertension, heart failure and COPD; (15) logarithm of the population; (16) linear time trend; and (17) an indicator of whether the target year is a pandemic year (2020 or 2021). Region indicators were deliberately excluded so that models could be evaluated in regions absent from training.
+
+\subsection{Data Preprocessing}
+\subsubsection{Data cleaning}
+Raw files were aggregated with DuckDB \cite{raasveldt2019} by municipality of residence, year, condition and age band. All DATASUS columns were read as text to preserve leading zeros in municipality and ICD codes. Five decisions were made:
+\begin{itemize}
+\item \emph{Year}: the billing period of the admission authorisation (AIH) in SIH, which avoids losing December admissions processed in the following year, and the year of death in SIM.
+\item \emph{Residence}: all files of all federative units were read together, so every event was counted in the municipality of residence even when it occurred in another unit.
+\item \emph{Duplicates}: long-stay AIH records (identification type 5) repeat the same admission at every billing period; 14,535 of 4,356,940 matching records were removed.
+\item \emph{Federal District}: between 2015 and 2017, SIH recorded residence in the Federal District by administrative region; these codes were mapped to Bras\'ilia, which recovered 393 thousand admission records that would otherwise have had no municipality.
+\item \emph{Age}: SIH and SIM age codes were converted to years; children under one year were assigned age zero.
+\end{itemize}
+
+\subsubsection{Encoding}
+All predictors are numeric. Categorical information (condition and age band) enters through the standardisation and the condition shares; no one-hot encoding was required.
+
+\subsubsection{Scaling}
+Predictors were standardised to zero mean and unit variance with a scaler fitted on the training partition only and then applied, unchanged, to the validation and test partitions, so that no statistic of the test years influenced training.
+
+\subsection{Age Standardisation and Smoothing}
+\label{sec:std}
+Let $O_{m,t}$ be the observed number of admissions of residents of municipality $m$ in year $t$ with known age. The expected number under the national age-specific rates is
+\begin{equation}
+E_{m,t}=\sum_{a\in\mathcal{A}} r_{a,t}\, P_{m,t}\, s_{m,a},\qquad r_{a,t}=\frac{\sum_{m} O_{m,t,a}}{\sum_{m} P_{m,t}\, s_{m,a}},
+\label{eq:expected}
+\end{equation}
+where $\mathcal{A}$ is the set of age bands (0--39, 40--49, 50--59, 60--69, 70--79 and 80 years or more), $r_{a,t}$ is the national admission rate in band $a$ and year $t$, $P_{m,t}$ is the population of $m$ in year $t$, $s_{m,a}$ is the share of band $a$ in the 2022 Census population of $m$, and $O_{m,t,a}$ is the observed count in band $a$. The indirectly standardised ratio is $R_{m,t}=O_{m,t}/E_{m,t}$; values above one indicate more admissions than expected from the age structure. Deaths were treated in the same way.
+
+About 1,200 municipalities have fewer than 5,000 inhabitants, so $R_{m,t}$ is noisy. Following Marshall \cite{marshall1991}, each year's ratios were shrunk with the global empirical Bayes estimator
+\begin{equation}
+\hat{\theta}_{m,t}=\bar{\theta}_t+\frac{s_t^2}{s_t^2+\bar{\theta}_t/E_{m,t}}\left(R_{m,t}-\bar{\theta}_t\right),
+\label{eq:eb}
+\end{equation}
+where $\bar{\theta}_t=\sum_m O_{m,t}/\sum_m E_{m,t}$ is the national mean ratio, $s_t^2$ is the method-of-moments estimate of the between-municipality variance of the true ratios, and $\bar{\theta}_t/E_{m,t}$ is the Poisson sampling variance of $R_{m,t}$. Large municipalities keep almost their raw ratio, whereas small ones are pulled towards the mean.
+
+\subsection{Spatial Structure}
+Municipalities were linked by Queen contiguity on the IBGE meshes; municipalities without contiguous neighbours were linked to their nearest neighbour ($k=1$). Let $\mathbf{W}$ be the row-standardised adjacency matrix and $\mathbf{z}$ the vector of centred smoothed ratios. Moran's index is
+\begin{equation}
+I=\frac{n}{S_0}\,\frac{\mathbf{z}^{\top}\mathbf{W}\mathbf{z}}{\mathbf{z}^{\top}\mathbf{z}},
+\label{eq:moran}
+\end{equation}
+where $n$ is the number of municipalities and $S_0$ is the sum of the weights ($S_0=n$ after row standardisation). Equation \eqref{eq:moran} is a normalised quadratic form of a graph signal \cite{shuman2013}: it is positive when neighbouring municipalities have similar deviations from the mean. Significance was assessed with 999 random permutations of $\mathbf{z}$. The index was computed for each year, for the period mean and within each region.
+
+Local clusters were identified with the local Moran statistic $I_m=z_m\sum_{j}w_{mj}z_j$ \cite{anselin1995} on the period ratio, with 999 conditional permutations. Municipalities were classified as high-high, low-low, high-low or low-high when the pseudo $p$-value was below 0.05. Because 5,570 dependent tests are performed, the Benjamini--Hochberg false discovery rate (FDR) procedure \cite{benjamini1995}, recommended for LISA \cite{castro2006}, was also applied. Robustness to the neighbourhood definition was assessed with Rook contiguity and $k$-nearest neighbours with $k=5$ and $k=8$.
+
+\subsection{Selection of Models}
+The models are presented in increasing order of complexity.
+
+\subsubsection{Persistence}
+The persistence baseline predicts $\hat{y}_{m,t+1}=\hat{\theta}_{m,t}$. It is the rule that a manager would apply when ranking municipalities by their current ratio, and any useful model must beat it.
+
+\subsubsection{Ordinary least squares}
+OLS regresses the target on the 17 standardised predictors with an intercept, solved in closed form in NumPy. It is interpretable, has no hyperparameters and is a strong reference when the relationship is close to linear. For the top-quartile classification, its counterpart is a logistic regression on the same standardised predictors, fitted by iteratively reweighted least squares with a negligible ridge penalty ($10^{-4}$); its threshold was chosen with the same F1 rule as the MLP on a stratified 20\% hold-out of the training set.
+
+\subsubsection{Multilayer perceptron ensemble}
+The MLP was implemented from scratch in NumPy (input, 32 units, 16 units, one output). Hidden layers use the exponential linear unit (ELU) \cite{clevert2016} with He initialisation \cite{he2015}; the output layer uses Xavier initialisation \cite{glorot2010}, with an identity activation and mean squared error loss for regression, or a sigmoid activation with binary cross-entropy for classification. Training used mini-batch gradient descent. Because single networks trained on tabular data are sensitive to initialisation, the final predictor is the mean of five networks trained with different seeds \cite{lakshminarayanan2017}.
+
+Tree ensembles and deep tabular architectures were not included. The goal was not to find the most accurate learner but to test whether a nonlinear learner adds value over linear and persistence baselines; if a moderate MLP ensemble does not beat OLS, the relationship is close to linear and heavier models would be less likely to change the allocation decision, which depends on ranks rather than on exact values (Section~\ref{sec:discussion}). This expectation was not tested and is listed as a limitation.
+
+\subsection{Training and Validation Protocol}
+\subsubsection{Validation strategy}
+Each row pairs predictors in year $t$ with the target in $t{+}1$. Because the predictors include the ratio in $t{-}1$, the first usable target year is 2017. Rows with target years 2017--2021 form the training set (27,850 municipality-years) and rows with target years 2022--2023 form the test set (11,140 municipality-years). Random $k$-fold cross-validation was not used, because it would mix years and neighbouring municipalities between folds and leak information \cite{roberts2017}. Two additional protocols were applied: a leave-one-region-out (LORO) protocol, in which the models were trained on four regions and tested on the fifth for the test years, and a sensitivity analysis with alternative cut-off years (2019, 2020 and 2021), without the pandemic years, and without the municipalities flagged for audit.
+
+\subsubsection{Data leakage prevention}
+The order of operations was: (i) build the panel and the predictors from year $t$ data only; (ii) split by target year; (iii) fit the scaler on the training partition; (iv) hold out a random 20\% of the training partition for early stopping; (v) train; and (vi) evaluate once on the test partition. The spatial lag in year $t$ uses only year $t$ ratios. As a negative control, the models were refitted with a randomly permuted target; a leakage-free pipeline must then yield $R^2\approx 0$.
+
+\subsubsection{Reporting}
+Table~\ref{tab:tripod} maps the main TRIPOD+AI items \cite{collins2024} to the sections of this article.
+
+\begin{table}[!t]
+\caption{\textbf{Correspondence With Main TRIPOD+AI Reporting Items}}
+\label{tab:tripod}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{30mm}p{50mm}@{}}
+\toprule
+TRIPOD+AI item & Where it is reported \\
+\midrule
+Source of data & Section~\ref{sec:methods}-A, Table~\ref{tab:sources} \\
+Participants (units) & 5,570 municipalities, 2015--2023 \\
+Outcome & Smoothed ratio at $t{+}1$; top-quartile indicator \\
+Predictors & 17 predictors measured at $t$ or earlier \\
+Sample size & 27,850 training and 11,140 test municipality-years \\
+Missing data & Rows without the $t{-}1$ ratio or the $t{+}1$ target excluded; first target year 2017 \\
+Model development & Sections~\ref{sec:methods}-E and \ref{sec:methods}-F, Table~\ref{tab:hyper} \\
+Validation & Temporal split, leave-one-region-out, cut-off sensitivity \\
+Performance measures & RMSE, MAE, $R^2$, Poisson deviance, F1, AUC, Brier score, calibration \\
+Limitations & Section~\ref{sec:discussion}-D \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Hyperparameters}
+No hyperparameter search was performed: the architecture and the optimiser settings were fixed a priori (Table~\ref{tab:hyper}) to avoid tuning on the test years. The only data-driven choice was the classification threshold, chosen to maximise F1 on the validation hold-out of each seed and averaged across seeds.
+
+\begin{table}[!t]
+\caption{\textbf{Model Configuration (Fixed a Priori, No Search on Test Data)}}
+\label{tab:hyper}
+\centering
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}llp{33mm}@{}}
+\toprule
+Model & Setting & Value and rationale \\
+\midrule
+Persistence & -- & No parameters \\
+OLS & Solver & Closed form; no regularisation needed with 17 predictors and 27,850 rows \\
+\midrule
+\multirow{8}{*}{MLP} & Architecture & 32--16 ELU units; moderate capacity for 17 inputs \\
+ & Initialisation & He (hidden), Xavier (output) \\
+ & Optimiser & Mini-batch gradient descent, learning rate 0.05, batch 128 \\
+ & Epochs & At most 1,000 \\
+ & Early stopping & Checked every 10 epochs, patience 10, best weights restored \\
+ & Validation & Random 20\% of the training partition \\
+ & Ensemble & Mean of 5 seeds (1--5) to reduce variance \\
+ & Threshold & Maximises F1 on validation; mean 0.39 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Performance Evaluation Metrics}
+For regression, the root mean squared error (RMSE), the mean absolute error (MAE) and the coefficient of determination were computed:
+\begin{equation}
+R^2=1-\frac{\sum_i (y_i-\hat{y}_i)^2}{\sum_i (y_i-\bar{y})^2},
+\label{eq:r2}
+\end{equation}
+where $y_i$ is the observed target, $\hat{y}_i$ the prediction and $\bar{y}$ the mean of the observed targets. Because large municipalities weigh more in the burden, a population-weighted $R^2$ was also reported, in which each squared term is multiplied by the municipal population. Ratio-scale metrics give equal weight to small and large municipalities and do not show whether predicted admissions match observed counts. Predictions were therefore also evaluated on the count scale: the predicted count is $\hat{\mu}_i=\hat{y}_i E_i$, where $E_i$ is the age-expected number of admissions in the target year, and the Poisson deviance $D=2\sum_i[O_i\ln(O_i/\hat{\mu}_i)-(O_i-\hat{\mu}_i)]$ was compared with that of a null model using the national training ratio, $D_0$, through the deviance explained $D^2=1-D/D_0$. These results were stratified by municipal size.
+
+For classification, accuracy alone is insufficient because one in four municipalities is positive: a model that predicts ``low risk'' for every municipality reaches 75\% accuracy and is useless for targeting. With true positives (TP), false positives (FP), true negatives (TN) and false negatives (FN),
+\begin{align}
+\mathrm{Precision}&=\frac{TP}{TP+FP},\qquad \mathrm{Recall}=\frac{TP}{TP+FN},\label{eq:clf}\\
+\mathrm{F1}&=\frac{2\,\mathrm{Precision}\cdot\mathrm{Recall}}{\mathrm{Precision}+\mathrm{Recall}},\label{eq:f1}
+\end{align}
+and the specificity is $TN/(TN+FP)$. The area under the receiver operating characteristic curve (AUC) was computed with the Mann--Whitney statistic \cite{hanley1982}, \cite{kohn2023}. Calibration was assessed with the Brier score, $\frac{1}{N}\sum_i (p_i-y_i)^2$, where $p_i$ is the predicted probability, and with observed versus predicted frequencies by decile. Because the thresholds of the models produce different numbers of positive predictions, classifiers were also compared at a matched operating point, flagging the top 25\% of each score within each target year (2,786 positives, as for persistence). Confidence intervals (95\%) were obtained with the nonparametric percentile bootstrap \cite{efron1993}, resampling municipalities with replacement 1,000 times so that the two test years of a municipality stay together; persistence is the reference for all reported differences, because ranking by the current rate is the rule a manager would otherwise apply. Because neighbouring municipalities are correlated, the main intervals were recomputed with a spatial block bootstrap that resamples whole blocks instead of municipalities: the 27 federative units and 150 contiguous clusters obtained by $k$-means on municipal centroids (median 35 municipalities per cluster). For coefficients, OLS was refitted on each resample of the training set; for test differences, the fitted models were kept fixed.
+
+\subsection{Allocation Scenarios}
+The value of prediction was assessed with a counterfactual backtest on 2023. A hypothetical programme covers a fraction $c\in\{0.1,0.3,0.5\}$ of the national population and reduces admissions among covered people by a relative risk $\rho\in\{0.95,0.90,0.80\}$. The averted admissions of a strategy are
+\begin{equation}
+A(c,\rho)=(1-\rho)\sum_{m} f_m(c)\,O_{m,2023},
+\label{eq:averted}
+\end{equation}
+where $f_m(c)\in[0,1]$ is the covered fraction of municipality $m$ and $O_{m,2023}$ its observed admissions. Municipalities are covered in descending order of a score until the population constraint is met; the last municipality is covered partially so that every strategy covers exactly the fraction $c$. Seven strategies were compared: \emph{uniform} ($f_m=c$ for every $m$); \emph{persistence} (score: crude admission rate in 2022), the main comparator; \emph{OLS national} and \emph{MLP national} (score: predicted ratio times the age-expected admissions per inhabitant); \emph{OLS state quota} and \emph{MLP state quota} (same scores, but each federative unit covers the fraction $c$ of its own population); and an \emph{oracle} that ranks by the realised 2023 rate, which gives an upper bound. The OLS and MLP predictions used in the backtest come from the models trained on target years 2017--2021, so no 2022 or 2023 outcome entered training. Averted costs multiply averted admissions by the municipal mean reimbursed value. Because 166 municipalities were flagged for audit (Section~\ref{sec:results}-A), the backtest was repeated without them.
+
+To examine whether the admission ranking follows need or access, the strategies were also scored on a second outcome: the share of 2023 deaths from the four conditions (SIM, underlying cause) that occurred in the covered population, $\sum_m f_m(c)D_{m,2023}/\sum_m D_{m,2023}$, where $D_{m,2023}$ is the number of deaths in municipality $m$. SIM records deaths for the whole population, irrespective of insurance, so this outcome depends less on access to SUS hospitals than admissions do. Three further strategies were evaluated: \emph{OLS deaths}, which ranks by the OLS prediction of the next-year smoothed death ratio (same 17 predictors) times the age-expected deaths per inhabitant; a \emph{composite}, which ranks by the mean of the percentile ranks of the OLS admission and death scores; and an \emph{oracle deaths} ranking by the realised 2023 death rate. Coverage was reported by tertile of private plan coverage and by municipal size (below 20,000, 20,000 to 100,000 and above 100,000 inhabitants).
+
+The relative risk $\rho$ is an assumption, not an estimate. The values were chosen around the reductions reported for home telemonitoring in heart failure, 15\% to 19\% for heart failure hospitalisations (incidence rate ratio 0.85; odds ratio 0.81) \cite{scholte2023}: $\rho=0.80$ approximates that effect, whereas $\rho=0.90$ and $\rho=0.95$ are more conservative values for conditions other than heart failure, for which trial evidence is scarcer. Because $A$ is linear in $(1-\rho)$, the ratio between strategies does not depend on $\rho$.
+
+\subsection{Interpretability}
+\subsubsection{The black-box problem}
+A municipal manager must be able to see why a municipality is ranked high before committing staff and devices to it. Opaque scores also hide proxy problems: a model trained on public admissions can rank municipalities by access to the SUS rather than by need \cite{obermeyer2019}.
+
+\subsubsection{Approach}
+Interpretability was pursued by design rather than by post hoc attribution. First, the measure itself is interpretable: a ratio of 1.5 means 50\% more admissions than expected from the municipality's age structure. Second, the reference model is linear, so each standardised OLS coefficient is the change in next-year ratio per standard deviation of a predictor, holding the others constant. Third, the agreement between the MLP and OLS predictions, and between both and persistence, indicates how much of the ranking is explained by the current ratio alone.
+
+\subsubsection{Implementation}
+\emph{a) Global interpretability:} the standardised OLS coefficients and their bootstrap confidence intervals summarise the contribution of each predictor (Table~\ref{tab:coef}). \emph{b) Local interpretability:} for a given municipality, the prediction decomposes additively into the intercept plus the product of each coefficient and the municipality's standardised predictor values, which can be displayed as a simple waterfall chart in a decision dashboard.
+
+%=====================================================================
+\section{Data Analysis and Results}
+\label{sec:results}
+
+\subsection{Data Validation}
+All 3,159 expected raw partitions were present. The worst-year share of invalid key fields was 0.27\% in SIM and practically zero in SIH, no AIH number was repeated among regular authorisations, and the share of events with unknown residence was negligible. After the corrections in Section~\ref{sec:methods}, the extraction totals matched the TabNet totals exactly for every federative unit, year and condition: 3,613,761 SIH admissions for diabetes, heart failure and hypertension (COPD is only available in TabNet aggregated with other codes) and 1,750,990 SIM deaths. The proportion of admissions with zero reimbursed value was below 0.01\%, 0.21\% lasted more than 60 days, and 0.49\% had a diagnosis incompatible with the age. No break above 50\% occurred in any series outside the pandemic years. Replacing the fixed 2022 age structure with an interpolated structure changed the municipal ratios very little (worst-year Spearman correlation 0.999; 0.8\% of municipalities changed top-quartile status).
+
+Two warnings remained. First, 1,072 municipality-years in 346 municipalities had a crude ratio above five. Second, 166 municipalities were flagged for audit, 121 of them because a single hospital accounted for at least 80\% of their admissions with mean stays below three days, a pattern compatible with registration artefacts. They were kept in the main analysis and removed in a sensitivity analysis. Table~\ref{tab:validation} summarises the checks; of the 28 checks, 24 passed and 4 raised warnings, the two above and the two model-stability warnings discussed in Section~\ref{sec:results}-C.
+
+\begin{table}[!t]
+\caption{\textbf{Main Data Validation Checks}}
+\label{tab:validation}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{47mm}p{24mm}c@{}}
+\toprule
+Check & Result & Status \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{A. Integrity}} \\
+Raw partitions present & 3,159 / 3,159 & OK \\
+Invalid key fields (worst year) & 0.27\% & OK \\
+Duplicated long-stay records removed & 14,535 of 4,356,940 & OK \\
+SIH vs. TabNet, largest difference & 0.000\% & OK \\
+SIM vs. TabNet, largest difference & 0.000\% & OK \\
+\addlinespace[2pt]
+\multicolumn{3}{@{}l}{\emph{B. Plausibility}} \\
+Municipalities to audit & 166 (121 dominant hospital) & Warning \\
+Municipality-years with crude ratio $>5$ & 1,072 (346 mun.) & Warning \\
+Diagnosis incompatible with age & 0.489\% & OK \\
+Series breaks $>50\%$ outside pandemic & 0 & OK \\
+\addlinespace[2pt]
+\multicolumn{3}{@{}l}{\emph{C. Denominators}} \\
+Sum of municipalities vs. state total & 0.000\% & OK \\
+Spearman, fixed vs. interpolated age structure & 0.999 & OK \\
+\addlinespace[2pt]
+\multicolumn{3}{@{}l}{\emph{D. Spatial and statistical robustness}} \\
+Moran's $I$ across 4 neighbourhoods & 0.342--0.375 & OK \\
+High-high clusters surviving FDR & 82 of 511 & OK \\
+MLP $R^2$ across sensitivity variants & 0.587--0.681 & Warning \\
+\addlinespace[2pt]
+\multicolumn{3}{@{}l}{\emph{E. Model}} \\
+$R^2$ with permuted target (OLS / MLP) & 0.009 / $-0.016$ & OK \\
+Brier score / mean calibration error & 0.087 / 0.007 & OK \\
+MLP $R^2$ by cut-off year 2019--2021 & 0.667--0.681 & Warning \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Exploratory Data Analysis}
+\subsubsection{Burden by condition}
+Table~\ref{tab:burden} summarises the burden. Heart failure accounted for 41.1\% of admissions, whereas diabetes accounted for the largest number of deaths. Hypertension caused relatively few admissions but 521,121 deaths, which suggests that the admission and death outcomes capture different aspects of the burden.
+
+\begin{table}[!t]
+\caption{\textbf{Burden of the Four Conditions in Brazil, 2015--2023}}
+\label{tab:burden}
+\centering
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Condition & SUS admissions & Deaths (underlying cause) \\
+\midrule
+Heart failure & 1,784,731 & 260,283 \\
+Diabetes & 1,196,585 & 616,429 \\
+COPD & 725,869 & 352,740 \\
+Hypertension & 632,445 & 521,121 \\
+\midrule
+Total & 4,339,630 & 1,750,573 \\
+\bottomrule
+\multicolumn{3}{@{}l}{\footnotesize Reimbursed value of the admissions: BRL 5.34 billion.}
+\end{tabular*}
+\end{table}
+
+\subsubsection{Target distribution}
+Fig.~\ref{fig:oedist} shows the distribution of the smoothed period ratio across municipalities. The median was 1.053 and 52.9\% of municipalities exceeded their age-based expectation. The distribution is right-skewed: the 75th percentile, which separates the high-risk class, was 1.672, and 78 municipalities exceeded five, most of them among those flagged for audit.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_oe_dist.pdf}
+\caption{\textbf{Distribution of the smoothed admission ratio, 2015--2023.} Values above 5 are shown at 5. Dashed line: expectation; dotted line: 75th percentile, which defines the high-risk class. The right tail motivates empirical Bayes shrinkage and the audit of extreme municipalities.}
+\label{fig:oedist}
+\end{figure}
+
+\subsubsection{Regional stratification and access}
+Fig.~\ref{fig:regions} compares admission and death ratios with private plan coverage. The Southeast had the lowest admission ratio (0.84), the lowest death ratio (0.92) and the highest plan coverage (36.1\%), a pattern consistent with part of its low public admission rate reflecting the use of private care, although this regional comparison cannot establish that link. The South had the highest ratios for both outcomes (1.34 and 1.10), an excess that plan coverage alone does not appear to explain, since its coverage (25.5\%) is close to that of the Center-West. In the North, admissions exceeded the expectation (1.19) while deaths were close to the other regions (1.06).
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_regions.pdf}
+\caption{\textbf{Admission and death ratios versus private plan coverage by region, 2015--2023.} Bars: age-standardised ratios (dashed line: expectation); diamonds: private plan coverage. The Southeast's low ratio coincides with the highest coverage, whereas the South shows excess in both outcomes.}
+\label{fig:regions}
+\end{figure}
+
+\subsubsection{Spatial structure}
+Table~\ref{tab:moran} reports the spatial autocorrelation statistics. Global Moran's index of the yearly admission ratio ranged from 0.256 (2021) to 0.333 (2016), with a mean of 0.295, and was significant in all nine years (permutation $p=0.001$). The index declined during the pandemic years and partly recovered in 2022, which suggests that the disruption of hospital care in 2020 and 2021 may have weakened, but did not erase, the geographical pattern.
+
+\begin{table}[!t]
+\caption{\textbf{Spatial Autocorrelation of the Smoothed Ratios}}
+\label{tab:moran}
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\addlinespace[2pt]
+\multicolumn{4}{@{}l}{\emph{(a) Global Moran's $I$ of the admission ratio by year (Queen)}} \\
+Year & $I$ & Year & $I$ \\
+\midrule
+2015 & 0.325 & 2020 & 0.262 \\
+2016 & 0.333 & 2021 & 0.256 \\
+2017 & 0.315 & 2022 & 0.301 \\
+2018 & 0.302 & 2023 & 0.270 \\
+2019 & 0.292 & Mean & 0.295 \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{(b) Period ratio within regions}} \\
+Region ($n$) & Admissions & Deaths & \\
+\midrule
+Northeast (1,794) & 0.389 & 0.439 & \\
+Southeast (1,668) & 0.354 & 0.379 & \\
+South (1,191) & 0.306 & 0.390 & \\
+North (450) & 0.308 & 0.255 & \\
+Center-West (467) & 0.119 & 0.103 & \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{(c) Period admission ratio by neighbourhood}} \\
+Queen / Rook & 0.363 / 0.363 & & \\
+$k$-NN 5 / $k$-NN 8 & 0.375 / 0.342 & & \\
+\bottomrule
+\multicolumn{4}{@{}p{80mm}@{}}{\footnotesize All permutation $p$-values equal 0.001 (999 permutations). Death ratios by neighbourhood: 0.386--0.399.}
+\end{tabular}
+\end{table} For the period ratio, the index was 0.363 with Queen contiguity, 0.363 with Rook contiguity, 0.375 with 5 nearest neighbours and 0.342 with 8 nearest neighbours. Within regions, the index for admissions and deaths was 0.389 and 0.439 in the Northeast, 0.354 and 0.379 in the Southeast, 0.306 and 0.390 in the South, 0.308 and 0.255 in the North, and 0.119 and 0.103 in the Center-West (all $p=0.001$).
+
+Fig.~\ref{fig:lisa} maps the local clusters. At $p<0.05$, 511 municipalities were high-high, 916 low-low, 41 high-low and 118 low-high; 3,984 were not significant. After FDR correction (critical $p<0.0045$), 82 high-high and 397 low-low municipalities remained. High-high clusters concentrate in the South, in the interior of the Northeast and in parts of the North and Center-West.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_lisa.pdf}
+\caption{\textbf{Local clusters of the smoothed admission ratio, 2015--2023.} LISA classes at pseudo $p<0.05$ (999 permutations, Queen contiguity); counts in parentheses. After false discovery rate correction, 82 high-high and 397 low-low municipalities remain.}
+\label{fig:lisa}
+\end{figure}
+
+\subsection{Comparative Analysis of Predictive Models}
+\subsubsection{Performance metrics}
+Table~\ref{tab:reg} reports the regression results on the 2022--2023 test set. Both learned models improved on persistence. OLS reached the best point estimates (RMSE 0.601, MAE 0.351, $R^2$ 0.683, population-weighted $R^2$ 0.752), and the MLP ensemble was close ($R^2$ 0.678). Individual MLP seeds ranged from 0.635 to 0.670, and the ensemble exceeded every single seed, which confirms the variance reduction expected from averaging. Relative to persistence, OLS gained 0.049 in $R^2$ (95\% CI 0.033 to 0.067) and the MLP ensemble 0.043 (0.022 to 0.066); both gains are significant but modest, since the current ratio alone already explains 63.4\% of the variance.
+
+\begin{table*}[!t]
+\caption{\textbf{Regression of the Next-Year Admission Ratio, Test 2022--2023 ($n=11{,}140$)}}
+\label{tab:reg}
+\centering
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Model & RMSE & MAE & $R^2$ & 95\% CI of $R^2$ & Weighted $R^2$ \\
+\midrule
+Persistence & 0.646 & 0.374 & 0.634 & 0.591--0.677 & 0.718 \\
+OLS & \textbf{0.601} & \textbf{0.351} & \textbf{0.683} & 0.646--0.719 & \textbf{0.752} \\
+MLP ensemble & 0.606 & 0.364 & 0.678 & 0.643--0.711 & 0.719 \\
+\midrule
+MLP seeds 1--5 & 0.614--0.646 & 0.368--0.415 & 0.635--0.670 & -- & 0.591--0.715 \\
+\midrule
+\multicolumn{6}{@{}l@{}}{Gain over persistence, $\Delta R^2$ (95\% CI): OLS 0.049 (0.033--0.067); MLP ensemble 0.043 (0.022--0.066); MLP $-$ OLS $-0.006$ ($-0.016$--0.008)} \\
+\bottomrule
+\multicolumn{6}{@{}p{150mm}@{}}{\footnotesize Bold: best value. Confidence intervals from 1,000 bootstrap resamples of municipalities. Weighted $R^2$: weighted by municipal population.}
+\end{tabular}
+\end{table*}
+
+On the count scale the order of the models changed (Table~\ref{tab:count}). Overall, OLS and persistence explained the same share of the Poisson deviance (0.792 and 0.795; difference in mean deviance 0.10, 95\% CI $-0.12$ to 0.29), and the MLP ensemble explained less (0.747). The size strata show why. In municipalities below 20,000 inhabitants, OLS improved on persistence (mean deviance 0.24 lower, 95\% CI 0.14 to 0.34). In municipalities above 100,000, which account for 44\% of the admissions, persistence was better than OLS (difference 5.2, 1.7 to 8.0) and than the MLP (25.3, 15.6 to 39.4). The learned models also missed the total: OLS predicted 7.6\% fewer admissions than observed in 2022--2023 and the MLP 8.0\% more, against 0.2\% fewer for persistence. The OLS shortfall was similar in every stratum (7\% to 9\%), which is consistent with the extrapolation of the negative trend and of the pandemic years in training. A uniform shift does not change the ranking, but predicted counts should be recalibrated before they are used for budgeting. The gains in $R^2$ therefore come mainly from small municipalities, where the additional predictors correct the noise of the current ratio; for large municipalities, whose counts are large and stable, the current ratio is the better forecast.
+
+\begin{table}[!t]
+\caption{\textbf{Count-Scale Evaluation by Municipal Size, Test 2022--2023}}
+\label{tab:count}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+Stratum (municipality-years) & Persistence & OLS & MLP \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Deviance explained, $D^2$}} \\
+All (11,140) & \textbf{0.795} & 0.792 & 0.747 \\
+Below 20,000 (7,703) & 0.756 & \textbf{0.767} & 0.758 \\
+20,000--100,000 (2,790) & 0.789 & \textbf{0.792} & 0.769 \\
+Above 100,000 (647) & \textbf{0.865} & 0.832 & 0.700 \\
+\addlinespace[2pt]
+\multicolumn{4}{@{}l}{\emph{Predicted / observed admissions}} \\
+All & \textbf{0.998} & 0.924 & 1.080 \\
+Above 100,000 & \textbf{0.987} & 0.912 & 1.154 \\
+\bottomrule
+\multicolumn{4}{@{}p{82mm}@{}}{\footnotesize Predicted count: predicted ratio times the age-expected admissions of the target year. $D^2$: Poisson deviance explained relative to the national training ratio. Bold: best value.}
+\end{tabular*}
+\end{table}
+
+\subsubsection{Model robustness}
+Table~\ref{tab:robust} summarises the robustness analyses. The bootstrap 95\% confidence interval of the difference in $R^2$ between the MLP ensemble and OLS was $-0.016$ to $0.008$, so no difference between the two models was detected. Resampling spatial blocks instead of municipalities left this conclusion unchanged: the interval was $-0.017$ to $0.009$ with 150 contiguous clusters and $-0.016$ to $0.009$ with the 27 federative units. The gain of OLS over persistence stayed positive (0.037 to 0.065 and 0.038 to 0.066), as did the gains in AUC (federative units: 0.005 to 0.010 for OLS and 0.005 to 0.013 for the MLP). In the backtest at 30\% coverage, the difference between OLS and persistence stayed between $-0.3$\% and 0.6\%, and that between the MLP and persistence between $-2.3$\% and $-0.03$\% (federative units). With a randomly permuted target, $R^2$ fell to 0.009 for OLS and $-0.016$ for a single MLP, a result consistent with the absence of leakage of test information.
+
+OLS was more stable than the MLP. Excluding the pandemic years from training reduced the MLP's $R^2$ to 0.587 but OLS's only to 0.671. Excluding the 166 audit municipalities reduced all models (persistence 0.574, OLS 0.647, MLP 0.636). With a 2019 cut-off, the MLP (0.667) fell below persistence (0.676), whereas OLS reached 0.710.
+
+\begin{table}[!t]
+\caption{\textbf{Robustness and Sensitivity Analyses ($R^2$ on Test Data)}}
+\label{tab:robust}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Scenario & Persistence & OLS & MLP \\
+\midrule
+Main (cut-off 2021) & 0.634 & 0.683 & 0.681$^{a}$ \\
+Without pandemic years in training & 0.634 & 0.671 & 0.587 \\
+Without the 166 audit municipalities & 0.574 & 0.647 & 0.636 \\
+Cut-off 2020 & 0.639 & 0.684 & 0.677 \\
+Cut-off 2019 & \textbf{0.676} & 0.710 & 0.667 \\
+Permuted target (negative control) & -- & 0.009 & $-0.016^{b}$ \\
+\midrule
+\multicolumn{4}{@{}l@{}}{Bootstrap 95\% CI of $R^2_{\mathrm{MLP}}-R^2_{\mathrm{OLS}}$, by resampling unit:} \\
+\multicolumn{4}{@{}l@{}}{\quad municipalities $-0.016$ to $0.008$; 150 clusters $-0.017$ to $0.009$;} \\
+\multicolumn{4}{@{}l@{}}{\quad 27 federative units $-0.016$ to $0.009$} \\
+\bottomrule
+\multicolumn{4}{@{}p{82mm}@{}}{\footnotesize $^{a}$Refit within the sensitivity pipeline; the main ensemble value is 0.678 (Table~\ref{tab:reg}). $^{b}$Single seed. Bold: persistence above MLP.}
+\end{tabular}
+\end{table}
+
+Fig.~\ref{fig:lorr} shows the leave-one-region-out results. Both learned models beat persistence in every held-out region. The MLP ensemble was slightly better than OLS in the Northeast (0.762 versus 0.746), North (0.689 versus 0.674) and Southeast (0.666 versus 0.655), tied in the Center-West (0.606) and was slightly worse in the South (0.607 versus 0.615). Performance was lowest in the Center-West, which has the weakest within-region spatial autocorrelation, and in the South, which has the highest admission ratios.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_lorr.pdf}
+\caption{\textbf{Leave-one-region-out validation.} $R^2$ when models trained on four regions (target years up to 2021) are tested on the fifth (2022--2023). Learned models beat persistence in every region; MLP and OLS differ by at most 0.016.}
+\label{fig:lorr}
+\end{figure}
+
+\subsubsection{Top-quartile classification and threshold}
+Table~\ref{tab:clf} reports the classification of high-risk municipalities. Persistence already achieves an F1 of 0.740 and an AUC of 0.918. With their own validation-selected thresholds, the models sit at different operating points: the MLP ensemble (threshold 0.39) flagged 2,983 municipality-years and reached a recall of 0.775 and a precision of 0.724, whereas the logistic counterpart of OLS (threshold 0.34) flagged 2,366 and reached a recall of 0.680 and a precision of 0.801. At the matched operating point of 2,786 positives, F1 was 0.740 for persistence, 0.747 for the OLS score, 0.748 for the logistic model and 0.753 for the MLP ensemble. The gains over persistence were small but their confidence intervals excluded zero: in AUC, 0.008 (95\% CI 0.006 to 0.009) for OLS, 0.010 (0.008 to 0.012) for the logistic model and 0.009 (0.006 to 0.012) for the MLP; in matched F1, 0.007 (0.002 to 0.013) for OLS and 0.013 (0.005 to 0.021) for the MLP. Single MLP seeds varied widely in the precision-recall balance (recall from 0.669 to 0.841), which favours the ensemble over any single network.
+
+\begin{table*}[!t]
+\caption{\textbf{Classification of Top-Quartile Municipalities, Test 2022--2023}}
+\label{tab:clf}
+\centering
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Model & Acc. & Prec. & Recall & Spec. & F1 & AUC \\
+\midrule
+Persistence & 0.870 & 0.740 & 0.740 & 0.913 & 0.740 & 0.918 \\
+Logistic, OLS counterpart (0.34) & \textbf{0.878} & \textbf{0.801} & 0.680 & \textbf{0.944} & 0.736 & \textbf{0.928} \\
+MLP ensemble (0.39) & 0.870 & 0.724 & \textbf{0.775} & 0.901 & \textbf{0.748} & \textbf{0.928} \\
+MLP seeds 1--5 & 0.834--0.878 & 0.625--0.810 & 0.669--0.841 & 0.832--0.948 & 0.717--0.749 & 0.920--0.927 \\
+\midrule
+\multicolumn{7}{@{}l@{}}{Matched operating point (top 25\% of each score, 2,786 positives), F1: persistence 0.740; OLS score 0.747; logistic 0.748; MLP 0.753} \\
+\multicolumn{7}{@{}l@{}}{$\Delta$AUC over persistence (95\% CI): OLS score 0.008 (0.006--0.009); logistic 0.010 (0.008--0.012); MLP 0.009 (0.006--0.012)} \\
+\midrule
+\multicolumn{7}{@{}l@{}}{Alternative risk definitions (AUC, MLP / persistence)$^{a}$:} \\
+\multicolumn{7}{@{}l@{}}{\quad top 25\%: 0.928 / 0.918;\; top 20\%: 0.937 / 0.929;\; top 10\%: 0.959 / 0.955} \\
+\bottomrule
+\multicolumn{7}{@{}p{150mm}@{}}{\footnotesize Acc.: accuracy; Prec.: precision; Spec.: specificity. Threshold in parentheses. $^{a}$Refit within the validation pipeline for each percentile definition.}
+\end{tabular}
+\end{table*}
+
+The ensemble's AUC was at least that of persistence for every percentile definition of high risk (Table~\ref{tab:clf}), and the gain was largest for the broadest class. The MLP's predicted probabilities were well calibrated (Fig.~\ref{fig:calib}): the Brier score was 0.087 and the mean absolute difference between predicted and observed frequencies across deciles was 0.007. The logistic model was less well calibrated (Brier score 0.093; mean absolute decile error 0.048), so when calibrated probabilities rather than ranks are needed, the MLP ensemble has an advantage.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.75\columnwidth]{figures/fig_calibration.pdf}
+\caption{\textbf{Calibration of the top-quartile classifier on the test set.} Each point is a decile of predicted probability (1,114 municipality-years). Mean absolute error 0.007; Brier score 0.087.}
+\label{fig:calib}
+\end{figure}
+
+\subsubsection{Domain suitability}
+For prioritisation, the relevant property is the ranking of municipalities. Persistence already ranks well, which is consistent with the persistence and spatial structure of the burden; the learned models improve the ranking modestly, and OLS does so with a transparent, stable and easily audited specification. The MLP adds a small gain in matched F1 and better-calibrated probabilities but is less stable when the training period changes. Both gains are concentrated in small municipalities: on the count scale, which weighs municipalities by their admissions, persistence was as good as OLS overall and better in the largest municipalities (Table~\ref{tab:count}).
+
+\subsection{Confusion Matrix Analysis}
+Fig.~\ref{fig:confusion} shows the confusion matrices. Persistence produced 725 false positives and 725 false negatives; the symmetry is a property of the rule, because the share of high-risk municipalities is fixed at one quarter in both years. The MLP ensemble reduced false negatives to 627 (98 more high-risk municipalities found) at the cost of 99 additional false positives (824). For a programme whose aim is to reach high-risk municipalities, missing one is generally costlier than covering a municipality slightly below the threshold, which favours the ensemble's operating point. Most of this difference, however, reflects the choice of operating point rather than better discrimination: the ensemble flagged 197 more municipality-years than persistence, and at a matched number of positives its F1 exceeded that of persistence by 0.013 (Table~\ref{tab:clf}).
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_confusion.pdf}
+\caption{\textbf{Confusion matrices for top-quartile classification, test 2022--2023.} Rows: observed class; columns: predicted class. The MLP ensemble finds 98 more high-risk municipalities than persistence, with 99 more false alarms.}
+\label{fig:confusion}
+\end{figure}
+
+\subsection{Interpretability}
+Table~\ref{tab:coef} lists the standardised OLS coefficients, refitted on the training partition (27,850 rows; test $R^2$ 0.683, identical to Table~\ref{tab:reg}), with 95\% confidence intervals from 1,000 bootstrap resamples of municipalities and variance inflation factors (VIF). Each coefficient is the change in the next-year ratio per standard deviation of the predictor; the standard deviation of the target in the training set is 1.29.
+
+The current smoothed ratio dominates the prediction (0.983 per standard deviation), followed by the ratio of the previous year (0.168) and the spatial lag (0.050). The positive and significant spatial lag means that a municipality surrounded by high-risk neighbours is predicted to have a higher ratio next year than an otherwise identical municipality, which links the spatial structure of Section~\ref{sec:results}-B to prediction. Its interval stayed above zero when the bootstrap resampled spatial blocks (150 clusters: 0.036 to 0.067; 27 federative units: 0.031 to 0.063), and so did that of plan coverage ($-0.025$ to $-0.009$ and $-0.027$ to $-0.007$). Among the smaller effects, higher private plan coverage ($-0.017$), case fatality ($-0.013$), length of stay ($-0.011$) and death ratio ($-0.013$) are associated with lower next-year admission ratios, and the negative trend ($-0.034$) is consistent with a gradual regression of extreme ratios towards the mean. The negative plan coverage coefficient is consistent with the access interpretation of Fig.~\ref{fig:regions}: part of the public admission signal reflects the use of the SUS rather than disease.
+
+Two caveats apply. First, the current ratio and the crude admission rate are strongly correlated ($r=0.948$; VIF 21.1 and 18.5), so their individual coefficients are imprecise; the crude rate's interval includes zero, and only their joint contribution should be interpreted. Second, the condition shares nearly sum to one, so each share coefficient is relative to the others. The coefficients describe predictive associations, not causal effects.
+
+\begin{table}[!t]
+\caption{\textbf{Standardised OLS Coefficients (Global Interpretability)}}
+\label{tab:coef}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcc@{}}
+\toprule
+Predictor (year $t$) & Coefficient (95\% CI) & VIF \\
+\midrule
+Smoothed admission ratio & 0.983 (0.748, 1.200) & 21.1 \\
+Smoothed ratio in $t{-}1$ & 0.168 (0.131, 0.211) & 4.6 \\
+Spatial lag of the ratio & 0.050 (0.034, 0.068) & 1.4 \\
+Smoothed death ratio & $-0.013$ ($-0.021$, $-0.005$) & 1.1 \\
+Crude admission rate & $-0.046$ ($-0.224$, 0.164) & 18.5 \\
+In-hospital case fatality & $-0.013$ ($-0.019$, $-0.007$) & 1.1 \\
+Mean reimbursed value & $-0.003$ ($-0.009$, 0.002) & 1.3 \\
+Mean length of stay & $-0.011$ ($-0.020$, $-0.004$) & 1.5 \\
+Share aged 60+ & 0.005 ($-0.032$, 0.035) & 2.2 \\
+Private plan coverage & $-0.017$ ($-0.023$, $-0.011$) & 1.4 \\
+Share of diabetes & $-0.020$ ($-0.030$, $-0.009$) & 6.9 \\
+Share of hypertension & 0.002 ($-0.010$, 0.016) & 5.5 \\
+Share of heart failure & $-0.028$ ($-0.039$, $-0.015$) & 9.2 \\
+Share of COPD & $-0.019$ ($-0.031$, $-0.007$) & 6.1 \\
+Log population & 0.014 (0.007, 0.021) & 1.7 \\
+Linear trend & $-0.034$ ($-0.054$, $-0.012$) & 4.1 \\
+Pandemic target year & 0.010 ($-0.004$, 0.024) & 4.0 \\
+\bottomrule
+\multicolumn{3}{@{}p{82mm}@{}}{\footnotesize Change in the next-year ratio per standard deviation of the predictor; intercept 1.370. Confidence intervals from 1,000 bootstrap resamples of municipalities; spatial block intervals in the text. VIF: variance inflation factor.}
+\end{tabular*}
+\end{table}
+
+\subsection{Value of Prioritisation}
+Table~\ref{tab:targeting} and Fig.~\ref{fig:targeting} report the 2023 backtest with $\rho=0.90$. Every prioritised strategy averted more admissions than uniform coverage: with the OLS national ranking, 2.58 times more at 10\% coverage, 1.71 times more at 30\% (95\% CI 1.66 to 1.75) and 1.41 times more at 50\%. The ratio was identical for $\rho=0.95$, $0.90$ and $0.80$, as expected from \eqref{eq:averted}.
+
+The realistic comparator, however, is persistence, and against it the learned models added nothing measurable. At 30\% coverage, the OLS ranking averted 0.2\% more admissions than persistence (95\% CI $-0.2$\% to 0.6\%), and the MLP ranking averted 0.9\% fewer ($-2.1$\% to $-0.1$\%). All three rankings reached 94\% to 98\% of the oracle ceiling. The small gains in $R^2$ and AUC therefore did not translate into more averted admissions, probably because the municipalities that contribute most to averted admissions, those with high current rates, are already identified by the current rate.
+
+\begin{table}[!t]
+\caption{\textbf{Admissions Averted in the 2023 Backtest ($\rho=0.90$)}}
+\label{tab:targeting}
+\centering
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Strategy & 10\% & 30\% & 50\% \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{(a) All 5,570 municipalities}} \\
+Uniform & 4,864 & 14,591 & 24,319 \\
+Persistence & 12,632 & 24,898 & 34,116 \\
+OLS national & 12,547 & 24,958 & 34,186 \\
+OLS state quota & 11,610 & 23,757 & 32,668 \\
+MLP national & 12,570 & 24,671 & 33,834 \\
+MLP state quota & 11,536 & 23,674 & 32,602 \\
+Oracle (upper bound) & 13,312 & 25,855 & 34,841 \\
+\midrule
+OLS national / uniform & 2.58 & 1.71 & 1.41 \\
+Persistence / uniform & 2.60 & 1.71 & 1.40 \\
+OLS national / oracle & 0.943 & 0.965 & 0.981 \\
+Quota cost, OLS / MLP & 7.5 / 8.2\% & 4.8 / 4.0\% & 4.4 / 3.6\% \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{(b) Without the 166 audit municipalities}} \\
+Uniform & 4,626 & 13,877 & 23,129 \\
+Persistence & 10,951 & 22,937 & 31,942 \\
+OLS national & 10,951 & 22,943 & 32,006 \\
+MLP national & 10,926 & 22,674 & 31,687 \\
+OLS state quota & 10,233 & 21,813 & 30,546 \\
+Oracle (upper bound) & 11,667 & 23,857 & 32,661 \\
+OLS national / uniform & 2.37 & 1.65 & 1.38 \\
+\bottomrule
+\multicolumn{4}{@{}p{80mm}@{}}{\footnotesize Columns: share of the national population covered. Quota cost: $1-$(state quota / national ranking) for the same model. At 30\%, OLS versus persistence: $+0.2$\% (95\% CI $-0.2$\% to 0.6\%); MLP versus persistence: $-0.9$\% ($-2.1$\% to $-0.1$\%).}
+\end{tabular*}
+\end{table}
+
+The audit municipalities contributed disproportionately to the averted admissions of every prioritised strategy: 17\% to 19\% at 10\% coverage, about 10\% at 30\% and about 7\% at 50\%, against 4.9\% under uniform coverage. Excluding them lowered the ratio to uniform coverage from 2.58 to 2.37 at 10\% and from 1.71 to 1.65 at 30\% for OLS (Table~\ref{tab:targeting}b), and left the ordering of strategies unchanged: OLS and persistence remained tied, and the OLS quota cost stayed between 4.6\% and 6.6\%. The value of prioritisation is therefore not an artefact of the flagged municipalities, although they inflate it moderately at low coverage.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_targeting.pdf}
+\caption{\textbf{Efficiency and equity of allocation strategies in the 2023 backtest.} (a) Admissions averted at $\rho=0.90$ by national coverage (MLP rankings; see Table~\ref{tab:targeting} for OLS). (b) Share of each region covered when 30\% of the national population is covered: a national ranking concentrates coverage in the South, and a state quota equalises it.}
+\label{fig:targeting}
+\end{figure*}
+
+Prioritisation has a distributional cost. With 30\% national coverage, the MLP national ranking covered 42\% of the South's population but only 16\% of the Center-West's and 20\% of the North's; persistence covered 46\% of the South. The state quota equalised coverage at 30\% in every region at an efficiency cost of 8.2\%, 4.0\% and 3.6\% of the averted admissions at 10\%, 30\% and 50\% coverage for the MLP ranking, and of 7.5\%, 4.8\% and 4.4\% for the OLS ranking.
+
+\subsection{Admissions Versus Need}
+The admission ratio and the death ratio ranked municipalities differently. In 2023, the Spearman correlation between the observed smoothed admission and death ratios was 0.13, and that between the OLS-predicted admission ratio and the observed death ratio was 0.11. Of the municipalities in the predicted top quartile of admissions, 30\% were also in the top quartile of deaths, close to the 25\% expected by chance. The death ratio was also less predictable: on the test set, $R^2$ was 0.03 for persistence and 0.27 for OLS, against 0.63 and 0.68 for admissions.
+
+Table~\ref{tab:need} shows the consequence for allocation. At 30\% coverage, the OLS admission ranking reached 35.2\% of the deaths, little more than the 30\% of uniform coverage. Ranking by predicted deaths raised this share to 41.2\% but averted 24\% fewer admissions (18,934 against 24,958). The composite ranking kept 96\% of the averted admissions of the OLS ranking (24,036) and reached 39.3\% of the deaths, about two thirds of the way from the admission ranking to the death ranking. The pattern was the same at 10\% coverage (13.0\%, 16.0\% and 15.1\% of deaths for the admission, death and composite rankings) and at 50\% (56.0\%, 61.1\% and 60.6\%).
+
+The strata show where the two rankings diverge. The admission ranking covered 44\% to 45\% of the population in the lowest and middle tertiles of private plan coverage but 24\% in the highest, and 16\% of the population of municipalities above 100,000 inhabitants against 52\% below 20,000. The mean admission ratio was 1.27 and 1.38 in the lowest and middle tertiles and 1.19 in the highest, whereas the mean death ratio varied little (1.05 to 1.08). The death ranking shifted coverage towards large and highly insured municipalities. Predictive accuracy for admissions was similar across plan coverage tertiles (OLS $R^2$ 0.66 to 0.70), but in municipalities above 100,000 inhabitants OLS did not improve on persistence (0.652 against 0.660).
+
+\begin{table}[!t]
+\caption{\textbf{Admission-Based Versus Death-Based Prioritisation, 2023 Backtest}}
+\label{tab:need}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcc@{}}
+\toprule
+(a) Strategy, 30\% coverage & Admissions averted & Deaths reached (\%) \\
+\midrule
+Uniform & 14,591 & 30.0 \\
+Persistence & 24,898 & 35.1 \\
+OLS admissions & 24,958 & 35.2 \\
+OLS deaths & 18,934 & 41.2 \\
+Composite & 24,036 & 39.3 \\
+Oracle admissions & 25,855 & 35.3 \\
+Oracle deaths & 18,371 & 44.5 \\
+\bottomrule
+\end{tabular*}
+
+\vspace{6pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+(b) Population covered (\%) & Pop. & OLS adm. & OLS deaths & Comp. \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Private plan coverage tertile (median coverage)}} \\
+Low (1.1\%) & 13.1 & 43.9 & 30.8 & 39.0 \\
+Middle (5.6\%) & 15.4 & 44.7 & 42.5 & 45.9 \\
+High (20.4\%) & 71.5 & 24.3 & 27.2 & 24.9 \\
+\addlinespace[2pt]
+\multicolumn{5}{@{}l}{\emph{Municipal population}} \\
+Below 20,000 & 15.4 & 51.5 & 54.1 & 58.1 \\
+20,000--100,000 & 27.0 & 46.6 & 33.1 & 42.0 \\
+Above 100,000 & 57.6 & 16.5 & 22.1 & 16.8 \\
+\bottomrule
+\multicolumn{5}{@{}p{82mm}@{}}{\footnotesize $\rho=0.90$. Deaths reached: share of 2023 deaths from the four conditions (SIM, underlying cause) among residents of the covered population; no effect on deaths is assumed. Composite: mean of the percentile ranks of the OLS admission and death scores. Pop.: share of the national population (\%); tertiles of municipalities. Panel (b): 30\% national coverage.}
+\end{tabular*}
+\end{table}
+
+\subsection{Averted Costs and 2024 Projection}
+Table~\ref{tab:cost} converts averted admissions into reimbursed values and extends the analysis to 2024. In the 2023 backtest, the gain of prioritisation measured in costs was smaller than in admissions: the MLP national ranking averted BRL 11.85 million at 10\% coverage against BRL 7.87 million for uniform coverage, a ratio of 1.51, compared with 2.58 in admissions. The difference reflects lower mean reimbursed values per admission in the prioritised municipalities (about BRL 940 under the national MLP ranking at 10\% coverage, against about BRL 1,620 for the population-weighted average implied by uniform coverage), so each averted admission saves less. For budget planning, this suggests that the case for prioritisation is better supported by averted admissions and equity of need than by hospital savings alone.
+
+For 2024, the MLP ensemble was retrained on all target years up to 2023 and applied to 2023 predictors with the IBGE 2024 population estimates. Under $\rho=0.90$, a national ranking would avert 12,212, 24,804 and 34,270 admissions at 10\%, 30\% and 50\% coverage, against 5,006, 15,018 and 25,030 for uniform coverage, and a state quota would avert 11,300, 23,766 and 32,969. The ratios to uniform coverage (2.44, 1.65 and 1.37) are close to those of the backtest, which indicates that the projected gains are of the same order as the gains observed retrospectively.
+
+\subsection{Predicted 2024 Risk and the Role of the Audit}
+Fig.~\ref{fig:pred2024} maps the predicted 2024 ratio. Of the 5,570 municipalities, 926 had a predicted ratio above 1.75 and 1,080 between 1.25 and 1.75, whereas 1,204 were predicted below 0.75. The geography reproduces the clusters of Fig.~\ref{fig:lisa}, as expected from the dominant role of the current ratio and the spatial lag.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_pred2024.pdf}
+\caption{\textbf{Predicted 2024 admission ratio by municipality.} MLP ensemble retrained on all target years up to 2023; class counts in parentheses. Municipalities above 1.75 form clusters similar to the historical LISA clusters.}
+\label{fig:pred2024}
+\end{figure}
+
+The top of the ranking requires caution. Table~\ref{tab:top10} lists the ten municipalities with the highest predicted ratios. Eight of them are among the 166 municipalities flagged for audit, and so are 64 of the top 100 and 154 of the 1,392 municipalities in the predicted top quartile. Most flagged municipalities combine a dominant hospital with short stays, a pattern that may reflect admissions registered for administrative rather than clinical reasons. A deployment list built from the model should therefore pass through the audit before resources are committed; otherwise, a programme could be directed to places whose excess may be an artefact of registration.
+
+\begin{table}[!t]
+\caption{\textbf{Ten Highest Predicted 2024 Admission Ratios}}
+\label{tab:top10}
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Municipality & State & Ratio 2023 & Predicted 2024 & Audit flag \\
+\midrule
+Irine\'opolis & SC & 16.30 & 12.39 & Yes \\
+Cedral & MA & 13.73 & 10.97 & Yes \\
+Maranh\~aozinho & MA & 12.12 & 9.22 & Yes \\
+Iraquara & BA & 10.73 & 9.03 & Yes \\
+Carolina & MA & 11.02 & 8.89 & No \\
+Treze de Maio & SC & 10.83 & 8.51 & Yes \\
+Regenera\c{c}\~ao & PI & 10.18 & 7.96 & Yes \\
+Imaru\'i & SC & 9.43 & 7.32 & No \\
+S\~ao Bernardo & MA & 8.75 & 7.03 & Yes \\
+Nova Colinas & MA & 8.63 & 6.99 & Yes \\
+\bottomrule
+\multicolumn{5}{@{}p{80mm}@{}}{\footnotesize Ratios: empirical Bayes-smoothed, age-standardised observed-to-expected admissions. Audit flag: one hospital with at least 80\% of admissions and short stays, or extreme ratio.}
+\end{tabular}
+\end{table}
+
+\begin{table}[!t]
+\caption{\textbf{Averted Admissions and Reimbursed Values ($\rho=0.90$)}}
+\label{tab:cost}
+\centering
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Strategy & 10\% & 30\% & 50\% \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{(a) 2023 backtest, averted value (BRL million)}} \\
+Uniform & 7.87 & 23.61 & 39.35 \\
+Persistence & 12.46 & 32.32 & 49.06 \\
+OLS national & 12.00 & 32.10 & 48.92 \\
+OLS state quota & 11.56 & 29.53 & 45.46 \\
+MLP national & 11.85 & 31.55 & 47.88 \\
+MLP state quota & 11.70 & 29.43 & 45.48 \\
+Oracle & 13.15 & 33.66 & 50.50 \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{(b) 2024 projection, averted admissions}} \\
+Uniform & 5,006 & 15,018 & 25,030 \\
+MLP national & 12,212 & 24,804 & 34,270 \\
+MLP state quota & 11,300 & 23,766 & 32,969 \\
+\addlinespace[2pt]
+\multicolumn{4}{@{}l}{\emph{(c) 2024 projection, averted value (BRL million)}} \\
+Uniform & 8.24 & 24.71 & 41.19 \\
+MLP national & 12.00 & 31.97 & 49.60 \\
+MLP state quota & 11.50 & 29.58 & 46.18 \\
+\bottomrule
+\multicolumn{4}{@{}p{80mm}@{}}{\footnotesize Columns: share of the national population covered. Values: averted admissions multiplied by the municipal mean reimbursed value per admission.}
+\end{tabular*}
+\end{table}
+
+%=====================================================================
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Interpretation}
+The results support each link of the hypothesis chain. The burden was large and heterogeneous, it was spatially structured beyond chance in every year and region, it was predictable one year ahead, and, under the stated assumptions, prioritisation multiplied the averted admissions. The results also indicate that the relationship between current indicators and next-year risk is close to linear: the MLP ensemble did not outperform OLS, its gain over persistence was similar to that of OLS, and it was less stable when the training period changed. This pattern is consistent with reports that tree ensembles often outperform deep networks on medium-sized tabular data \cite{grinsztajn2022} and that simple MLPs become competitive mainly when carefully regularised \cite{kadra2021}.
+
+Three features of the problem may explain this outcome, although none was tested directly. First, the target is a smoothed ratio whose variation is dominated by the persistent municipal level: the current ratio alone explained 63.4\% of the test variance, which leaves a small and noisy residual signal. Second, the training set, although large in absolute terms (27,850 rows), contains only five target years, so the temporal patterns available to a flexible model may be few and partly distorted by the pandemic. Third, the empirical Bayes smoothing already shrinks unstable ratios of small municipalities towards the mean, a nonlinear operation that may leave a nearly linear relationship for the predictive model. The MLP's slight advantage when an entire region is held out (Fig.~\ref{fig:lorr}) suggests that it captures some interactions that transfer across regions, but the advantage (at most 0.016) is of the same size as the uncertainty of the main comparison (95\% CI of the difference $-0.016$ to $0.008$).
+
+Table~\ref{tab:sota} places the study among Brazilian analyses of ambulatory care-sensitive conditions. Previous studies were mostly explanatory panel, cohort or time-series analyses of primary care expansion and quality; they reported declining admission rates and associations with FHS coverage and quality, and one applied a Bayesian spatiotemporal model within a single state, but none of them evaluated out-of-sample prediction or allocation. The present results are not directly comparable in magnitude, but they are consistent with the persistence of municipal differences that those studies documented, and they add an operational layer: they suggest that the information already available in the routine systems can support the ranking of municipalities for a programme, provided that the measure is age-standardised, smoothed and validated.
+
+\begin{table*}[!t]
+\caption{\textbf{Comparison with Brazilian Studies of Ambulatory Care-Sensitive Conditions}}
+\label{tab:sota}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{24mm}p{30mm}p{34mm}p{46mm}p{36mm}@{}}
+\toprule
+Study & Unit and period & Method & Main reported finding & Scope relative to this study \\
+\midrule
+Macinko \emph{et al.} \cite{macinko2010} & Municipalities, 1999--2007 & Panel regression on FHS enrolment & Chronic sensitive admissions 13\% lower with high FHS enrolment & Explanatory; no out-of-sample prediction \\
+Dourado \emph{et al.} \cite{dourado2011} & Country, regions, states, 1999--2007 & Fixed-effects negative binomial panel & Sensitive admissions fell 24\%, 2.5 times faster than other admissions & State level; no spatial inference \\
+Rasella \emph{et al.} \cite{rasella2014} & 1,622 municipalities, 2000--2009 & Fixed-effects negative binomial panel & Consolidated FHS coverage: mortality rate ratio 0.79 (heart diseases) & Mortality outcome; selected municipalities \\
+da Silva and Powell-Jackson \cite{dasilva2017} & 5,506 municipalities, 2000--2014 & First-difference panel & No significant reduction for any of the 19 conditions & Nationwide; explanatory \\
+Pinto and Giovanella \cite{pinto2018} & Country, 2001--2016 & Ecological time series & Standardised sensitive admission rate fell 45\% & National trend only \\
+Mrejen \emph{et al.} \cite{mrejen2021} & 5,411 municipalities, 2000--2014 & Fixed-effects panel & Primary care quality associated with 4 of 24 outcomes & Explanatory; quality rather than coverage \\
+Hone \emph{et al.} \cite{hone2022} & 1.2 million adults, Rio de Janeiro, 2012--2016 & Weighted multilevel Poisson cohort & Each FHS consultation: 3\% lower sensitive admission rate & Individual level; one city \\
+Santos \emph{et al.} \cite{santos2023} & 3,500 municipalities, 2010--2019 & Generalised estimating equations & $-2$\% per year per 10 quality points; $+6.4$\% per bed per 1,000 & Explanatory; no prediction \\
+Bonfim \emph{et al.} \cite{bonfim2024} & Municipalities of Paran\'a, 2014--2019 & Bayesian spatiotemporal model & Ratio $>2$ in nearly half of small and medium municipalities & One state; cardiovascular causes; no allocation \\
+Oliveira \emph{et al.} \cite{oliveira2026} & Country, states, 2000--2022 & Ecological time series & 56.3 million sensitive admissions; stagnation 2015--2019 & National trend only \\
+This study & 5,570 municipalities, 2015--2023 & Age-standardised, smoothed ratio; spatial inference with FDR; temporal and LORO prediction; allocation backtest & $R^2$ 0.683 (OLS); AUC 0.928; prioritisation 1.71 times uniform at 30\% coverage, tied with ranking by the current rate & Predictive and operational; effect size assumed \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The leakage controls matter for this interpretation. Random cross-validation on the same panel would let a model see a municipality's neighbours and future years during training, and, with spatial autocorrelation of 0.30 to 0.38, such leakage could inflate performance \cite{roberts2017}. The same autocorrelation could make intervals that resample municipalities too narrow; the spatial block bootstrap, however, gave intervals of similar width and the same conclusions. The temporal split and the leave-one-region-out protocol ensured that performance was measured on years and regions that the models had not seen, and the permuted-target control ($R^2\approx 0$) is consistent with the absence of leakage.
+
+\subsection{Domain Significance}
+Three findings can be related to established knowledge. First, the regional pattern of Fig.~\ref{fig:regions} is consistent with the interpretation that public admissions measure use of the SUS as well as disease. The Southeast's low admission ratio coincides with the highest private plan coverage, whereas deaths, which SIM records universally, vary less, and the negative OLS coefficient of plan coverage (Table~\ref{tab:coef}) points in the same direction. Because these are ecological associations, they do not establish that private coverage causes the lower public admission ratio. If the interpretation holds, the situation resembles the proxy problem described by Obermeyer \emph{et al.} \cite{obermeyer2019}: a ranking based only on public admissions could under-prioritise populations whose need is met elsewhere or not met at all. The backtest supports this concern: the admission and death rankings were only weakly concordant, the admission ranking reached barely more deaths than uniform coverage, and it covered large and highly insured municipalities least, although their death ratios were similar to those of the rest of the country (Table~\ref{tab:need}). Including the death ratio and plan coverage as predictors does not remove this risk. A composite ranking that gives equal weight to predicted admissions and predicted deaths lost 4\% of the averted admissions and reached about four more percentage points of the deaths, which makes the trade-off between the two objectives explicit for the manager.
+
+Second, the spatial clusters and the positive spatial lag coefficient suggest that some determinants of excess admissions operate at a scale larger than the municipality. Plausible candidates include regional hospital networks, referral patterns and shared social conditions, but none of these was measured in this study. The interpretation is consistent with the role of social characteristics in avoidable admissions reported for Brazil \cite{goncalves2016} and with the mixed association between FHS coverage and admissions \cite{dasilva2017}; if the excess is regional, municipal coverage alone may be insufficient to reduce it.
+
+Third, the persistence of the ranking may explain why simple rules performed well. The same municipalities tended to remain at the top, which suggests that a programme could be planned over several years with a relatively stable list. In the backtest, the whole gain came from prioritising: ranking by the current crude rate averted as many admissions as the OLS ranking and slightly more than the MLP ranking. The models remain useful for what the current rate does not provide, namely forecasts for municipalities whose rates are changing, calibrated probabilities (MLP) and a transparent decomposition of the ranking (OLS).
+
+\subsection{Practical Utility}
+The pipeline can support a state or federal manager in three steps. Each year, after the SIH and SIM files are released, the panel is updated and validated against TabNet; the smoothed ratios, the LISA map and the predicted ratio for the next year are computed; and a ranked list is produced together with the expected admissions per inhabitant. The manager then chooses the coverage level and the equity rule. With a national ranking, the list is designed to maximise the predicted averted admissions; with a state quota, each federative unit receives coverage in proportion to its population at a cost of 3.6\% to 8.2\% of the averted admissions (4.4\% to 7.5\% with the OLS ranking). The interpretable components (the ratio, its smoothed value, the neighbours' values and the additive OLS decomposition) let the manager verify why a municipality appears at the top, and the audit flags identify municipalities whose high ratio may reflect registration artefacts rather than need. Because the current ratio forecast large municipalities better than the models (Table~\ref{tab:count}), a manager could rank large municipalities by their current ratio and rely on the model mainly where the current ratio is noisy; this hybrid rule was not tested.
+
+The choice between a national ranking and a state quota is a policy decision that the model should inform but not make. The national ranking may be preferable when the programme is federally financed and the objective is the largest number of averted admissions; the state quota may be preferable when the programme is co-financed by states or when regional equity is an explicit objective. In the backtest, the cost of the quota was smallest at intermediate and high coverage (4.0\% to 4.8\% at 30\% and 3.6\% to 4.4\% at 50\%, depending on the model), which suggests that equal regional coverage carries a small efficiency cost once a programme has moved beyond a pilot. At 10\% coverage the cost is higher (7.5\% to 8.2\%), and a pilot phase may justifiably concentrate on the largest clusters before the quota is introduced.
+
+The spatial structure also suggests a regional delivery model. Because high-risk municipalities form contiguous clusters (Fig.~\ref{fig:lisa}), a remote monitoring centre could serve several neighbouring municipalities that share hospitals and referral flows, which might reduce fixed costs per covered person; this hypothesis requires cost data that were not analysed here. Finally, budget estimates based on averted admissions may be more informative than estimates based on averted hospital spending: the prioritised municipalities had lower reimbursed values per admission (Table~\ref{tab:cost}), so in the backtest the averted value grew less than the averted admissions.
+
+\subsection{Limitations}
+The study has six main limitations.
+
+\subsubsection{Public admissions are not disease}
+SIH records only SUS admissions. Municipalities with high private plan coverage appear to have lower burden, and the plan coverage variable is a current snapshot rather than a yearly series. Deaths were used as a less access-dependent outcome, but they measure need only in part: a death from these conditions also reflects the quality of care, and the death ratio was much less predictable than the admission ratio. Hospital bed supply (CNES), primary care coverage and a yearly series of plan coverage were not available in the analysed data and were therefore not tested as predictors or strata; they should be added before the ranking is used to allocate resources.
+
+\subsubsection{Assumed intervention effect}
+The relative risks in the allocation scenarios are assumptions informed by heart failure trials and meta-analyses \cite{koehler2018}, \cite{scholte2023}; the effect of a programme on diabetes, hypertension and COPD admissions may differ. The ratio between strategies does not depend on the assumed effect, but the absolute numbers do.
+
+\subsubsection{Measurement simplifications}
+The age structure of the 2022 Census was applied to all years. A sensitivity analysis with an interpolated structure showed negligible changes, but the assumption remains. The empirical Bayes estimator is global rather than spatial; a fully Bayesian spatial model \cite{besag1991}, \cite{riebler2016} could provide better estimates for small municipalities.
+
+\subsubsection{Registration artefacts}
+Of the 166 municipalities flagged for audit, 121 show a pattern compatible with registration artefacts, although a dominant small hospital with short stays may also reflect genuine low-complexity use. Removing them reduced the explained variance of all models and the ratio of prioritised to uniform coverage (from 1.71 to 1.65 at 30\%), without changing the ordering of strategies; their nature should still be verified before deployment.
+
+\subsubsection{Model stability and scope}
+The MLP was less stable than OLS across training periods and fell below persistence with a 2019 cut-off. Both learned models were trained on the smoothed ratio with equal weight per municipality; on the count scale they did not beat persistence in large municipalities and missed the total number of admissions by about 8\%, in opposite directions. A model fitted directly to counts with a Poisson loss and offset $E$ was not evaluated. No hyperparameter search and no tree ensembles were evaluated, and no post hoc attribution method was applied to the MLP.
+
+\subsubsection{No external or prospective validation}
+The backtest is retrospective and uses the realised 2023 admissions. No programme was deployed, so the averted admissions are counterfactual estimates under the stated assumptions, not observed outcomes.
+
+%=====================================================================
+\section{Conclusion and Future Scope}
+\label{sec:conclusion}
+
+\subsection{Conclusion}
+This study built a validated, nationwide and fully public pipeline to measure, locate, predict and value the municipal burden of chronic ambulatory care-sensitive conditions in Brazil. The age-standardised burden was spatially clustered in every year and region, next-year risk was predicted with an $R^2$ of 0.68, and high-risk municipalities were identified with an AUC of 0.93. A transparent linear model performed as well as a neural network ensemble in prediction and allocation and was more stable; we therefore propose it as the reference for operational ranking, pending external and prospective validation, with the ensemble as an option when calibrated probabilities are needed. Under the stated assumptions, prioritising municipalities averted 1.4 to 2.6 times more admissions than uniform coverage in the 2023 backtest (1.4 to 2.4 times without the audit municipalities) and reached 94\% to 98\% of an oracle ceiling, and a per-state quota equalised regional coverage at a cost of 3.6\% to 8.2\% of that gain. Ranking by the current rate achieved the same gain as the learned models, so the main operational message is to prioritise, even with the current crude rate, on a validated and audited panel; the models add forecasts for small municipalities, calibration and transparency rather than more averted admissions. On the scale of observed admission counts, the learned models matched persistence overall and were worse in municipalities above 100,000 inhabitants.
+
+\subsection{Future Scope}
+Three lines of work follow from these results.
+\begin{enumerate}
+\item \emph{Better measurement:} replace the global empirical Bayes estimator with a spatial Bayesian model, add yearly primary care coverage and socioeconomic indicators, and analyse each condition separately.
+\item \emph{Decision support:} deliver the yearly ranking, the cluster maps and the additive explanations in a dashboard for state and federal managers, with the equity rule as an explicit user choice.
+\item \emph{Causal evaluation:} when a remote monitoring programme is deployed, use the ranking to design a stepped or randomised rollout, so that the assumed relative risks can be replaced by estimated ones.
+\end{enumerate}
+
+%=====================================================================
+\section*{Dataset and Code Availability}
+All input data are public: SIH and SIM microdata from DATASUS \cite{datasus}, population and meshes from IBGE \cite{ibge}, and plan coverage from ANS \cite{ans}. The extraction, validation, modelling and figure code is available at \insertdata{public repository URL, e.g., GitHub, with the tag or commit used for this article}.
+
+\section*{Acknowledgment}
+\insertdata{Institutional acknowledgments.} In accordance with the IEEE Access policy on artificial intelligence, the authors disclose that \insertdata{name and version of the AI system} was used to \insertdata{describe the use, e.g., draft and edit the text of Sections I--VI and prepare the figure code}. The authors reviewed and verified all content, numbers and references and take full responsibility for the article.
+
+\section*{Author Contributions}
+\insertdata{CRediT roles per author: Conceptualization; Methodology; Software; Validation; Formal Analysis; Investigation; Data Curation; Writing---Original Draft; Writing---Review and Editing; Visualization; Supervision; Project Administration; Funding Acquisition.}
+
+\section*{Institutional Review Board Statement}
+This study used only public, anonymised and aggregated secondary data. \insertdata{Confirm the applicable rule, e.g., exemption from ethics committee review under Brazilian National Health Council Resolution 510/2016 for research with public domain information, or the committee approval number.}
+
+\section*{Informed Consent}
+Not applicable: no individual was contacted and no identifiable data were used.
+
+\section*{Conflict of Interest}
+\insertdata{The authors declare no conflict of interest (confirm).}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\begin{IEEEbiographynophoto}{\insertdata{First Author}}
+\insertdata{Degrees with field, institution, city and year; current position and affiliation; research interests. Replace this environment with IEEEbiography and a 1 in $\times$ 1.25 in photograph if available.}
+\end{IEEEbiographynophoto}
+
+\begin{IEEEbiographynophoto}{\insertdata{Second Author}}
+\insertdata{Degrees, current position and research interests.}
+\end{IEEEbiographynophoto}
+
+\begin{IEEEbiographynophoto}{\insertdata{Third Author}}
+\insertdata{Degrees, current position and research interests.}
+\end{IEEEbiographynophoto}
+
+\EOD
+
+\end{document}

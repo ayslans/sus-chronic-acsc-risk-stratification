@@ -1,0 +1,3742 @@
+{
+ "billings1993": {
+  "doi": "10.1377/hlthaff.12.1.162",
+  "openalex_id": "W1979640865",
+  "cited_by": 1159,
+  "n_citing_2021plus": 142,
+  "candidates": [
+   {
+    "title": "The Child Opportunity Index 2.0 and Hospitalizations for Ambulatory Care Sensitive Conditions",
+    "year": 2021,
+    "doi": "https://doi.org/10.1542/peds.2020-032755",
+    "type": "article",
+    "cited_by": 116,
+    "journal": "PEDIATRICS",
+    "authors": [
+     "Molly K. Krager",
+     "Henry T. Puls",
+     "Jessica L. Bettenhausen",
+     "Matt Hall",
+     "Cary W. Thurm",
+     "Laura M. Plencner"
+    ]
+   },
+   {
+    "title": "Hospitalization for ambulatory care sensitive conditions: What conditions make inter-country comparisons possible?",
+    "year": 2021,
+    "doi": "https://doi.org/10.1016/j.hpopen.2021.100030",
+    "type": "article",
+    "cited_by": 41,
+    "journal": "Health Policy OPEN",
+    "authors": [
+     "João Victor Rocha",
+     "Rui Manuel Santana",
+     "Juan Eduardo Tello"
+    ]
+   },
+   {
+    "title": "The impact of ambulatory care spending, continuity and processes of care on ambulatory care sensitive hospitalizations",
+    "year": 2022,
+    "doi": "https://doi.org/10.1007/s10198-022-01428-y",
+    "type": "article",
+    "cited_by": 24,
+    "journal": "The European Journal of Health Economics",
+    "authors": [
+     "Wiebke Schuettig",
+     "Leonie Sundmacher"
+    ]
+   },
+   {
+    "title": "Quantifying Ambulatory Care Use Preceding Emergency Department Visits and Hospitalizations for Ambulatory Care Sensitive Conditions",
+    "year": 2021,
+    "doi": "https://doi.org/10.1097/jmq.0000000000000029",
+    "type": "article",
+    "cited_by": 3,
+    "journal": "American Journal of Medical Quality",
+    "authors": [
+     "Sharmistha Dev",
+     "Jason Elliott Goldstick",
+     "Timothy Peterson",
+     "Jeffrey C. Brenner",
+     "Mahshid Abir"
+    ]
+   },
+   {
+    "title": "National Norms for Hospitalizations Due to Ambulatory Care Sensitive Conditions among Adults in the US",
+    "year": 2023,
+    "doi": "https://doi.org/10.1007/s11606-023-08161-z",
+    "type": "article",
+    "cited_by": 36,
+    "journal": "Journal of General Internal Medicine",
+    "authors": [
+     "Christine Loyd",
+     "Kylie Blue",
+     "Laci M. Turner",
+     "Ashley Weber",
+     "Ashley Guy",
+     "Yue Zhang"
+    ]
+   },
+   {
+    "title": "Complex community health and social care interventions – Which features lead to reductions in hospitalizations for ambulatory care sensitive conditions? A systematic literature review",
+    "year": 2022,
+    "doi": "https://doi.org/10.1016/j.healthpol.2022.10.003",
+    "type": "review",
+    "cited_by": 30,
+    "journal": "Health Policy",
+    "authors": [
+     "Lize Duminy",
+     "Vanessa Ress",
+     "Eva‐Maria Wild"
+    ]
+   },
+   {
+    "title": "Evaluating health systems through ambulatory care-sensitive conditions",
+    "year": 2025,
+    "doi": "https://doi.org/10.26633/rpsp.2025.75",
+    "type": "article",
+    "cited_by": 5,
+    "journal": "Revista Panamericana de Salud Pública",
+    "authors": [
+     "Sofía Castro Vargas",
+     "Sebastian Bauhoff"
+    ]
+   },
+   {
+    "title": "Ambulatory Care Sensitive Conditions in Pediatrics: Time for a Reassessment",
+    "year": 2021,
+    "doi": "https://doi.org/10.1542/peds.2021-050598",
+    "type": "article",
+    "cited_by": 5,
+    "journal": "PEDIATRICS",
+    "authors": [
+     "Sam Lu"
+    ]
+   }
+  ]
+ },
+ "alfradique2009": {
+  "doi": "10.1590/S0102-311X2009000600016",
+  "openalex_id": "W2160179060",
+  "cited_by": 814,
+  "n_citing_2021plus": 84,
+  "candidates": [
+   {
+    "title": "Hospitalizations for ambulatory care-sensitive conditions in children, Rondônia, Brazil, 2008-2019",
+    "year": 2023,
+    "doi": "https://doi.org/10.1590/1413-81232023284.07902022",
+    "type": "article",
+    "cited_by": 11,
+    "journal": "Ciência & Saúde Coletiva",
+    "authors": [
+     "Adria da Silva Santos",
+     "Lorena Rios Castro",
+     "Jeanne Lúcia Gadelha Freitas",
+     "Daniela Ferreira Borba Cavalcante",
+     "Priscilla Perez da Silva Pereira",
+     "Tatiana Michelle Catão de Oliveira"
+    ]
+   },
+   {
+    "title": "Hospitalizations for ambulatory care-sensitive conditions in Brazil from 2000 to 2022: trends and challenges",
+    "year": 2026,
+    "doi": "https://doi.org/10.1590/1413-8123202631.14422024",
+    "type": "article",
+    "cited_by": 2,
+    "journal": "Ciência & Saúde Coletiva",
+    "authors": [
+     "Suelen Carlos de Oliveira",
+     "Lúcia de Fatima Nascimento de Queiroz",
+     "Carla Lourenço Tavares de Andrade",
+     "Mariana Vercesi de Albuquerque",
+     "Luciana Dias de Lima",
+     "Elzo Pereira Pinto"
+    ]
+   },
+   {
+    "title": "The effect of primary care policy changes on hospitalisation for ambulatory care sensitive conditions: notes from Brazil",
+    "year": 2021,
+    "doi": "https://doi.org/10.1016/j.puhe.2021.09.028",
+    "type": "article",
+    "cited_by": 8,
+    "journal": "Public Health",
+    "authors": [
+     "Raphael Mendonça Guimarães",
+     "Laís Pimenta Ribeiro dos Santos",
+     "Aline Gonçalves Pereira",
+     "Leonardo Graever"
+    ]
+   },
+   {
+    "title": "Admissions due to ambulatory care-sensitive conditions (ACSC): an analysis based on socio-demographic characteristics, Brazil and regions, 2010 to 2019",
+    "year": 2022,
+    "doi": "https://doi.org/10.1590/1980-549720220012",
+    "type": "article",
+    "cited_by": 36,
+    "journal": "Revista Brasileira de Epidemiologia",
+    "authors": [
+     "Filipe Malta dos Santos",
+     "César Macieira",
+     "Antônio Thomaz Gonzaga da Matta Machado",
+     "Elis Borde",
+     "Alaneir Fátima dos Santos"
+    ]
+   },
+   {
+    "title": "Factors associated with mortality of the elderly due to ambulatory care sensitive conditions, between 2008 and 2018, in the Federal District, Brazil",
+    "year": 2022,
+    "doi": "https://doi.org/10.1371/journal.pone.0272650",
+    "type": "article",
+    "cited_by": 12,
+    "journal": "PLoS ONE",
+    "authors": [
+     "Geraldo Marques da Costa",
+     "Mauro Niskier Sanchez",
+     "Helena Eri Shimizu"
+    ]
+   },
+   {
+    "title": "Costs and characteristics of admissions due to ambulatory care-sensitive conditions in children under one year of age in São Paulo, Brazil",
+    "year": 2025,
+    "doi": "https://doi.org/10.1590/1413-81232025301.15512023",
+    "type": "article",
+    "cited_by": 9,
+    "journal": "Ciência & Saúde Coletiva",
+    "authors": [
+     "Lays Janaina Prazeres Marques",
+     "Antônio Carlos Pereira",
+     "Augusto Cesar Sousa Raimundo"
+    ]
+   },
+   {
+    "title": "INTERNAÇÕES HOSPITALARES POR CONDIÇÕES SENSÍVEIS À ATENÇÃO PRIMÁRIA EM SERGIPE - BRASIL: UM ESTUDO ECOLÓGICO",
+    "year": 2024,
+    "doi": "https://doi.org/10.56238/arev6n3-349",
+    "type": "article",
+    "cited_by": 2,
+    "journal": "Aracê.",
+    "authors": [
+     "Cátia Maria Justo",
+     "Marco Aurélio de Oliveira Góes",
+     "Fúlvio Borges Nedel",
+     "Kleyton de Andrade Bastos"
+    ]
+   },
+   {
+    "title": "Evaluating health systems through ambulatory care-sensitive conditions",
+    "year": 2025,
+    "doi": "https://doi.org/10.26633/rpsp.2025.75",
+    "type": "article",
+    "cited_by": 5,
+    "journal": "Revista Panamericana de Salud Pública",
+    "authors": [
+     "Sofía Castro Vargas",
+     "Sebastian Bauhoff"
+    ]
+   }
+  ]
+ },
+ "rosano2013": {
+  "doi": "10.1093/eurpub/cks053",
+  "openalex_id": "W2129513160",
+  "cited_by": 470,
+  "n_citing_2021plus": 134,
+  "candidates": [
+   {
+    "title": "Private Equity Acquisition in Primary Care and Avoidable Hospitalizations",
+    "year": 2026,
+    "doi": "https://doi.org/10.1001/jamahealthforum.2026.1045",
+    "type": "article",
+    "cited_by": 4,
+    "journal": "JAMA Health Forum",
+    "authors": [
+     "Meehir N. Dixit",
+     "Alexander P. Philips",
+     "Amal N. Trivedi",
+     "Christopher Whaley",
+     "Yashaswini Singh"
+    ]
+   },
+   {
+    "title": "Using Ambulatory Care Sensitive Conditions to Assess Primary Health Care Performance during Disasters: A Systematic Review",
+    "year": 2022,
+    "doi": "https://doi.org/10.3390/ijerph19159193",
+    "type": "review",
+    "cited_by": 18,
+    "journal": "International Journal of Environmental Research and Public Health",
+    "authors": [
+     "Alessandro Lamberti-Castronuovo",
+     "Martina Valente",
+     "Chiara Aleni",
+     "Ives Hubloue",
+     "Luca Ragazzoni",
+     "Francesco Barone‐Adesi"
+    ]
+   },
+   {
+    "title": "Equity Meets Primary-Care-Sensitive Performance: A Longitudinal Benchmark of Cost-Related Unmet Care and Avoidable Hospitalization in Europe",
+    "year": 2026,
+    "doi": "https://doi.org/10.3390/healthcare14193294",
+    "type": "article",
+    "cited_by": 0,
+    "journal": "Healthcare",
+    "authors": [
+     "Fatih Özcan",
+     "Tuna Can Güleç",
+     "Merve VATANSEVER BALCAN",
+     "Elif Sıdal Gültekin",
+     "Sena Sönmez"
+    ]
+   },
+   {
+    "title": "Primary care payment models and avoidable hospitalizations in Ontario, Canada: A multivalued treatment effects analysis",
+    "year": 2024,
+    "doi": "https://doi.org/10.1002/hec.4872",
+    "type": "article",
+    "cited_by": 11,
+    "journal": "Health Economics",
+    "authors": [
+     "Nibene Habib Somé",
+     "Rose Anne Devlin",
+     "Nirav Mehta",
+     "Sisira Sarma"
+    ]
+   },
+   {
+    "title": "Integrative review of the literature on hospitalizations of older people for conditions sensitive to Primary Care in Brazil",
+    "year": 2025,
+    "doi": "https://doi.org/10.1590/1413-812320242911.16402023",
+    "type": "review",
+    "cited_by": 5,
+    "journal": "Ciência & Saúde Coletiva",
+    "authors": [
+     "Dália Elena Romero",
+     "Nathália Andrade de Souza",
+     "Vinícius de Souza Silva Carvalho",
+     "Aline Pinto Marques",
+     "Gabriela Almeida",
+     "J. Telles de Oliveira lima Sales"
+    ]
+   },
+   {
+    "title": "Avoidable hospitalizations and access to primary care: comparisons among Italians, resident immigrants and undocumented immigrants in administrative hospital discharge records",
+    "year": 2022,
+    "doi": "https://doi.org/10.1016/j.eclinm.2022.101345",
+    "type": "article",
+    "cited_by": 27,
+    "journal": "EClinicalMedicine",
+    "authors": [
+     "Chiara Allegri",
+     "Helen Banks",
+     "Carlo Devillanova"
+    ]
+   },
+   {
+    "title": "Evaluating the impact of the 2010 Swedish choice reform in primary health care on avoidable hospitalization and socioeconomic inequities: an interrupted time series analysis using register data",
+    "year": 2024,
+    "doi": "https://doi.org/10.1186/s12913-024-11434-w",
+    "type": "article",
+    "cited_by": 14,
+    "journal": "BMC Health Services Research",
+    "authors": [
+     "Per E. Gustafsson",
+     "Osvaldo Fonseca‐Rodríguez",
+     "Miguel San Sebastiån",
+     "Bo Burström",
+     "Paola A. Mosquera"
+    ]
+   },
+   {
+    "title": "Number of health care teams and hospitalizations due to primary care sensitive conditions",
+    "year": 2022,
+    "doi": "https://doi.org/10.1590/1413-81232022277.20952021",
+    "type": "article",
+    "cited_by": 23,
+    "journal": "Ciência & Saúde Coletiva",
+    "authors": [
+     "Márcio Antônio Alves Veloso",
+     "Antônio Prates Caldeira"
+    ]
+   }
+  ]
+ },
+ "paim2011": {
+  "doi": "10.1016/S0140-6736(11)60054-8",
+  "openalex_id": "W1965673962",
+  "cited_by": 3281,
+  "n_citing_2021plus": 453,
+  "candidates": [
+   {
+    "title": "Scalable ETL Pipeline for Health Data Ingestion: Application to the Brazilian Unified Health System (SUS)",
+    "year": 2026,
+    "doi": "https://doi.org/10.21728/asklepion.2026v5n1e-132",
+    "type": "article",
+    "cited_by": 1,
+    "journal": "Asklepion Informação em Saúde",
+    "authors": [
+     "Andre Massahiro Shimaoka",
+     "Maria Elisabete Salvador",
+     "José Marcio Duarte",
+     "Antonio Carlos da Silva",
+     "Luciano Rodrigo Lopes",
+     "Paulo Bandiera‐Paiva"
+    ]
+   },
+   {
+    "title": "Thirty-five years of Brazil's Unified Health System (SUS): from Alma-ata to the climate challenge",
+    "year": 2025,
+    "doi": "https://doi.org/10.1016/j.lana.2025.101295",
+    "type": "article",
+    "cited_by": 15,
+    "journal": "The Lancet Regional Health - Americas",
+    "authors": [
+     "Alexandre Padilha",
+     "Adriano Massuda",
+     "Florentino Leônidas",
+     "Andreza Davidian"
+    ]
+   },
+   {
+    "title": "The Principles of Brazil's Unified Health System (SUS) and Current Challenges to Ensuring Universal Access to Healthcare",
+    "year": 2026,
+    "doi": "https://doi.org/10.66104/0d2dzk71",
+    "type": "article",
+    "cited_by": 0,
+    "journal": "Revista Saúde dos Vales",
+    "authors": [
+     "Helenitta Melo da Silva Alves",
+     "Juliana Reis de Alcantara",
+     "Simonia Mara De Oliveira",
+     "Karen de Fátima Figueroa Bohórquez",
+     "Alanir Aparecida da Silva",
+     "Juliana Aparecida Pereira Ribeiro"
+    ]
+   },
+   {
+    "title": "MONITORAMENTO DO TRATAMENTO DE PACIENTES COM ARTRITE REUMATOIDE NO ÂMBITO DO SISTEMA ÚNICO DE SAÚDE (SUS)",
+    "year": 2025,
+    "doi": "https://doi.org/10.56238/arev7n7-154",
+    "type": "article",
+    "cited_by": 1,
+    "journal": "Aracê.",
+    "authors": [
+     "Cynthia Simões da Silva",
+     "Marina Raijche Mattozo Rover",
+     "Filipe Carvalho MATHEUS"
+    ]
+   },
+   {
+    "title": "Escrever sobre o SUS é valorizá-lo? Análise do interesse digital pelo Sistema Único de Saúde após sua inserção no Exame Nacional do Ensino Médio",
+    "year": 2026,
+    "doi": "https://doi.org/10.36557/2674-8169.2026v8n11p1029-1036",
+    "type": "article",
+    "cited_by": 0,
+    "journal": "Brazilian Journal of Implantology and Health Sciences",
+    "authors": [
+     "Caroline Pereira Sutani Andrade",
+     "Hadassa Barros de Pieri",
+     "Mariana Lopes Galante",
+     "Maryana Carmello da Costa",
+     "Gabriele Alves dos Santos",
+     "Giulia Vaz da Silva"
+    ]
+   },
+   {
+    "title": "ADAPTAÇÃO TRANSCULTURAL E VALIDAÇÃO DA CLASSIFICAÇÃO DOS NÍVEIS DE DANO ASSOCIADOS A EVENTOS DE SEGURANÇA DO PACIENTE DO NHS ENGLAND PARA O SISTEMA ÚNICO DE SAÚDE (SUS): UM PROTOCOLO DE ESTUDO",
+    "year": 2026,
+    "doi": "https://doi.org/10.56238/revgeov17n6-102",
+    "type": "article",
+    "cited_by": 0,
+    "journal": "Revista de Geopolítica",
+    "authors": [
+     "Márcia Amaral Dal Sasso",
+     "Ádala Nayana de Sousa Mata",
+     "Grasiela Piuvezam",
+     "Helaine Carneiro Capucho"
+    ]
+   },
+   {
+    "title": "A Multi-Criteria Approach to Assess the Performance of the Brazilian Unified Health System",
+    "year": 2022,
+    "doi": "https://doi.org/10.3390/ijerph191811478",
+    "type": "article",
+    "cited_by": 8,
+    "journal": "International Journal of Environmental Research and Public Health",
+    "authors": [
+     "Renan Felinto de Farias Aires",
+     "Camila Cristina Rodrigues Salgado"
+    ]
+   },
+   {
+    "title": "Challenges and opportunities in the Brazilian Unified Health System: Pathways to sustainability and equity",
+    "year": 2025,
+    "doi": "https://doi.org/10.1016/j.puhe.2025.105844",
+    "type": "review",
+    "cited_by": 22,
+    "journal": "Public Health",
+    "authors": [
+     "Daniela Laranja Gomes Rodrigues"
+    ]
+   }
+  ]
+ },
+ "schmidt2011": {
+  "doi": "10.1016/S0140-6736(11)60135-9",
+  "openalex_id": "W2168195699",
+  "cited_by": 2240,
+  "n_citing_2021plus": 276,
+  "candidates": [
+   {
+    "title": "Income inequality and non-communicable disease mortality and morbidity in Brazil States: a longitudinal analysis 2002-2017",
+    "year": 2021,
+    "doi": "https://doi.org/10.1016/j.lana.2021.100042",
+    "type": "article",
+    "cited_by": 42,
+    "journal": "The Lancet Regional Health - Americas",
+    "authors": [
+     "Renato Simões Gaspar",
+     "Ludovico Rossi",
+     "Thomas Hone",
+     "André Zuanazzi Dornelles"
+    ]
+   },
+   {
+    "title": "Socioeconomic determinants and inequalities in the prevalence of non-communicable diseases in Saudi Arabia",
+    "year": 2021,
+    "doi": "https://doi.org/10.1186/s12939-021-01510-6",
+    "type": "article",
+    "cited_by": 71,
+    "journal": "International Journal for Equity in Health",
+    "authors": [
+     "Mohammed Khaled Al‐Hanawi"
+    ]
+   },
+   {
+    "title": "Barriers to access to medicines for non-communicable diseases for patients using the Brazilian Unified Health System (SUS)",
+    "year": 2021,
+    "doi": "https://doi.org/10.1590/s2175-979020200001181016",
+    "type": "article",
+    "cited_by": 6,
+    "journal": "Brazilian Journal of Pharmaceutical Sciences",
+    "authors": [
+     "Samara Ramalho Matta",
+     "Andréa Dâmaso Bertoldi",
+     "Isabel Cristina Martins Emmerick",
+     "Vera Lúcia Luiza"
+    ]
+   },
+   {
+    "title": "Premature mortality due to non-communicable diseases in Brazilian municipalities estimated for the three-year periods of 2010 to 2012 and 2015 to 2017",
+    "year": 2021,
+    "doi": "https://doi.org/10.1590/1980-549720210005.supl.1",
+    "type": "article",
+    "cited_by": 25,
+    "journal": "Revista Brasileira de Epidemiologia",
+    "authors": [
+     "Laís Santos de Magalhães Cardoso",
+     "Renato Azeredo Teixeira",
+     "Antônio Luiz Pinho Ribeiro",
+     "Déborah Carvalho Malta"
+    ]
+   },
+   {
+    "title": "Fifteen-Year Trends in Behavioral Risk Factors and Metabolic Health Conditions for Non-Communicable Diseases: Persistent Race and Gender Inequalities in Brazil",
+    "year": 2026,
+    "doi": "https://doi.org/10.1007/s40615-026-02852-z",
+    "type": "article",
+    "cited_by": 0,
+    "journal": "Journal of Racial and Ethnic Health Disparities",
+    "authors": [
+     "Matheus De Carlos Oliveira",
+     "Augusto Henrique Roiz Druziani",
+     "Francilara Lucinede de Abreu",
+     "Luís Eduardo Soares‐Santos",
+     "Leandro F. M. Rezende",
+     "Rodrigo García-Cerde"
+    ]
+   },
+   {
+    "title": "Prevalence of Multimorbidity of Chronic Noncommunicable Diseases in Brazil: Population-Based Study",
+    "year": 2021,
+    "doi": "https://doi.org/10.2196/29693",
+    "type": "article",
+    "cited_by": 62,
+    "journal": "JMIR Public Health and Surveillance",
+    "authors": [
+     "Xin Shi",
+     "Simone Maria da Silva Lima",
+     "Caroline Maria de Miranda Mota",
+     "Ying Lü",
+     "Randall Scott Stafford",
+     "Corintho Viana Pereira"
+    ]
+   },
+   {
+    "title": "Comparison of Cardiovascular Disease Burden between Brazil and Denmark (1990–2021) Based on Global Burden of Disease: Availability of Universal Health System Is Not Enough",
+    "year": 2026,
+    "doi": "https://doi.org/10.5334/gh.1523",
+    "type": "article",
+    "cited_by": 1,
+    "journal": "Global Heart",
+    "authors": [
+     "Raphael Mendonça Guimarães",
+     "Isabella Tredler Zajdhaft",
+     "Laís Pimenta Ribeiro dos Santos",
+     "Leonardo Graever",
+     "Alixandre Vieira Araujo",
+     "Davidis Bechelli Correia da Silva"
+    ]
+   },
+   {
+    "title": "The direct and indirect costs of cardiovascular diseases in Brazil",
+    "year": 2022,
+    "doi": "https://doi.org/10.1371/journal.pone.0278891",
+    "type": "article",
+    "cited_by": 17,
+    "journal": "PLoS ONE",
+    "authors": [
+     "Jevuks Matheus de Araújo",
+     "Rômulo Eufrosino de Alencar Rodrigues",
+     "Adélia da Costa Pereira de Arruda Neta",
+     "Flávia Emília Leite de Lima Ferreira",
+     "Rafaela Lira Formiga Cavalcanti de Lima",
+     "Rodrigo Pinheiro de Tolêdo Vianna"
+    ]
+   }
+  ]
+ },
+ "macinko2010": {
+  "doi": "10.1377/hlthaff.2010.0251",
+  "openalex_id": "W2116639139",
+  "cited_by": 299,
+  "n_citing_2021plus": 17,
+  "candidates": [
+   {
+    "title": "Number of health care teams and hospitalizations due to primary care sensitive conditions",
+    "year": 2022,
+    "doi": "https://doi.org/10.1590/1413-81232022277.20952021",
+    "type": "article",
+    "cited_by": 23,
+    "journal": "Ciência & Saúde Coletiva",
+    "authors": [
+     "Márcio Antônio Alves Veloso",
+     "Antônio Prates Caldeira"
+    ]
+   },
+   {
+    "title": "Impact of expansion of primary care in child health: a population-based panel study in municipalities in the Brazilian Amazon",
+    "year": 2022,
+    "doi": "https://doi.org/10.1136/bmjopen-2021-048897",
+    "type": "article",
+    "cited_by": 15,
+    "journal": "BMJ Open",
+    "authors": [
+     "Vânia Cristina Campelo Barroso Carneiro",
+     "Paulo de Tarso Ribeiro de Oliveira",
+     "Saúl Rassy Carneiro",
+     "Marinalva Cardoso Maciel",
+     "Janari da Silva Pedroso"
+    ]
+   },
+   {
+    "title": "Resilience and health systems performance: admissions for ambulatory care-sensitive chronic conditions",
+    "year": 2025,
+    "doi": "https://doi.org/10.1590/1413-81232025306.21422024",
+    "type": "article",
+    "cited_by": 7,
+    "journal": "Ciência & Saúde Coletiva",
+    "authors": [
+     "Marla Presa Raulino Schilling",
+     "Margareth Crisóstomo Portela",
+     "Mariana Vercesi de Albuquerque",
+     "Mônica Silva Martins"
+    ]
+   },
+   {
+    "title": "The impact of residency training in family medicine on hospital admissions due to Ambulatory-care Sensitive Conditions in Rio de Janeiro",
+    "year": 2023,
+    "doi": "https://doi.org/10.1371/journal.pgph.0000547",
+    "type": "article",
+    "cited_by": 8,
+    "journal": "PLOS Global Public Health",
+    "authors": [
+     "Adelson Guaraci Jantsch",
+     "Bo Burström",
+     "Gunnar H. Nilsson",
+     "Antônio Ponce de León"
+    ]
+   },
+   {
+    "title": "Is primary health care worth it in the long run? Evidence from Brazil",
+    "year": 2023,
+    "doi": "https://doi.org/10.1002/hec.4676",
+    "type": "article",
+    "cited_by": 10,
+    "journal": "Health Economics",
+    "authors": [
+     "Natalia Nunes Ferreira‐Batista",
+     "Adriano Dutra Teixeira",
+     "María Dolores Montoya Díaz",
+     "Fernando Antônio Slaibe Postali",
+     "Rodrigo Moreno‐Serra",
+     "James Love-Koh"
+    ]
+   },
+   {
+    "title": "A Comparative Case Study: Does the Organization of Primary Health Care in Brazil and Turkey Contribute to Reducing Disparities in Access to Care?",
+    "year": 2021,
+    "doi": "https://doi.org/10.1080/23288604.2021.1939931",
+    "type": "article",
+    "cited_by": 27,
+    "journal": "Health Systems & Reform",
+    "authors": [
+     "Ece A. Özçelik",
+     "Adriano Massuda",
+     "Márcia C. Castro",
+     "Enis Barış"
+    ]
+   },
+   {
+    "title": "Primary care coverage and individual health: evidence from a likelihood model using biomarkers in Brazil",
+    "year": 2021,
+    "doi": "https://doi.org/10.1186/s12913-021-07329-9",
+    "type": "article",
+    "cited_by": 7,
+    "journal": "BMC Health Services Research",
+    "authors": [
+     "Fernando Antônio Slaibe Postali",
+     "María Dolores Montoya Díaz",
+     "Natalia Nunes Ferreira‐Batista",
+     "Adriano Dutra Teixeira",
+     "Rodrigo Moreno‐Serra"
+    ]
+   },
+   {
+    "title": "Asthma hospitalization rates by age group and region among children and adolescents in Brazil from 2019 to 2023",
+    "year": 2026,
+    "doi": "https://doi.org/10.1186/s12982-026-03140-1",
+    "type": "article",
+    "cited_by": 0,
+    "journal": "Discover Public Health",
+    "authors": [
+     "Núbia Gabriela Silva",
+     "Larissa Silva Magalhães",
+     "Hellen Kássia Rezende Silva",
+     "Sofia Guimarães Antunes",
+     "Ana Camila Costa Chaves Gallieta",
+     "Linda M Gibson-Young"
+    ]
+   }
+  ]
+ },
+ "dourado2011": {
+  "doi": "10.1097/MLR.0b013e31820fc39f",
+  "openalex_id": "W2001934581",
+  "cited_by": 171,
+  "n_citing_2021plus": 11,
+  "candidates": [
+   {
+    "title": "Hospitalizations for ambulatory care-sensitive conditions in Brazil from 2000 to 2022: trends and challenges",
+    "year": 2026,
+    "doi": "https://doi.org/10.1590/1413-8123202631.14422024",
+    "type": "article",
+    "cited_by": 2,
+    "journal": "Ciência & Saúde Coletiva",
+    "authors": [
+     "Suelen Carlos de Oliveira",
+     "Lúcia de Fatima Nascimento de Queiroz",
+     "Carla Lourenço Tavares de Andrade",
+     "Mariana Vercesi de Albuquerque",
+     "Luciana Dias de Lima",
+     "Elzo Pereira Pinto"
+    ]
+   },
+   {
+    "title": "Trend of hospitalizations for ambulatory care sensitive conditions and related aspects in Sergipe, 2010 to 2019",
+    "year": 2022,
+    "doi": "https://doi.org/10.21876/rcshci.v12i2.1193",
+    "type": "article",
+    "cited_by": 1,
+    "journal": "REVISTA CIÊNCIAS EM SAÚDE",
+    "authors": [
+     "Rynat Dasaev Oliveira Chagas",
+     "João Batista Cavalcante Filho",
+     "Marco Antônio Prado Nunes"
+    ]
+   },
+   {
+    "title": "The impact of residency training in family medicine on hospital admissions due to Ambulatory-care Sensitive Conditions in Rio de Janeiro",
+    "year": 2023,
+    "doi": "https://doi.org/10.1371/journal.pgph.0000547",
+    "type": "article",
+    "cited_by": 8,
+    "journal": "PLOS Global Public Health",
+    "authors": [
+     "Adelson Guaraci Jantsch",
+     "Bo Burström",
+     "Gunnar H. Nilsson",
+     "Antônio Ponce de León"
+    ]
+   },
+   {
+    "title": "Evaluating the impact of social determinants, conditional cash transfers and primary health care on HIV/AIDS: Study protocol of a retrospective and forecasting approach based on the data integration with a cohort of 100 million Brazilians",
+    "year": 2022,
+    "doi": "https://doi.org/10.1371/journal.pone.0265253",
+    "type": "article",
+    "cited_by": 11,
+    "journal": "PLoS ONE",
+    "authors": [
+     "Davide Rasella",
+     "Gabriel Alves de Sampaio Morais",
+     "Rodrigo Volmir Rezende Anderle",
+     "Andréa Ferreira da Silva",
+     "Iracema Lua",
+     "Ronaldo de Almeida Coelho"
+    ]
+   },
+   {
+    "title": "Can Primary Care Soften the Fiscal Impact of Population Ageing? Evidence From Brazil's Hospital System",
+    "year": 2026,
+    "doi": "https://doi.org/10.1002/hpm.70144",
+    "type": "article",
+    "cited_by": 1,
+    "journal": "The International Journal of Health Planning and Management",
+    "authors": [
+     "Fernando Antonio Ignacio González"
+    ]
+   },
+   {
+    "title": "Assessing the impact of the 2008 health reform in Ecuador on the performance of primary health care services: an interrupted time series analysis",
+    "year": 2021,
+    "doi": "https://doi.org/10.1186/s12939-021-01495-2",
+    "type": "article",
+    "cited_by": 14,
+    "journal": "International Journal for Equity in Health",
+    "authors": [
+     "Sergio Flores",
+     "Miguel San Sebastiån"
+    ]
+   },
+   {
+    "title": "Direct cost of systemic arterial hypertension and its complications in the circulatory system from the perspective of the Brazilian public health system in 2019",
+    "year": 2021,
+    "doi": "https://doi.org/10.1371/journal.pone.0253063",
+    "type": "article",
+    "cited_by": 19,
+    "journal": "PLoS ONE",
+    "authors": [
+     "Daniel da Silva Pereira Curado",
+     "Dalila Fernandes Gomes",
+     "Thales Brendon Castano Silva",
+     "Paulo Henrique Ribeiro Fernandes Almeida",
+     "Noêmia Urruth Leão Tavares",
+     "Camila Alves Areda"
+    ]
+   },
+   {
+    "title": "Performance assessment of primary health care services using data envelopment analysis and the quality-adjusted malmquist index",
+    "year": 2023,
+    "doi": "https://doi.org/10.1080/01605682.2023.2197928",
+    "type": "article",
+    "cited_by": 17,
+    "journal": "Journal of the Operational Research Society",
+    "authors": [
+     "Nuno de Mattos Capeletti",
+     "Carla A. F. Amado",
+     "Sérgio P. Santos"
+    ]
+   }
+  ]
+ },
+ "rasella2014": {
+  "doi": "10.1136/bmj.g4014",
+  "openalex_id": "W1965224892",
+  "cited_by": 424,
+  "n_citing_2021plus": 32,
+  "candidates": [
+   {
+    "title": "The quality of alternative models of primary health care and morbidity and mortality in Brazil: a national longitudinal analysis",
+    "year": 2021,
+    "doi": "https://doi.org/10.1016/j.lana.2021.100034",
+    "type": "article",
+    "cited_by": 31,
+    "journal": "The Lancet Regional Health - Americas",
+    "authors": [
+     "Matías Mrejen",
+     "Rudi Rocha",
+     "Christopher J. Millett",
+     "Thomas Hone"
+    ]
+   },
+   {
+    "title": "Evolution of the structure and results of Primary Health Care in Brazil between 2008 and 2019",
+    "year": 2022,
+    "doi": "https://doi.org/10.1590/1413-812320222711.02272022",
+    "type": "article",
+    "cited_by": 72,
+    "journal": "Ciência & Saúde Coletiva",
+    "authors": [
+     "Rafael Damasceno de Barros",
+     "Rosana Aquino",
+     "Luís Eugênio Portela Fernandes de Souza"
+    ]
+   },
+   {
+    "title": "Analysing the impact of modifiable risk factors on cardiovascular disease mortality in Brazil",
+    "year": 2022,
+    "doi": "https://doi.org/10.1371/journal.pone.0269549",
+    "type": "article",
+    "cited_by": 18,
+    "journal": "PLoS ONE",
+    "authors": [
+     "Renato Simões Gaspar",
+     "Leandro F. M. Rezende",
+     "Francisco Rafael Martins Laurindo"
+    ]
+   },
+   {
+    "title": "Socioeconomic position and cardiovascular mortality in 63 million adults from Brazil",
+    "year": 2021,
+    "doi": "https://doi.org/10.1136/heartjnl-2020-318153",
+    "type": "article",
+    "cited_by": 22,
+    "journal": "Heart",
+    "authors": [
+     "Poppy Alice Carson Mallinson",
+     "Shammi Luhar",
+     "Elizabeth Williamson",
+     "Maurício L. Barreto",
+     "Sanjay Kinra"
+    ]
+   },
+   {
+    "title": "Challenges to the provision of specialized care in remote rural municipalities in Brazil",
+    "year": 2022,
+    "doi": "https://doi.org/10.1186/s12913-022-08805-6",
+    "type": "article",
+    "cited_by": 64,
+    "journal": "BMC Health Services Research",
+    "authors": [
+     "Fabiely Gomes da Silva Nunes",
+     "Adriano Maia dos Santos",
+     "Ângela Oliveira Carneiro",
+     "Márcia Cristina Rodrigues Fausto",
+     "Lucas Manoel da Silva Cabral",
+     "Patty Fidélis de Almeida"
+    ]
+   },
+   {
+    "title": "Impact of Brazil’s Bolsa Família Programme on cardiovascular and all-cause mortality: a natural experiment study using the 100 Million Brazilian Cohort",
+    "year": 2022,
+    "doi": "https://doi.org/10.1093/ije/dyac188",
+    "type": "article",
+    "cited_by": 46,
+    "journal": "International Journal of Epidemiology",
+    "authors": [
+     "Júlia Moreira Pescarini",
+     "Desmond Campbell",
+     "Leila Denise Alves Ferreira Amorim",
+     "Ila Rocha Falcão",
+     "Andrêa Jacqueline Fortes Ferreira",
+     "Mirjam Allik"
+    ]
+   },
+   {
+    "title": "Can Primary Care Soften the Fiscal Impact of Population Ageing? Evidence From Brazil's Hospital System",
+    "year": 2026,
+    "doi": "https://doi.org/10.1002/hpm.70144",
+    "type": "article",
+    "cited_by": 1,
+    "journal": "The International Journal of Health Planning and Management",
+    "authors": [
+     "Fernando Antonio Ignacio González"
+    ]
+   },
+   {
+    "title": "Contribution of primary care expansion to Sustainable Development Goal 3 for health: a microsimulation of the 15 largest cities in Brazil",
+    "year": 2022,
+    "doi": "https://doi.org/10.1136/bmjopen-2021-049251",
+    "type": "article",
+    "cited_by": 8,
+    "journal": "BMJ Open",
+    "authors": [
+     "Sanjay Basu",
+     "Thomas Hone",
+     "Daniel Antunes Maciel Villela",
+     "Valéria Saraceni",
+     "Anete Trajman",
+     "Betina Durovni"
+    ]
+   }
+  ]
+ },
+ "dasilva2017": {
+  "doi": "10.1136/bmjgh-2016-000242",
+  "openalex_id": "W2739140777",
+  "cited_by": 54,
+  "n_citing_2021plus": 18,
+  "candidates": [
+   {
+    "title": "Pay-for-performance for primary health care in Brazil: A comparison with England's Quality Outcomes Framework and lessons for the future",
+    "year": 2022,
+    "doi": "https://doi.org/10.1016/j.healthpol.2022.11.004",
+    "type": "review",
+    "cited_by": 20,
+    "journal": "Health Policy",
+    "authors": [
+     "Garibaldi Dantas Gurgel",
+     "Søren Rud Kristensen",
+     "Everton Nunes da Silva",
+     "Luciano Bezerra Gomes",
+     "Jorge Otávio Maia Barreto",
+     "Roxanne Kovacs"
+    ]
+   },
+   {
+    "title": "A Comparative Case Study: Does the Organization of Primary Health Care in Brazil and Turkey Contribute to Reducing Disparities in Access to Care?",
+    "year": 2021,
+    "doi": "https://doi.org/10.1080/23288604.2021.1939931",
+    "type": "article",
+    "cited_by": 27,
+    "journal": "Health Systems & Reform",
+    "authors": [
+     "Ece A. Özçelik",
+     "Adriano Massuda",
+     "Márcia C. Castro",
+     "Enis Barış"
+    ]
+   },
+   {
+    "title": "Can Primary Care Soften the Fiscal Impact of Population Ageing? Evidence From Brazil's Hospital System",
+    "year": 2026,
+    "doi": "https://doi.org/10.1002/hpm.70144",
+    "type": "article",
+    "cited_by": 1,
+    "journal": "The International Journal of Health Planning and Management",
+    "authors": [
+     "Fernando Antonio Ignacio González"
+    ]
+   },
+   {
+    "title": "Evidence of the effect of primary care expansion on hospitalizations: Panel analysis of 143 municipalities in the Brazilian Amazon",
+    "year": 2021,
+    "doi": "https://doi.org/10.1371/journal.pone.0248823",
+    "type": "article",
+    "cited_by": 17,
+    "journal": "PLoS ONE",
+    "authors": [
+     "Vânia Cristina Campelo Barroso Carneiro",
+     "Paulo de Tarso Ribeiro de Oliveira",
+     "Saúl Rassy Carneiro",
+     "Marinalva Cardoso Maciel",
+     "Janari da Silva Pedroso"
+    ]
+   },
+   {
+    "title": "Expansion of primary healthcare and emergency hospital admissions among the urban poor in Rio de Janeiro Brazil: A cohort analysis",
+    "year": 2022,
+    "doi": "https://doi.org/10.1016/j.lana.2022.100363",
+    "type": "article",
+    "cited_by": 17,
+    "journal": "The Lancet Regional Health - Americas",
+    "authors": [
+     "Thomas Hone",
+     "James A. Macinko",
+     "Anete Trajman",
+     "Raffaele Palladino",
+     "Cláudia Medina Coeli",
+     "Valéria Saraceni"
+    ]
+   },
+   {
+    "title": "Direct cost of systemic arterial hypertension and its complications in the circulatory system from the perspective of the Brazilian public health system in 2019",
+    "year": 2021,
+    "doi": "https://doi.org/10.1371/journal.pone.0253063",
+    "type": "article",
+    "cited_by": 19,
+    "journal": "PLoS ONE",
+    "authors": [
+     "Daniel da Silva Pereira Curado",
+     "Dalila Fernandes Gomes",
+     "Thales Brendon Castano Silva",
+     "Paulo Henrique Ribeiro Fernandes Almeida",
+     "Noêmia Urruth Leão Tavares",
+     "Camila Alves Areda"
+    ]
+   },
+   {
+    "title": "Assessing the performance of beneficiary targeting in Brazil’s More Doctors Programme",
+    "year": 2021,
+    "doi": "https://doi.org/10.1093/heapol/czaa137",
+    "type": "article",
+    "cited_by": 25,
+    "journal": "Health Policy and Planning",
+    "authors": [
+     "Ece A. Özçelik",
+     "Adriano Massuda",
+     "Margaret Anne McConnell",
+     "Márcia C. Castro"
+    ]
+   },
+   {
+    "title": "The effects of mobile primary health teams: Evidence from the Médico del Barrio strategy in Ecuador",
+    "year": 2024,
+    "doi": "https://doi.org/10.1016/j.worlddev.2024.106659",
+    "type": "article",
+    "cited_by": 6,
+    "journal": "World Development",
+    "authors": [
+     "Omar Galárraga",
+     "Alonso Quijano-Ruiz",
+     "Marco Faytong‐Haro"
+    ]
+   }
+  ]
+ },
+ "pinto2018": {
+  "doi": "10.1590/1413-81232018236.05592018",
+  "openalex_id": "W2811377366",
+  "cited_by": 688,
+  "n_citing_2021plus": 71,
+  "candidates": [
+   {
+    "title": "Hospitalizations for ambulatory care-sensitive conditions in Brazil from 2000 to 2022: trends and challenges",
+    "year": 2026,
+    "doi": "https://doi.org/10.1590/1413-8123202631.14422024",
+    "type": "article",
+    "cited_by": 2,
+    "journal": "Ciência & Saúde Coletiva",
+    "authors": [
+     "Suelen Carlos de Oliveira",
+     "Lúcia de Fatima Nascimento de Queiroz",
+     "Carla Lourenço Tavares de Andrade",
+     "Mariana Vercesi de Albuquerque",
+     "Luciana Dias de Lima",
+     "Elzo Pereira Pinto"
+    ]
+   },
+   {
+    "title": "Trend of hospitalizations for ambulatory care sensitive conditions and related aspects in Sergipe, 2010 to 2019",
+    "year": 2022,
+    "doi": "https://doi.org/10.21876/rcshci.v12i2.1193",
+    "type": "article",
+    "cited_by": 1,
+    "journal": "REVISTA CIÊNCIAS EM SAÚDE",
+    "authors": [
+     "Rynat Dasaev Oliveira Chagas",
+     "João Batista Cavalcante Filho",
+     "Marco Antônio Prado Nunes"
+    ]
+   },
+   {
+    "title": "Resilience and health systems performance: admissions for ambulatory care-sensitive chronic conditions",
+    "year": 2025,
+    "doi": "https://doi.org/10.1590/1413-81232025306.21422024",
+    "type": "article",
+    "cited_by": 7,
+    "journal": "Ciência & Saúde Coletiva",
+    "authors": [
+     "Marla Presa Raulino Schilling",
+     "Margareth Crisóstomo Portela",
+     "Mariana Vercesi de Albuquerque",
+     "Mônica Silva Martins"
+    ]
+   },
+   {
+    "title": "Expenses of hospitalization for ambulatory care sensitive conditions in the Health Regional Offices of the State of São Paulo",
+    "year": 2021,
+    "doi": "https://doi.org/10.31744/einstein_journal/2021gs5817",
+    "type": "article",
+    "cited_by": 5,
+    "journal": "Einstein (São Paulo)",
+    "authors": [
+     "Bruna Moreno Dias",
+     "Ariane Cristina Barboza Zanetti",
+     "Antônio Carlos Pereira"
+    ]
+   },
+   {
+    "title": "Number of health care teams and hospitalizations due to primary care sensitive conditions",
+    "year": 2022,
+    "doi": "https://doi.org/10.1590/1413-81232022277.20952021",
+    "type": "article",
+    "cited_by": 23,
+    "journal": "Ciência & Saúde Coletiva",
+    "authors": [
+     "Márcio Antônio Alves Veloso",
+     "Antônio Prates Caldeira"
+    ]
+   },
+   {
+    "title": "SUBSTANTIATION OF COMPONENTS OF AVAILABILITY AND INTEGRATION OF PRIMARY HEALTH CARE ASSOCIATED WITH AMBULATORY CARE SENSITIVE CONDITIONS IN UKRAINE",
+    "year": 2021,
+    "doi": "https://doi.org/10.36740/wlek202103204",
+    "type": "article",
+    "cited_by": 1,
+    "journal": "Wiadomości Lekarskie",
+    "authors": [
+     "V N Lekhan",
+     "Л. О. Гриценко"
+    ]
+   },
+   {
+    "title": "Impact of expansion of primary care in child health: a population-based panel study in municipalities in the Brazilian Amazon",
+    "year": 2022,
+    "doi": "https://doi.org/10.1136/bmjopen-2021-048897",
+    "type": "article",
+    "cited_by": 15,
+    "journal": "BMJ Open",
+    "authors": [
+     "Vânia Cristina Campelo Barroso Carneiro",
+     "Paulo de Tarso Ribeiro de Oliveira",
+     "Saúl Rassy Carneiro",
+     "Marinalva Cardoso Maciel",
+     "Janari da Silva Pedroso"
+    ]
+   },
+   {
+    "title": "Patient safety culture in primary health care: Medical office survey on patient safety culture in a Brazilian family health strategy setting",
+    "year": 2022,
+    "doi": "https://doi.org/10.1371/journal.pone.0271158",
+    "type": "article",
+    "cited_by": 37,
+    "journal": "PLoS ONE",
+    "authors": [
+     "Gleiton Lima Araújo",
+     "Fábio Ferreira Amorim",
+     "Rafaela Cristina Pereira Santos de Miranda",
+     "Flávio Ferreira Pontes Amorim",
+     "Levy Aniceto Santana",
+     "Leila Bernarda Donato Göttems"
+    ]
+   }
+  ]
+ },
+ "goncalves2016": {
+  "doi": "10.1093/fampra/cmv051",
+  "openalex_id": "W2340522375",
+  "cited_by": 53,
+  "n_citing_2021plus": 12,
+  "candidates": [
+   {
+    "title": "The impact of ambulatory care spending, continuity and processes of care on ambulatory care sensitive hospitalizations",
+    "year": 2022,
+    "doi": "https://doi.org/10.1007/s10198-022-01428-y",
+    "type": "article",
+    "cited_by": 24,
+    "journal": "The European Journal of Health Economics",
+    "authors": [
+     "Wiebke Schuettig",
+     "Leonie Sundmacher"
+    ]
+   },
+   {
+    "title": "Hospitalizations for Ambulatory Care Sensitive Conditions and Provider-to-Provider Telephone Consultations in Brazil: An Ecological Study from TelessaúdeRS",
+    "year": 2026,
+    "doi": "https://doi.org/10.1177/15305627251413374",
+    "type": "article",
+    "cited_by": 1,
+    "journal": "Telemedicine Journal and e-Health",
+    "authors": [
+     "Luíza Emília Bezerra de Medeiros",
+     "Dimitris Rucks Varvaki Rados",
+     "Rudi Roman",
+     "Elise Botteselle de Oliveira",
+     "Natan Katz",
+     "Marcelo Rodrigues Gonçalves"
+    ]
+   },
+   {
+    "title": "A composite and synthetic index of potentially avoidable hospitalization in adults to assess primary care quality: an application across Italian geopolitical areas",
+    "year": 2025,
+    "doi": "https://doi.org/10.1016/j.healthpol.2025.105528",
+    "type": "article",
+    "cited_by": 0,
+    "journal": "Health Policy",
+    "authors": [
+     "Aurora Heidar Alizadeh",
+     "Marcello Cuomo",
+     "Alessandra Burgio",
+     "Alessandro Solipaca",
+     "Paola Arcaro",
+     "Danilo Catania"
+    ]
+   },
+   {
+    "title": "The impact of residency training in family medicine on hospital admissions due to Ambulatory-care Sensitive Conditions in Rio de Janeiro",
+    "year": 2023,
+    "doi": "https://doi.org/10.1371/journal.pgph.0000547",
+    "type": "article",
+    "cited_by": 8,
+    "journal": "PLOS Global Public Health",
+    "authors": [
+     "Adelson Guaraci Jantsch",
+     "Bo Burström",
+     "Gunnar H. Nilsson",
+     "Antônio Ponce de León"
+    ]
+   },
+   {
+    "title": "Hospitalizations for Cardiovascular Diseases Sensitive to Primary Health Care in Paraná State, Brazil: A Bayesian Spatiotemporal Model",
+    "year": 2024,
+    "doi": "https://doi.org/10.1370/afm.3083",
+    "type": "article",
+    "cited_by": 5,
+    "journal": "The Annals of Family Medicine",
+    "authors": [
+     "Samile Bonfim",
+     "Miyoko Massago",
+     "Amanda de Carvalho Dutra",
+     "Matheus Henrique Arruda Beltrame",
+     "Fernanda Silva Oliveira",
+     "Érika Bárbara Abreu Fonseca Thomaz"
+    ]
+   },
+   {
+    "title": "Associação entre internações por condições sensíveis e qualidade da atenção primária",
+    "year": 2023,
+    "doi": "https://doi.org/10.11606/s1518-8787.2023057004879",
+    "type": "article",
+    "cited_by": 31,
+    "journal": "Revista de Saúde Pública",
+    "authors": [
+     "Filipe Malta dos Santos",
+     "César Macieira",
+     "Antônio Thomaz Gonzaga da Matta Machado",
+     "Elis Borde",
+     "Alzira de Oliveira Jorge",
+     "Bruno Abreu Gomes"
+    ]
+   },
+   {
+    "title": "Successes, weaknesses, and recommendations to strengthen primary health care: a scoping review",
+    "year": 2023,
+    "doi": "https://doi.org/10.1186/s13690-023-01116-0",
+    "type": "review",
+    "cited_by": 39,
+    "journal": "Archives of Public Health",
+    "authors": [
+     "Aklilu Endalamaw",
+     "Daniel Erku",
+     "Resham Bahadur Khatri",
+     "Frehiwot Nigatu",
+     "Eskinder Wolka",
+     "Anteneh Zewdie"
+    ]
+   },
+   {
+    "title": "Acessibilidade e trajetórias de cuidado para crianças com internações por condições sensíveis à atenção primária",
+    "year": 2021,
+    "doi": "https://doi.org/10.1590/1413-81232021268.08882020",
+    "type": "article",
+    "cited_by": 17,
+    "journal": "Ciência & Saúde Coletiva",
+    "authors": [
+     "Harley Medawar Leão",
+     "Antônio Prates Caldeira"
+    ]
+   }
+  ]
+ },
+ "inglis2015": {
+  "doi": "10.1002/14651858.CD007228.pub3",
+  "openalex_id": "W3081832434",
+  "cited_by": 533,
+  "n_citing_2021plus": 174,
+  "candidates": [
+   {
+    "title": "Telemonitoring for heart failure: a meta-analysis",
+    "year": 2023,
+    "doi": "https://doi.org/10.1093/eurheartj/ehad280",
+    "type": "review",
+    "cited_by": 237,
+    "journal": "European Heart Journal",
+    "authors": [
+     "Niels T B Scholte",
+     "Muhammed T. Gürgöze",
+     "Dilan Aydin",
+     "Dominic A.M.J. Theuns",
+     "Olivier Christiaan Manintveld",
+     "Eelko Ronner"
+    ]
+   },
+   {
+    "title": "Telemonitoring in heart failure patients: Systematic review and meta-analysis of randomized controlled trials",
+    "year": 2022,
+    "doi": "https://doi.org/10.4330/wjc.v14.i12.640",
+    "type": "review",
+    "cited_by": 70,
+    "journal": "World Journal of Cardiology",
+    "authors": [
+     "Chukwuemeka Anthony Umeh",
+     "Adrian Torbela",
+     "Shipra Saigal",
+     "Harpreet Kaur",
+     "Shadi Kazourra",
+     "Rahul Gupta"
+    ]
+   },
+   {
+    "title": "Non-Invasive Home Telemonitoring in Patients with Decompensated Heart Failure: A Systematic Review and Meta-Analysis",
+    "year": 2021,
+    "doi": "https://doi.org/10.1002/ehf2.13475",
+    "type": "review",
+    "cited_by": 51,
+    "journal": "ESC Heart Failure",
+    "authors": [
+     "Teemu E.I. Drews",
+     "Jari Antero Laukkanen",
+     "Tuomo V. M. Nieminen"
+    ]
+   },
+   {
+    "title": "Effectiveness of Telemonitoring in Reducing Hospitalization and Associated Costs for Patients With Heart Failure in Finland: Nonrandomized Pre-Post Telemonitoring Study",
+    "year": 2024,
+    "doi": "https://doi.org/10.2196/51841",
+    "type": "article",
+    "cited_by": 27,
+    "journal": "JMIR mhealth and uhealth",
+    "authors": [
+     "Jorma Kokkonen",
+     "Pirjo Mustonen",
+     "Eija Heikkilä",
+     "Riikka‐Leena Leskelä",
+     "Paula Pennanen",
+     "Kati Krühn"
+    ]
+   },
+   {
+    "title": "Telemonitoring modalities in heart failure: comparative effectiveness across the heart failure population—a meta-analysis",
+    "year": 2026,
+    "doi": "https://doi.org/10.1038/s41746-026-02415-w",
+    "type": "review",
+    "cited_by": 3,
+    "journal": "npj Digital Medicine",
+    "authors": [
+     "Niels T B Scholte",
+     "Pascal R.D. Clephas",
+     "Eric H. Boersma",
+     "Muhammed T. Gürgöze",
+     "Eelko Ronner",
+     "Lida Feyz"
+    ]
+   },
+   {
+    "title": "Non-invasive telemonitoring programs for patients with chronic heart failure: A systematic review and meta-analysis of randomized controlled trials",
+    "year": 2024,
+    "doi": "https://doi.org/10.1177/1357633x241299156",
+    "type": "review",
+    "cited_by": 7,
+    "journal": "Journal of Telemedicine and Telecare",
+    "authors": [
+     "Hilson A Parente",
+     "Sophie B Hornemann",
+     "I M M Faria",
+     "Diamantino Ribeiro Salgado",
+     "Marcelo Goulart Correia",
+     "Fabiula Schwartz de Azevedo"
+    ]
+   },
+   {
+    "title": "Impact of Patient Engagement in a French Telemonitoring Programme for Heart Failure on Hospitalization and Mortality",
+    "year": 2022,
+    "doi": "https://doi.org/10.1002/ehf2.13978",
+    "type": "article",
+    "cited_by": 31,
+    "journal": "ESC Heart Failure",
+    "authors": [
+     "Rémi Sabatier",
+     "Damien Legallois",
+     "Mouna Jodar",
+     "Laurène Courouve",
+     "Valérie Donio",
+     "Florence Boudevin"
+    ]
+   },
+   {
+    "title": "Benefits of Interventional Telemonitoring on Survival and Unplanned Hospitalization in Patients With Chronic Heart Failure",
+    "year": 2022,
+    "doi": "https://doi.org/10.3389/fcvm.2022.943778",
+    "type": "article",
+    "cited_by": 14,
+    "journal": "Frontiers in Cardiovascular Medicine",
+    "authors": [
+     "Michel Galinier",
+     "Romain Itier",
+     "Anthony Georges Matta",
+     "Montse Massot",
+     "Pauline Fournier",
+     "Ghislaine Galtier"
+    ]
+   }
+  ]
+ },
+ "koehler2018": {
+  "doi": "10.1016/S0140-6736(18)31880-4",
+  "openalex_id": "W2888540279",
+  "cited_by": 889,
+  "n_citing_2021plus": 429,
+  "candidates": [
+   {
+    "title": "Remote Patient Management in Heart Failure: An Overview",
+    "year": 2024,
+    "doi": "https://doi.org/10.31579/2690-4861/493",
+    "type": "article",
+    "cited_by": 1,
+    "journal": "International Journal of Clinical Case Reports and Reviews",
+    "authors": [
+     "Nisha Arenja"
+    ]
+   },
+   {
+    "title": "Remote Management of Patients With Heart Failure in Medically Underserved Areas",
+    "year": 2026,
+    "doi": "https://doi.org/10.1016/j.jacadv.2026.102676",
+    "type": "article",
+    "cited_by": 1,
+    "journal": "JACC Advances",
+    "authors": [
+     "J. Florence",
+     "Sylvain Ploux",
+     "Clément Riocreux",
+     "Francisco Daniel Ramirez",
+     "Solenn Toupin",
+     "Théo Pezel"
+    ]
+   },
+   {
+    "title": "Remote Monitoring in Heart Failure: Revolutionizing Patient Management and Outcomes",
+    "year": 2024,
+    "doi": "https://doi.org/10.15420/usc.2024.23",
+    "type": "review",
+    "cited_by": 6,
+    "journal": "US Cardiology Review",
+    "authors": [
+     "Hanad Bashir",
+     "Pooja Prasad",
+     "Cali Clark",
+     "Ankit Bhatia",
+     "William T. Abraham"
+    ]
+   },
+   {
+    "title": "Effects of remote patient management on self-care behaviour in heart failure patients: results from the randomized TIM-HF2 trial",
+    "year": 2023,
+    "doi": "https://doi.org/10.1093/eurjcn/zvad019",
+    "type": "article",
+    "cited_by": 37,
+    "journal": "European Journal of Cardiovascular Nursing",
+    "authors": [
+     "Oliver Deckwart",
+     "Kerstin Koehler",
+     "Susanne Lezius",
+     "Sandra Prescher",
+     "Friedrich Koehler",
+     "Sebastian Winkler"
+    ]
+   },
+   {
+    "title": "Remote Patient Management May Reduce All-Cause Mortality in Patients With Heart-Failure and Renal Impairment",
+    "year": 2022,
+    "doi": "https://doi.org/10.3389/fmed.2022.917466",
+    "type": "article",
+    "cited_by": 4,
+    "journal": "Frontiers in Medicine",
+    "authors": [
+     "Marcel Ganesh Naik",
+     "Klemens Budde",
+     "Kerstin Koehler",
+     "Eik Vettorazzi",
+     "Mareen Pigorsch",
+     "Ottó Árkossy"
+    ]
+   },
+   {
+    "title": "Remote Patient Management of Heart Failure Across the Ejection Fraction Spectrum: A Pre-Specified Analysis of the TIM-HF2 Trial",
+    "year": 2023,
+    "doi": "https://doi.org/10.1002/ejhf.2948",
+    "type": "article",
+    "cited_by": 20,
+    "journal": "European Journal of Heart Failure",
+    "authors": [
+     "Fabian Kerwagen",
+     "Kerstin Koehler",
+     "Eik Vettorazzi",
+     "Verena Stangl",
+     "Magdalena Koehler",
+     "Martin Halle"
+    ]
+   },
+   {
+    "title": "Patient reported experience and adherence to remote patient management in chronic heart failure patients: a posthoc analysis of the TIM-HF2 trial",
+    "year": 2022,
+    "doi": "https://doi.org/10.1093/eurjcn/zvac080",
+    "type": "article",
+    "cited_by": 16,
+    "journal": "European Journal of Cardiovascular Nursing",
+    "authors": [
+     "Sandra Prescher",
+     "Sebastian Winkler",
+     "Leonhard Riehle",
+     "Meike Hiddemann",
+     "Volker Moeller",
+     "Claudia Collins"
+    ]
+   },
+   {
+    "title": "Effect Modification of Remote Patient Management by Sex and Marital Status Among Patients With Heart Failure in Germany: Findings From the Extended Interdisciplinary Network Heart Failure Trial",
+    "year": 2026,
+    "doi": "https://doi.org/10.1161/circoutcomes.125.012770",
+    "type": "article",
+    "cited_by": 1,
+    "journal": "Circulation Population Health and Outcomes",
+    "authors": [
+     "Fabian Kerwagen",
+     "Susanne Sehner",
+     "Judith Albert",
+     "Caroline Morbach",
+     "Gülmisal Güder",
+     "Karl Wegscheider"
+    ]
+   }
+  ]
+ },
+ "moran1950": {
+  "doi": "10.2307/2332142",
+  "openalex_id": "W2052611179",
+  "cited_by": 10601,
+  "n_citing_2021plus": 33,
+  "candidates": [
+   {
+    "title": "Spatio-temporal patterns of neurodegenerative disease hospitalizations in mainland Portugal",
+    "year": 2026,
+    "doi": "https://doi.org/10.3389/fpubh.2026.1767007",
+    "type": "article",
+    "cited_by": 0,
+    "journal": "Frontiers in Public Health",
+    "authors": [
+     "Mariana Oliveira",
+     "Alberto Freitas",
+     "Ana Cláudia Teodoro",
+     "Hernâni Manuel da Silva Lobo Maia Gonçalves"
+    ]
+   },
+   {
+    "title": "Increasing incidence and spatial hotspots of hospitalized endometriosis in France from 2011 to 2017",
+    "year": 2022,
+    "doi": "https://doi.org/10.1038/s41598-022-11017-x",
+    "type": "article",
+    "cited_by": 24,
+    "journal": "Scientific Reports",
+    "authors": [
+     "Joëlle Le Moal",
+     "Sarah Goria",
+     "Julie Chesneau",
+     "Arnaud Fauconnier",
+     "Marina Kvaskoff",
+     "Perrine de Crouy-Chanel"
+    ]
+   },
+   {
+    "title": "Spatial distribution of mortality from colorectal cancer in the southern region of Brazil",
+    "year": 2023,
+    "doi": "https://doi.org/10.1371/journal.pone.0288241",
+    "type": "article",
+    "cited_by": 24,
+    "journal": "PLoS ONE",
+    "authors": [
+     "Matheus Jacometo Coelho de Castilho",
+     "Miyoko Massago",
+     "Carlos Eduardo Arruda",
+     "Matheus Henrique Arruda Beltrame",
+     "Eleanor Strand",
+     "Carlos Edmundo Rodrigues Fontes"
+    ]
+   },
+   {
+    "title": "Geographic variation and factors associated with home-based long-term care utilization across municipalities in Japan",
+    "year": 2026,
+    "doi": "https://doi.org/10.1186/s44263-026-00314-6",
+    "type": "article",
+    "cited_by": 0,
+    "journal": "BMC Global and Public Health",
+    "authors": [
+     "Jennifer Lisa Sakamoto"
+    ]
+   },
+   {
+    "title": "A study of primary health care service efficiency and its spatial correlation in China",
+    "year": 2023,
+    "doi": "https://doi.org/10.1186/s12913-023-09197-x",
+    "type": "article",
+    "cited_by": 45,
+    "journal": "BMC Health Services Research",
+    "authors": [
+     "Kangni Mei",
+     "Ruxin Kou",
+     "Yuqing Bi",
+     "Yuzhuo Liu",
+     "Jingwen Huang",
+     "Wei Li"
+    ]
+   },
+   {
+    "title": "Spatial and Temporal Analysis of COVID-19 in the Elderly Living in Residential Care Homes in Portugal",
+    "year": 2022,
+    "doi": "https://doi.org/10.3390/ijerph19105921",
+    "type": "article",
+    "cited_by": 4,
+    "journal": "International Journal of Environmental Research and Public Health",
+    "authors": [
+     "Felipa de Mello‐Sampayo"
+    ]
+   },
+   {
+    "title": "Spatiotemporal patterns of femoral fractures in older adults: healthcare access and regional inequalities in southern Brazil",
+    "year": 2026,
+    "doi": "https://doi.org/10.1186/s12877-026-07521-8",
+    "type": "article",
+    "cited_by": 1,
+    "journal": "BMC Geriatrics",
+    "authors": [
+     "Júlia Loverde Gabella",
+     "Iago Amado Peres Gualda",
+     "Matheus Henrique Arruda Beltrame",
+     "William Filipin Costa",
+     "Thaís Fernanda Hachmann",
+     "Miyoko Massago"
+    ]
+   },
+   {
+    "title": "Spatial Association of Environmental and Dietary Factors with COPD Deaths",
+    "year": 2022,
+    "doi": "https://doi.org/10.2147/copd.s364076",
+    "type": "article",
+    "cited_by": 3,
+    "journal": "International Journal of COPD",
+    "authors": [
+     "Selman Aktaş",
+     "Begüm TÜZÜNER",
+     "Mahmut Mergen",
+     "Ibrahim Sultan-Ali",
+     "Mehmet Koçak"
+    ]
+   }
+  ]
+ },
+ "anselin1995": {
+  "doi": "10.1111/j.1538-4632.1995.tb00338.x",
+  "openalex_id": "W2118898434",
+  "cited_by": 16331,
+  "n_citing_2021plus": 728,
+  "candidates": [
+   {
+    "title": "Spatial pattern of congenital toxoplasmosis incidence and its relationship with vulnerability and national health indicators in Brazil",
+    "year": 2024,
+    "doi": "https://doi.org/10.1016/j.sste.2024.100693",
+    "type": "article",
+    "cited_by": 9,
+    "journal": "Spatial and Spatio-temporal Epidemiology",
+    "authors": [
+     "Matheus Santos Melo",
+     "Lúcia Rolim Santana de Freitas",
+     "Francisco Edilson Ferreira de Lima Júnior",
+     "Alexander Vargas",
+     "Júlio Dos Santos Pereira",
+     "Pedro De Alcântara Brito"
+    ]
+   },
+   {
+    "title": "Spatial–temporal analysis of cervical cancer screening and social and health indicators in Brazil",
+    "year": 2025,
+    "doi": "https://doi.org/10.1016/j.puhe.2025.105747",
+    "type": "article",
+    "cited_by": 8,
+    "journal": "Public Health",
+    "authors": [
+     "Maria Luziene de Sousa Gomes",
+     "Virna Ribeiro Feitosa Cestari",
+     "Raquel Sampaio Florêncio",
+     "M. Yamamura",
+     "Jáder de Oliveira Santos",
+     "Luiz Belino Ferreira Sales"
+    ]
+   },
+   {
+    "title": "Spatio-temporal analysis of leptospirosis in Brazil and its relationship with flooding",
+    "year": 2022,
+    "doi": "https://doi.org/10.4081/gh.2022.1128",
+    "type": "article",
+    "cited_by": 25,
+    "journal": "Geospatial health",
+    "authors": [
+     "Alice Nardoni Marteli",
+     "Laurindo Antônio Guasselli",
+     "Décio Diament",
+     "Gabriele Ozório Wink",
+     "Vitor Vieira Vasconcelos"
+    ]
+   },
+   {
+    "title": "MAPPING OF CONGENITAL ZIKA VIRUS SYNDROME, LOW BIRTH WEIGHT AND PREMATURITY IN BRAZIL: A SPATIAL ANALYSIS",
+    "year": 2024,
+    "doi": "https://doi.org/10.5380/raega.v61i1.95646",
+    "type": "article",
+    "cited_by": 1,
+    "journal": "Raega - O Espaço Geográfico em Análise",
+    "authors": [
+     "Cíntia Pereira Donateli",
+     "Gustavo Bastos Braga",
+     "Gabriel Gonçalves Assunção",
+     "Jefferson Souza Fernandes",
+     "Glauce Dias da Costa"
+    ]
+   },
+   {
+    "title": "Quality of basic health care and social vulnerability: a spatial analysis",
+    "year": 2021,
+    "doi": "https://doi.org/10.1590/1980-220x-reeusp-2020-0407",
+    "type": "article",
+    "cited_by": 35,
+    "journal": "Revista da Escola de Enfermagem da USP",
+    "authors": [
+     "Katyucia Oliveira Crispim de Souza",
+     "Lislaine Aparecida Fracolli",
+     "Caíque Jordan Nunes Ribeiro",
+     "Andréia Freire de Menezes",
+     "Glebson Moura Silva",
+     "Allan Dantas dos Santos"
+    ]
+   },
+   {
+    "title": "Regional disparities in breast cancer mortality in Brazil: a spatial analysis using uncorrected and adjusted data, 2000–2023",
+    "year": 2026,
+    "doi": "https://doi.org/10.1038/s41598-026-37844-w",
+    "type": "article",
+    "cited_by": 4,
+    "journal": "Scientific Reports",
+    "authors": [
+     "Juliana Dantas de Araújo Santos Camargo",
+     "Sávio Ferreira Camargo",
+     "Amaxsell Thiago Barros de Souza",
+     "Ana Karla Monteiro Santana de Oliveira Freitas",
+     "Camiliane Azevedo Ferreira",
+     "Ayane Cristine Alves Sarmento"
+    ]
+   },
+   {
+    "title": "Municipal-level estimation of colorectal cancer incidence in Brazil and its association with social and health system determinants: A nationwide spatial analysis",
+    "year": 2026,
+    "doi": "https://doi.org/10.1016/j.canep.2026.103211",
+    "type": "article",
+    "cited_by": 0,
+    "journal": "Cancer Epidemiology",
+    "authors": [
+     "Luís Ricardo Santos de Melo",
+     "Júlio Dos Santos Pereira",
+     "Lucas Almeida Andrade",
+     "Brenda Evelin Barreto da Silva",
+     "Rafael Pinto Lourenço",
+     "Marcio Bezerra Santos"
+    ]
+   },
+   {
+    "title": "Spatiotemporal patterns and structural inequalities associated with the incidence of common workplace accidents in Brazil",
+    "year": 2024,
+    "doi": "https://doi.org/10.47626/1679-4435-2024-1334",
+    "type": "article",
+    "cited_by": 2,
+    "journal": "Revista Brasileira de Medicina do Trabalho",
+    "authors": [
+     "Cláudio José dos Santos Júnior",
+     "Frida Marina Fischer"
+    ]
+   }
+  ]
+ },
+ "benjamini1995": {
+  "doi": "10.1111/j.2517-6161.1995.tb02031.x",
+  "openalex_id": "W2110065044",
+  "cited_by": 124207,
+  "n_citing_2021plus": 1564,
+  "candidates": [
+   {
+    "title": "False discovery rate estimation and control in remote sensing: reliable statistical significance in spatially dependent gridded data",
+    "year": 2025,
+    "doi": "https://doi.org/10.1080/2150704x.2025.2478664",
+    "type": "article",
+    "cited_by": 10,
+    "journal": "Remote Sensing Letters",
+    "authors": [
+     "Oliver Gutiérrez-Hernández",
+     "Luis V. García"
+    ]
+   },
+   {
+    "title": "Structure–Adaptive Sequential Testing for Online False Discovery Rate Control",
+    "year": 2021,
+    "doi": "https://doi.org/10.1080/01621459.2021.1955688",
+    "type": "article",
+    "cited_by": 29,
+    "journal": "Journal of the American Statistical Association",
+    "authors": [
+     "Bowen Gang",
+     "Wenguang Sun",
+     "Weinan Wang"
+    ]
+   },
+   {
+    "title": "Colocations of spatial clusters among different industries",
+    "year": 2023,
+    "doi": "https://doi.org/10.1007/s43762-023-00107-9",
+    "type": "article",
+    "cited_by": 3,
+    "journal": "Computational Urban Science",
+    "authors": [
+     "Ryo Inoue",
+     "Shino Shiode",
+     "Narushige Shiode"
+    ]
+   },
+   {
+    "title": "A new local indicator of spatial autocorrelation identifies clusters of high rendaku frequency in Japanese place names",
+    "year": 2023,
+    "doi": "https://doi.org/10.1017/jlg.2022.11",
+    "type": "article",
+    "cited_by": 1,
+    "journal": "Journal of Linguistic Geography",
+    "authors": [
+     "Thomas Pellard",
+     "Akiko Takemura",
+     "Hyun Kyung Hwang",
+     "Timothy J. Vance"
+    ]
+   },
+   {
+    "title": "Only closed testing procedures are admissible for controlling false discovery proportions",
+    "year": 2021,
+    "doi": "https://doi.org/10.1214/20-aos1999",
+    "type": "article",
+    "cited_by": 69,
+    "journal": "The Annals of Statistics",
+    "authors": [
+     "Jelle J. Goeman",
+     "Jesse Hemerik",
+     "Aldo Solari"
+    ]
+   },
+   {
+    "title": "Enhanced climate reproducibility testing with false discovery rate correction",
+    "year": 2026,
+    "doi": "https://doi.org/10.5194/esd-17-23-2026",
+    "type": "article",
+    "cited_by": 3,
+    "journal": "Earth System Dynamics",
+    "authors": [
+     "Michael E. Kelleher",
+     "Salil Mahajan"
+    ]
+   },
+   {
+    "title": "False discovery rate control for grouped hypotheses: application to miRNAome data",
+    "year": 2026,
+    "doi": "https://doi.org/10.7717/peerj.21257",
+    "type": "article",
+    "cited_by": 6,
+    "journal": "PeerJ",
+    "authors": [
+     "Nilanjana Laha",
+     "Salil Koner",
+     "Austin Labowitz",
+     "Navonil De Sarkar"
+    ]
+   },
+   {
+    "title": "The Geography of Youth Disengagement in Europe: Spatial Clustering of NEET Rates and Territorial Disadvantage",
+    "year": 2026,
+    "doi": "https://doi.org/10.3390/su182111126",
+    "type": "article",
+    "cited_by": 0,
+    "journal": "Sustainability",
+    "authors": [
+     "Keti Lelo",
+     "Francesco Chiaradia"
+    ]
+   }
+  ]
+ },
+ "castro2006": {
+  "doi": "10.1111/j.0016-7363.2006.00682.x",
+  "openalex_id": "W2002110589",
+  "cited_by": 384,
+  "n_citing_2021plus": 86,
+  "candidates": [
+   {
+    "title": "False discovery rate estimation and control in remote sensing: reliable statistical significance in spatially dependent gridded data",
+    "year": 2025,
+    "doi": "https://doi.org/10.1080/2150704x.2025.2478664",
+    "type": "article",
+    "cited_by": 10,
+    "journal": "Remote Sensing Letters",
+    "authors": [
+     "Oliver Gutiérrez-Hernández",
+     "Luis V. García"
+    ]
+   },
+   {
+    "title": "Importance of Spatial Autocorrelation in Machine Learning Modeling of Polymetallic Nodules, Model Uncertainty and Transferability at Local Scale",
+    "year": 2021,
+    "doi": "https://doi.org/10.3390/min11111172",
+    "type": "article",
+    "cited_by": 24,
+    "journal": "Minerals",
+    "authors": [
+     "Iason-Zois Gazis",
+     "Jens Greinert"
+    ]
+   },
+   {
+    "title": "A new local indicator of spatial autocorrelation identifies clusters of high rendaku frequency in Japanese place names",
+    "year": 2023,
+    "doi": "https://doi.org/10.1017/jlg.2022.11",
+    "type": "article",
+    "cited_by": 1,
+    "journal": "Journal of Linguistic Geography",
+    "authors": [
+     "Thomas Pellard",
+     "Akiko Takemura",
+     "Hyun Kyung Hwang",
+     "Timothy J. Vance"
+    ]
+   },
+   {
+    "title": "ML ‐ SAS: A Machine‐Learning‐Based Spatial Autocorrelation Statistic for Mixed‐Type Data",
+    "year": 2026,
+    "doi": "https://doi.org/10.1111/gean.70062",
+    "type": "article",
+    "cited_by": 1,
+    "journal": "Geographical Analysis",
+    "authors": [
+     "Woohyung Kim",
+     "Sang‐Il Lee"
+    ]
+   },
+   {
+    "title": "Spatial Association Between Dengue Incidence and Larvae-Free Index: A Bivariate Spatial Autocorrelation Analysis in Surabaya, Indonesia",
+    "year": 2026,
+    "doi": "https://doi.org/10.20473/jkl.v18i4.2026.366-379",
+    "type": "article",
+    "cited_by": 0,
+    "journal": "JURNAL KESEHATAN LINGKUNGAN",
+    "authors": [
+     "Khuliyah Candraning Diyanah",
+     "Ririh Yudhastuti",
+     "Lilis Sulistyorini",
+     "Hari Basuki Notobroto",
+     "Zida Husnina",
+     "Muhammad Rasyid Ridha"
+    ]
+   },
+   {
+    "title": "Colocations of spatial clusters among different industries",
+    "year": 2023,
+    "doi": "https://doi.org/10.1007/s43762-023-00107-9",
+    "type": "article",
+    "cited_by": 3,
+    "journal": "Computational Urban Science",
+    "authors": [
+     "Ryo Inoue",
+     "Shino Shiode",
+     "Narushige Shiode"
+    ]
+   },
+   {
+    "title": "Correlating local chemical and structural order using Geographic Information Systems-based spatial statistics",
+    "year": 2022,
+    "doi": "https://doi.org/10.1016/j.ultramic.2022.113642",
+    "type": "article",
+    "cited_by": 17,
+    "journal": "Ultramicroscopy",
+    "authors": [
+     "Michael Xu",
+     "Abinash Kumar",
+     "James M. LeBeau"
+    ]
+   },
+   {
+    "title": "Comparison of Local Spatial Deviation Indicators with Their Associated Tests: Evidence from Simulations and Applied Cases",
+    "year": 2026,
+    "doi": "https://doi.org/10.3390/ijgi15050205",
+    "type": "article",
+    "cited_by": 0,
+    "journal": "ISPRS International Journal of Geo-Information",
+    "authors": [
+     "Ruochen Mei",
+     "Zhi Zhang",
+     "Qiuxia Xu"
+    ]
+   }
+  ]
+ },
+ "marshall1991": {
+  "doi": "10.2307/2347593",
+  "openalex_id": "W143896364",
+  "cited_by": 483,
+  "n_citing_2021plus": 34,
+  "candidates": [
+   {
+    "title": "A Stabilized Kriging Method for Mapping Disease Rates",
+    "year": 2021,
+    "doi": "https://doi.org/10.2188/jea.je20210276",
+    "type": "article",
+    "cited_by": 9,
+    "journal": "Journal of Epidemiology",
+    "authors": [
+     "Che-Chia Hsu",
+     "Dai-Rong Tsai",
+     "Shih‐Yung Su",
+     "Jing‐Rong Jhuang",
+     "Chun‐Ju Chiang",
+     "Ya‐Wen Yang"
+    ]
+   },
+   {
+    "title": "Pemetaan Risiko Penyakit Tuberkulosis (TBC) di Kota Surakarta dengan Spatial Empirical Bayes",
+    "year": 2021,
+    "doi": "https://doi.org/10.13057/ijas.v3i2.41282",
+    "type": "article",
+    "cited_by": 7,
+    "journal": "Indonesian Journal of Applied Statistics",
+    "authors": [
+     "Husna Afanyn Khoirunissa"
+    ]
+   },
+   {
+    "title": "Long-term exposure to PM2.5 and cardiorespiratory mortality: an ecological small-area study in five cities in Colombia",
+    "year": 2025,
+    "doi": "https://doi.org/10.1590/0102-311xen071024",
+    "type": "article",
+    "cited_by": 11,
+    "journal": "Cadernos de Saúde Pública",
+    "authors": [
+     "Diana Marín",
+     "Víctor Herrera",
+     "Juan Gabriel Piñeros",
+     "Oscar Alberto Rojas-Sánchez",
+     "Sonia C. Mangones",
+     "Yurley Rojas"
+    ]
+   },
+   {
+    "title": "Cycling crash hotspot identification and severity mapping through GIS",
+    "year": 2026,
+    "doi": "https://doi.org/10.1007/s44475-026-00093-6",
+    "type": "article",
+    "cited_by": 0,
+    "journal": "Discover Hazards",
+    "authors": [
+     "Md. Ebrahim Shaik",
+     "Motachim Billah"
+    ]
+   },
+   {
+    "title": "US county-level prevalence and spatial distribution of optimal birth outcomes 2018–2019",
+    "year": 2022,
+    "doi": "https://doi.org/10.1038/s41598-022-20517-9",
+    "type": "article",
+    "cited_by": 5,
+    "journal": "Scientific Reports",
+    "authors": [
+     "Lauren Dyer",
+     "Caryn N. Bell",
+     "Susan L. Perez",
+     "Joia Crear-Perry",
+     "Katherine P. Theall",
+     "Maeve Ellen Wallace"
+    ]
+   },
+   {
+    "title": "Methodological proposal for the redistribution of deaths due to garbage codes in mortality estimates for Noncommunicable Chronic Diseases",
+    "year": 2021,
+    "doi": "https://doi.org/10.1590/1980-549720210004.supl.1",
+    "type": "article",
+    "cited_by": 20,
+    "journal": "Revista Brasileira de Epidemiologia",
+    "authors": [
+     "Renato Azeredo Teixeira",
+     "Lenice Harumi Ishitani",
+     "Maria de Fátima Marinho de Souza",
+     "Elzo Pereira Pinto",
+     "Srinivasa Vittal Katikireddi",
+     "Déborah Carvalho Malta"
+    ]
+   },
+   {
+    "title": "Mapping High‐Rate Clusters of Animal Contact‐Related Human Salmonella enterica Single‐State Outbreaks in the United States, 2009–2022: A Spatial Epidemiological Approach to Inform Public Health Surveillance",
+    "year": 2026,
+    "doi": "https://doi.org/10.1111/zph.70071",
+    "type": "article",
+    "cited_by": 0,
+    "journal": "Zoonoses and Public Health",
+    "authors": [
+     "Hammad Ur Rehman Bajwa",
+     "Suman Bhowmick",
+     "Csaba Varga"
+    ]
+   },
+   {
+    "title": "Persistent spatial clustering and predictors of pediatric La Crosse virus neuroinvasive disease risk in eastern Tennessee and western North Carolina, 2003–2020",
+    "year": 2024,
+    "doi": "https://doi.org/10.1371/journal.pntd.0012186",
+    "type": "article",
+    "cited_by": 8,
+    "journal": "PLoS neglected tropical diseases",
+    "authors": [
+     "Corey A. Day",
+     "Agricola Odoi",
+     "Abelardo C. Moncayo",
+     "Michael S. Doyle",
+     "Carl J. Williams",
+     "Brian D. Byrd"
+    ]
+   }
+  ]
+ },
+ "besag1991": {
+  "doi": "10.1007/BF00116466",
+  "openalex_id": "W2004014822",
+  "cited_by": 4857,
+  "n_citing_2021plus": 602,
+  "candidates": [
+   {
+    "title": "Small area disease mapping of cancer incidence in British Columbia using Bayesian spatial models and the smallareamapp R Package",
+    "year": 2022,
+    "doi": "https://doi.org/10.3389/fonc.2022.833265",
+    "type": "article",
+    "cited_by": 21,
+    "journal": "Frontiers in Oncology",
+    "authors": [
+     "Jonathan Simkin",
+     "Trevor Dummer",
+     "Anders C. Erickson",
+     "Michael Christopher Otterstatter",
+     "Ryan R. Woods",
+     "Gina Suzanne Ogilvie"
+    ]
+   },
+   {
+    "title": "Spatial Difference-in-Differences with Bayesian Disease Mapping Models",
+    "year": 2025,
+    "doi": "https://doi.org/10.1097/ede.0000000000001912",
+    "type": "article",
+    "cited_by": 2,
+    "journal": "Epidemiology",
+    "authors": [
+     "Carl Bonander",
+     "Marta Blangiardo",
+     "Ulf Strömberg"
+    ]
+   },
+   {
+    "title": "An introduction to bayesian spatial smoothing methods for disease mapping: modeling county firearm suicide mortality rates",
+    "year": 2024,
+    "doi": "https://doi.org/10.1093/aje/kwae005",
+    "type": "article",
+    "cited_by": 12,
+    "journal": "American Journal of Epidemiology",
+    "authors": [
+     "Emma L. Gause",
+     "Austin E Schumacher",
+     "Alice M. Ellyson",
+     "Suzanne Davies Withers",
+     "Jonathan D. Mayer",
+     "Ali Rowhani‐Rahbar"
+    ]
+   },
+   {
+    "title": "Bayesian disease mapping: Past, present, and future",
+    "year": 2022,
+    "doi": "https://doi.org/10.1016/j.spasta.2022.100593",
+    "type": "article",
+    "cited_by": 75,
+    "journal": "Spatial Statistics",
+    "authors": [
+     "Ying C. MacNab"
+    ]
+   },
+   {
+    "title": "A Comparison of Bayesian Spatial Models for HIV Mapping in South Africa",
+    "year": 2021,
+    "doi": "https://doi.org/10.3390/ijerph182111215",
+    "type": "article",
+    "cited_by": 9,
+    "journal": "International Journal of Environmental Research and Public Health",
+    "authors": [
+     "Kassahun Ayalew",
+     "Samuel Manda",
+     "Bo Cai"
+    ]
+   },
+   {
+    "title": "Assessing the impact of neighborhood structures in Bayesian disease mapping",
+    "year": 2025,
+    "doi": "https://doi.org/10.1080/02664763.2025.2533479",
+    "type": "article",
+    "cited_by": 2,
+    "journal": "Journal of Applied Statistics",
+    "authors": [
+     "Minh Hanh Nguyen",
+     "Thomas Neyens",
+     "Andrew B Lawson",
+     "Christel Faes"
+    ]
+   },
+   {
+    "title": "Bayesian hierarchical spatial models for disease mapping in the presence of missing covariates",
+    "year": 2026,
+    "doi": "https://doi.org/10.4081/gh.2026.1511",
+    "type": "article",
+    "cited_by": 0,
+    "journal": "Geospatial health",
+    "authors": [
+     "Sami Ullah",
+     "Tianfa Xie"
+    ]
+   },
+   {
+    "title": "Non-stationary Bayesian spatial model for disease mapping based on sub-regions",
+    "year": 2024,
+    "doi": "https://doi.org/10.1177/09622802241244613",
+    "type": "review",
+    "cited_by": 5,
+    "journal": "Statistical Methods in Medical Research",
+    "authors": [
+     "Esmail Abdul Fattah",
+     "Elias Teixeira Krainski",
+     "Janet van Niekerk",
+     "Håvard Rue"
+    ]
+   }
+  ]
+ },
+ "riebler2016": {
+  "doi": "10.1177/0962280216660421",
+  "openalex_id": "W2343968360",
+  "cited_by": 712,
+  "n_citing_2021plus": 140,
+  "candidates": [
+   {
+    "title": "Integrating exploratory GAMs into the design of Bayesian BYM2 spatio-temporal models for small-country disease mapping",
+    "year": 2025,
+    "doi": null,
+    "type": "article",
+    "cited_by": 0,
+    "journal": "International Journal of Advanced Natural Sciences and Engineering Researches",
+    "authors": [
+     "Fabiana Çullhaj",
+     "Henri Buçka",
+     "Raimonda Dervishi"
+    ]
+   },
+   {
+    "title": "Bayesian Disease Mapping Beyond Aggregated Counts: A BYM2 Framework for Individual-Level Inference",
+    "year": 2026,
+    "doi": "https://doi.org/10.3390/math14142649",
+    "type": "article",
+    "cited_by": 0,
+    "journal": "Mathematics",
+    "authors": [
+     "Chengwei Zhang",
+     "Hui Yan",
+     "Zihao Jia",
+     "Danchen Aaron Yang"
+    ]
+   },
+   {
+    "title": "The Two Cultures of Prevalence Mapping: Small Area Estimation and Model-Based Geostatistics",
+    "year": 2026,
+    "doi": "https://doi.org/10.1214/25-sts990",
+    "type": "article",
+    "cited_by": 28,
+    "journal": "Statistical Science",
+    "authors": [
+     "Jon C. Wakefield",
+     "Peter A. Gao",
+     "Geir‐Arne Fuglstad",
+     "Zehang Richard Li"
+    ]
+   },
+   {
+    "title": "Small area disease mapping of cancer incidence in British Columbia using Bayesian spatial models and the smallareamapp R Package",
+    "year": 2022,
+    "doi": "https://doi.org/10.3389/fonc.2022.833265",
+    "type": "article",
+    "cited_by": 21,
+    "journal": "Frontiers in Oncology",
+    "authors": [
+     "Jonathan Simkin",
+     "Trevor Dummer",
+     "Anders C. Erickson",
+     "Michael Christopher Otterstatter",
+     "Ryan R. Woods",
+     "Gina Suzanne Ogilvie"
+    ]
+   },
+   {
+    "title": "Prevalence mapping of under-five malaria cases in Nigeria using small area estimation approach",
+    "year": 2026,
+    "doi": "https://doi.org/10.4314/hpjsmt.v7i1.1",
+    "type": "article",
+    "cited_by": 0,
+    "journal": "HAFED POLY Journal of Science Management and Technology",
+    "authors": [
+     "Muhammed Tahir Muhammed"
+    ]
+   },
+   {
+    "title": "Improving Disease Risk Estimation in Small Areas by Accounting for Spatio-Temporal Local Discontinuities",
+    "year": 2026,
+    "doi": "https://doi.org/10.1080/10618600.2026.2652930",
+    "type": "article",
+    "cited_by": 0,
+    "journal": "Journal of Computational and Graphical Statistics",
+    "authors": [
+     "Guzmán Santafé",
+     "Aritz Adín",
+     "María Dolores Ugarte"
+    ]
+   },
+   {
+    "title": "Smoothed model‐assisted small area estimation of proportions",
+    "year": 2023,
+    "doi": "https://doi.org/10.1002/cjs.11787",
+    "type": "article",
+    "cited_by": 14,
+    "journal": "Canadian Journal of Statistics",
+    "authors": [
+     "Peter A. Gao",
+     "Jon C. Wakefield"
+    ]
+   },
+   {
+    "title": "A Spatial Variance‐Smoothing Area Level Model for Small Area Estimation of Demographic Rates",
+    "year": 2023,
+    "doi": "https://doi.org/10.1111/insr.12556",
+    "type": "article",
+    "cited_by": 16,
+    "journal": "International Statistical Review",
+    "authors": [
+     "Peter A. Gao",
+     "Jon C. Wakefield"
+    ]
+   }
+  ]
+ },
+ "assuncao1999": {
+  "doi": "10.1002/(SICI)1097-0258(19990830)18:16<2147::AID-SIM179>3.0.CO;2-I",
+  "openalex_id": "W2107190551",
+  "cited_by": 317,
+  "n_citing_2021plus": 33,
+  "candidates": [
+   {
+    "title": "Influential Factors of Tuberculosis Notification Rates in Turkey: A Provincial-Level Spatial Analysis",
+    "year": 2024,
+    "doi": "https://doi.org/10.5152/thoracrespract.2024.23109",
+    "type": "article",
+    "cited_by": 6,
+    "journal": "Thoracic research and practice",
+    "authors": [
+     "Ahmet Naci Emecen",
+     "Pınar Kıran",
+     "Derya Çağlayan"
+    ]
+   },
+   {
+    "title": "Spatial Association Between Dengue Incidence and Larvae-Free Index: A Bivariate Spatial Autocorrelation Analysis in Surabaya, Indonesia",
+    "year": 2026,
+    "doi": "https://doi.org/10.20473/jkl.v18i4.2026.366-379",
+    "type": "article",
+    "cited_by": 0,
+    "journal": "JURNAL KESEHATAN LINGKUNGAN",
+    "authors": [
+     "Khuliyah Candraning Diyanah",
+     "Ririh Yudhastuti",
+     "Lilis Sulistyorini",
+     "Hari Basuki Notobroto",
+     "Zida Husnina",
+     "Muhammad Rasyid Ridha"
+    ]
+   },
+   {
+    "title": "Risk factors for persistent fatal opioid-involved overdose clusters in Massachusetts 2011–2021: a spatial statistical analysis with socio-economic, accessibility, and prescription factors",
+    "year": 2024,
+    "doi": "https://doi.org/10.1186/s12889-024-19399-5",
+    "type": "article",
+    "cited_by": 15,
+    "journal": "BMC Public Health",
+    "authors": [
+     "Sumeeta Srinivasan",
+     "Jennifer C. Pustz",
+     "Elizabeth Marsh",
+     "Leonard D. Young",
+     "Thomas J. Stopka"
+    ]
+   },
+   {
+    "title": "Analysis of the spatial and temporal pattern of COVID-19 incidence rate across Germany",
+    "year": 2026,
+    "doi": "https://doi.org/10.5194/agile-giss-7-9-2026",
+    "type": "article",
+    "cited_by": 0,
+    "journal": "AGILE GIScience Series",
+    "authors": [
+     "Sven Lautenbach",
+     "Marcel Maurer",
+     "Alexander Zipf"
+    ]
+   },
+   {
+    "title": "A Simulation Study to Explore Inference about Global Moran's I with Random Spatial Indexes",
+    "year": 2022,
+    "doi": "https://doi.org/10.1111/gean.12349",
+    "type": "article",
+    "cited_by": 61,
+    "journal": "Geographical Analysis",
+    "authors": [
+     "René Westerholt"
+    ]
+   },
+   {
+    "title": "Socioeconomic Disparities and the Prevalence of Antimicrobial Resistance",
+    "year": 2024,
+    "doi": "https://doi.org/10.1093/cid/ciae313",
+    "type": "article",
+    "cited_by": 50,
+    "journal": "Clinical Infectious Diseases",
+    "authors": [
+     "Lauren N Cooper",
+     "Alaina Beauchamp",
+     "Tanvi A. Ingle",
+     "Marlon I. Diaz",
+     "Abdi D Wakene",
+     "Chaitanya Katterpalli"
+    ]
+   },
+   {
+    "title": "Autoregressive spatial modeling of possible cases of dengue, chikungunya, and Zika in the capital of Northeastern Brazil",
+    "year": 2021,
+    "doi": "https://doi.org/10.1590/0037-8682-0223-2021",
+    "type": "article",
+    "cited_by": 19,
+    "journal": "Revista da Sociedade Brasileira de Medicina Tropical",
+    "authors": [
+     "Silmery da Silva Brito Costa",
+     "Maria dos Remédios Freitas Carvalho Branco",
+     "Vitor Vieira Vasconcelos",
+     "Rejane Christine de Sousa Queiroz",
+     "Adriana Soraya Araújo",
+     "Ana Patrícia Barros Câmara"
+    ]
+   },
+   {
+    "title": "Detecting spatial dependence with persistent homology",
+    "year": 2023,
+    "doi": "https://doi.org/10.1587/nolta.14.106",
+    "type": "article",
+    "cited_by": 3,
+    "journal": "Nonlinear Theory and Its Applications IEICE",
+    "authors": [
+     "Samuel Byers",
+     "Neil Pritchard",
+     "Jana Turner",
+     "Thomas Weighill"
+    ]
+   }
+  ]
+ },
+ "shuman2013": {
+  "doi": "10.1109/MSP.2012.2235192",
+  "openalex_id": "W2101491865",
+  "cited_by": 5438,
+  "n_citing_2021plus": 13,
+  "candidates": [
+   {
+    "title": "Edge Sampling of Graphs: Graph Signal Processing Approach With Edge Smoothness",
+    "year": 2025,
+    "doi": "https://doi.org/10.1109/tsipn.2025.3639969",
+    "type": "article",
+    "cited_by": 4,
+    "journal": "IEEE Transactions on Signal and Information Processing over Networks",
+    "authors": [
+     "Kenta Yanagiya",
+     "Koki Yamada",
+     "Yasuo Katsuhara",
+     "Tomoya Takatani",
+     "Yuichi Tanaka"
+    ]
+   },
+   {
+    "title": "Signal Processing Over Multilayer Graphs: Theoretical Foundations and Practical Applications",
+    "year": 2023,
+    "doi": "https://doi.org/10.1109/jiot.2023.3294470",
+    "type": "article",
+    "cited_by": 21,
+    "journal": "IEEE Internet of Things Journal",
+    "authors": [
+     "Songyang Zhang",
+     "Qinwen Deng",
+     "Zhi Jun Ding"
+    ]
+   },
+   {
+    "title": "Efficient Recovery of Sparse Graph Signals From Graph Filter Outputs",
+    "year": 2024,
+    "doi": "https://doi.org/10.1109/tsp.2024.3495225",
+    "type": "article",
+    "cited_by": 10,
+    "journal": "IEEE Transactions on Signal Processing",
+    "authors": [
+     "Gal Morgenstern",
+     "Tirza Routtenberg"
+    ]
+   },
+   {
+    "title": "Deep learning on graphs for multi-omics classification of COPD",
+    "year": 2023,
+    "doi": "https://doi.org/10.1371/journal.pone.0284563",
+    "type": "article",
+    "cited_by": 41,
+    "journal": "PLoS ONE",
+    "authors": [
+     "Yonghua Zhuang",
+     "Fuyong Xing",
+     "Debashis Ghosh",
+     "Brian D. Hobbs",
+     "Craig P. Hersh",
+     "Farnoush Banaei‐Kashani"
+    ]
+   },
+   {
+    "title": "Graph-based spatial segmentation of areal data",
+    "year": 2023,
+    "doi": "https://doi.org/10.1016/j.csda.2023.107908",
+    "type": "article",
+    "cited_by": 3,
+    "journal": "Computational Statistics & Data Analysis",
+    "authors": [
+     "Vivien Goepp",
+     "Jan van de Kassteele"
+    ]
+   },
+   {
+    "title": "A Primer on Temporal Graph Learning",
+    "year": 2025,
+    "doi": "https://doi.org/10.1145/3771693",
+    "type": "article",
+    "cited_by": 15,
+    "journal": "ACM Computing Surveys",
+    "authors": [
+     "Aniq Ur Rahman",
+     "Ahmed A. Elhag",
+     "Justin P. Coon"
+    ]
+   },
+   {
+    "title": "Multi-Scale Graph Representation Learning for Autism Identification With Functional MRI",
+    "year": 2022,
+    "doi": "https://doi.org/10.3389/fninf.2021.802305",
+    "type": "article",
+    "cited_by": 56,
+    "journal": "Frontiers in Neuroinformatics",
+    "authors": [
+     "Ying Chu",
+     "Guangyu Wang",
+     "Liang Cao",
+     "Lishan Qiao",
+     "Mingxia Liu"
+    ]
+   },
+   {
+    "title": "Predicting 30-day all-cause hospital readmission using multimodal spatiotemporal graph neural networks",
+    "year": 2023,
+    "doi": "https://doi.org/10.1109/jbhi.2023.3236888",
+    "type": "article",
+    "cited_by": 71,
+    "journal": "IEEE Journal of Biomedical and Health Informatics",
+    "authors": [
+     "Siyi Tang",
+     "Amara Tariq",
+     "Jared Dunnmon",
+     "Umesh Sharma",
+     "Praneetha Elugunti",
+     "Daniel L. Rubin"
+    ]
+   }
+  ]
+ },
+ "ortega2018": {
+  "doi": "10.1109/JPROC.2018.2820126",
+  "openalex_id": "W2796431263",
+  "cited_by": 2380,
+  "n_citing_2021plus": 7,
+  "candidates": [
+   {
+    "title": "Graph Signal Processing: History, development, impact, and outlook",
+    "year": 2023,
+    "doi": "https://doi.org/10.1109/msp.2023.3262906",
+    "type": "article",
+    "cited_by": 264,
+    "journal": "IEEE Signal Processing Magazine",
+    "authors": [
+     "Geert J. T. Leus",
+     "Antonio Garcia Marques",
+     "José M. F. Moura",
+     "Antonio Ortega",
+     "David I Shuman"
+    ]
+   },
+   {
+    "title": "Topological signal processing and learning: Recent advances and future challenges",
+    "year": 2025,
+    "doi": "https://doi.org/10.1016/j.sigpro.2025.109930",
+    "type": "article",
+    "cited_by": 41,
+    "journal": "Signal Processing",
+    "authors": [
+     "Elvin Isufi",
+     "Geert J. T. Leus",
+     "Baltasar Beferull‐Lozano",
+     "Sergio Barbarossa",
+     "Paolo Di Lorenzo"
+    ]
+   },
+   {
+    "title": "Online Graph Filtering Over Expanding Graphs",
+    "year": 2024,
+    "doi": "https://doi.org/10.1109/tsp.2024.3460194",
+    "type": "article",
+    "cited_by": 1,
+    "journal": "IEEE Transactions on Signal Processing",
+    "authors": [
+     "Bishwadeep Das",
+     "Elvin Isufi"
+    ]
+   },
+   {
+    "title": "Learning to rotate and diffuse: unified fractional operators for nonstationary graph dynamics",
+    "year": 2026,
+    "doi": "https://doi.org/10.1088/2632-2153/ae8a12",
+    "type": "article",
+    "cited_by": 0,
+    "journal": "Machine Learning Science and Technology",
+    "authors": [
+     "Zhiwen Ren",
+     "Ruizhe Zheng",
+     "Chendrayan Dineshkumar",
+     "Yansong Li",
+     "Yang Du",
+     "Yuguo Yu"
+    ]
+   },
+   {
+    "title": "Graph Learning",
+    "year": 2025,
+    "doi": "https://doi.org/10.1561/2000000137",
+    "type": "article",
+    "cited_by": 35,
+    "journal": "Foundations and Trends® in Signal Processing",
+    "authors": [
+     "Feng Xia",
+     "Ciyuan Peng",
+     "Jing Fei Ren",
+     "Falih Gozi Febrinanto",
+     "Renqiang Luo",
+     "Vidya Saikrishna"
+    ]
+   },
+   {
+    "title": "Edge Graph Intelligence: Reciprocally Empowering Edge Networks With Graph Intelligence",
+    "year": 2025,
+    "doi": "https://doi.org/10.1109/comst.2025.3527561",
+    "type": "article",
+    "cited_by": 52,
+    "journal": "IEEE Communications Surveys & Tutorials",
+    "authors": [
+     "Liekang Zeng",
+     "Shengyuan Ye",
+     "Xu Chen",
+     "Xiaoxi Zhang",
+     "Ju Ren",
+     "Jian Tang"
+    ]
+   },
+   {
+    "title": "Hypergraphs and simplicial complexes in focus: a roadmap for future research in higher-order interactions",
+    "year": 2026,
+    "doi": "https://doi.org/10.1088/2632-072x/ae3c4e",
+    "type": "article",
+    "cited_by": 15,
+    "journal": "Journal of Physics Complexity",
+    "authors": [
+     "Aida Abiad",
+     "Àlex Arenas",
+     "Ágnes Backhausz",
+     "József Balogh",
+     "Christopher R. S. Banerji",
+     "Sergio Barbarossa"
+    ]
+   }
+  ]
+ },
+ "rey2007": {
+  "doi": "10.52324/001c.8285",
+  "openalex_id": "W4242888132",
+  "cited_by": 295,
+  "n_citing_2021plus": 103,
+  "candidates": [
+   {
+    "title": "The PySAL Ecosystem: Philosophy and Implementation",
+    "year": 2021,
+    "doi": "https://doi.org/10.1111/gean.12276",
+    "type": "article",
+    "cited_by": 95,
+    "journal": "Geographical Analysis",
+    "authors": [
+     "Sergio Joseph Rey",
+     "Luc Anselin",
+     "Pedro Amaral",
+     "Daniel Arribas‐Bel",
+     "Renan Xavier Cortes",
+     "James Gaboardi"
+    ]
+   },
+   {
+    "title": "spaghetti: spatial network analysis in PySAL",
+    "year": 2021,
+    "doi": "https://doi.org/10.21105/joss.02826",
+    "type": "article",
+    "cited_by": 13,
+    "journal": "The Journal of Open Source Software",
+    "authors": [
+     "James Gaboardi",
+     "Sergio Joseph Rey",
+     "Stefanie Lumnitz"
+    ]
+   },
+   {
+    "title": "An open software environment to make spatial access metrics more accessible",
+    "year": 2021,
+    "doi": "https://doi.org/10.1007/s42001-021-00126-8",
+    "type": "article",
+    "cited_by": 32,
+    "journal": "Journal of Computational Social Science",
+    "authors": [
+     "J. Saxon",
+     "Julia Koschinsky",
+     "Karina Acosta",
+     "Vidal Anguiano",
+     "Luc Anselin",
+     "Sergio Joseph Rey"
+    ]
+   },
+   {
+    "title": "R Packages for Analyzing Spatial Data: A Comparative Case Study with Areal Data",
+    "year": 2022,
+    "doi": "https://doi.org/10.1111/gean.12319",
+    "type": "article",
+    "cited_by": 499,
+    "journal": "Geographical Analysis",
+    "authors": [
+     "Roger Bivand"
+    ]
+   },
+   {
+    "title": "Open-Source Spatiotemporal Traffic Congestion Analysis at City Scale: A Reproducible Python Pipeline Combining PySAL, OSMnx, and Multilevel Modeling",
+    "year": 2026,
+    "doi": "https://doi.org/10.5194/isprs-archives-l-4-w1-2026-49-2026",
+    "type": "article",
+    "cited_by": 0,
+    "journal": "The international archives of the photogrammetry, remote sensing and spatial information sciences/International archives of the photogrammetry, remote sensing and spatial information sciences",
+    "authors": [
+     "Firman Hadi",
+     "fauzan abdullah",
+     "Yasser Wahyuddin",
+     "L. M. Sabri"
+    ]
+   },
+   {
+    "title": "Developing capacitated p-median location-allocation model in the spopt library to allow UCL student teacher placements using public transport",
+    "year": 2023,
+    "doi": "https://doi.org/10.5194/agile-giss-4-20-2023",
+    "type": "article",
+    "cited_by": 3,
+    "journal": "AGILE GIScience Series",
+    "authors": [
+     "Nick Bearman",
+     "Rongbo Xu",
+     "Patrick J. Roddy",
+     "James Gaboardi",
+     "Qunshan Zhao",
+     "Huanfa Chen"
+    ]
+   },
+   {
+    "title": "Spatial analysis of global Bitcoin mining",
+    "year": 2022,
+    "doi": "https://doi.org/10.1038/s41598-022-14987-0",
+    "type": "article",
+    "cited_by": 44,
+    "journal": "Scientific Reports",
+    "authors": [
+     "Wei Sun",
+     "Haitao Jin",
+     "Fengjun Jin",
+     "Lingming Kong",
+     "Yi-Hao Peng",
+     "Zhengjun Dai"
+    ]
+   },
+   {
+    "title": "Spatial asymmetry of livestock development in conditions of military transformations: GIS modeling and assessment of regional disparities",
+    "year": 2026,
+    "doi": "https://doi.org/10.58253/2078-1628-2026-1-1(35)-003",
+    "type": "article",
+    "cited_by": 0,
+    "journal": "Bulletin of East European University of Economics and Management",
+    "authors": [
+     "Oleksiy Krasnorutskyy",
+     "Oleksandr KORNIIETSKYI",
+     "Володимир Орел"
+    ]
+   }
+  ]
+ },
+ "roberts2017": {
+  "doi": "10.1111/ecog.02881",
+  "openalex_id": "W2560136348",
+  "cited_by": 6081,
+  "n_citing_2021plus": 751,
+  "candidates": [
+   {
+    "title": "Random forest and spatial cross-validation performance in predicting species abundance distributions",
+    "year": 2024,
+    "doi": "https://doi.org/10.1186/s40068-024-00352-9",
+    "type": "article",
+    "cited_by": 94,
+    "journal": "ENVIRONMENTAL SYSTEMS RESEARCH",
+    "authors": [
+     "Ciza Arsène Mushagalusa",
+     "Adandé Belarmain Fandohan",
+     "Romain Glèlè Kakaï"
+    ]
+   },
+   {
+    "title": "Moving beyond spatial and random cross‐validation in environmental modelling: a call for prediction‐domain adaptive evaluation",
+    "year": 2026,
+    "doi": "https://doi.org/10.1002/ecog.08938",
+    "type": "article",
+    "cited_by": 4,
+    "journal": "Ecography",
+    "authors": [
+     "Jan Linnenbrink",
+     "Jakub Nowosad",
+     "Hanna Meyer"
+    ]
+   },
+   {
+    "title": "A Comparative Assessment of Regular and Spatial Cross-Validation in Subfield Machine Learning Prediction of Maize Yield from Sentinel-2 Phenology",
+    "year": 2025,
+    "doi": "https://doi.org/10.3390/eng6100270",
+    "type": "article",
+    "cited_by": 25,
+    "journal": "Eng—Advances in Engineering",
+    "authors": [
+     "Dorijan Radočaj",
+     "Ivan Plašćak",
+     "Mladen Jurišić"
+    ]
+   },
+   {
+    "title": "Reducing optimistic bias in Trees Outside Forest classification using variogram-informed nested spatial cross-validation",
+    "year": 2026,
+    "doi": "https://doi.org/10.1080/01431161.2026.2769038",
+    "type": "article",
+    "cited_by": 0,
+    "journal": "International Journal of Remote Sensing",
+    "authors": [
+     "Lomnyaki Mungas",
+     "Emmanuel F. Nzunda",
+     "Bernardol John Manyanda"
+    ]
+   },
+   {
+    "title": "Spatial or Random Cross-Validation? The Effect of Resampling Methods in Predicting Groundwater Salinity with Machine Learning in Mediterranean Region",
+    "year": 2023,
+    "doi": "https://doi.org/10.3390/w15122278",
+    "type": "article",
+    "cited_by": 56,
+    "journal": "Water",
+    "authors": [
+     "Panagiotis Tziachris",
+     "Melpomeni Nikou",
+     "Vassilis George Aschonitis",
+     "Andreas Kallioras",
+     "Katerina Sachsamanoglou",
+     "María Dolores Fidelibus"
+    ]
+   },
+   {
+    "title": "Choosing blocks for spatial cross-validation: lessons from a marine remote sensing case study",
+    "year": 2025,
+    "doi": "https://doi.org/10.3389/frsen.2025.1531097",
+    "type": "article",
+    "cited_by": 100,
+    "journal": "Frontiers in Remote Sensing",
+    "authors": [
+     "Andy Stock"
+    ]
+   },
+   {
+    "title": "A tiered spatial validation workflow for geographic prediction models",
+    "year": 2026,
+    "doi": "https://doi.org/10.1016/j.mex.2026.104072",
+    "type": "article",
+    "cited_by": 2,
+    "journal": "MethodsX",
+    "authors": [
+     "Xueqian Jiang",
+     "Jialun Wu",
+     "Jiabei Liu"
+    ]
+   },
+   {
+    "title": "Evaluating flood-susceptibility models under leakage-controlled spatial validation in Yeoju, Republic of Korea",
+    "year": 2026,
+    "doi": "https://doi.org/10.1080/19475705.2026.2764487",
+    "type": "article",
+    "cited_by": 0,
+    "journal": "Geomatics Natural Hazards and Risk",
+    "authors": [
+     "Sooyeon Han",
+     "Woojin Lee",
+     "Saro Lee"
+    ]
+   }
+  ]
+ },
+ "collins2015": {
+  "doi": "10.7326/M14-0697",
+  "openalex_id": "W2078271269",
+  "cited_by": 3966,
+  "n_citing_2021plus": 1203,
+  "candidates": [
+   {
+    "title": "TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods",
+    "year": 2024,
+    "doi": "https://doi.org/10.1136/bmj-2023-078378",
+    "type": "article",
+    "cited_by": 8534,
+    "journal": "BMJ",
+    "authors": [
+     "Gary S. Collins",
+     "Karel G.M. Moons",
+     "Paula Dhiman",
+     "Richard D Riley",
+     "Andrew L. Beam",
+     "Ben VAN CALSTER"
+    ]
+   },
+   {
+    "title": "TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods: a Korean translation",
+    "year": 2025,
+    "doi": "https://doi.org/10.12771/emj.2025.00668",
+    "type": "article",
+    "cited_by": 30,
+    "journal": "Ewha Medical Journal",
+    "authors": [
+     "Gary S. Collins",
+     "Karel G.M. Moons",
+     "Paula Dhiman",
+     "Richard D Riley",
+     "Andrew L. Beam",
+     "Ben VAN CALSTER"
+    ]
+   },
+   {
+    "title": "Protocol for development of a reporting guideline (TRIPOD-AI) and risk of bias tool (PROBAST-AI) for diagnostic and prognostic prediction model studies based on artificial intelligence",
+    "year": 2021,
+    "doi": "https://doi.org/10.1136/bmjopen-2020-048008",
+    "type": "article",
+    "cited_by": 1005,
+    "journal": "BMJ Open",
+    "authors": [
+     "Gary S. Collins",
+     "Paula Dhiman",
+     "Constanza L. Andaur Navarro",
+     "Jie Ma",
+     "Lotty Hooft",
+     "Johannes B. Reitsma"
+    ]
+   },
+   {
+    "title": "Reporting of prognostic clinical prediction models based on machine learning methods in oncology needs to be improved",
+    "year": 2021,
+    "doi": "https://doi.org/10.1016/j.jclinepi.2021.06.024",
+    "type": "review",
+    "cited_by": 113,
+    "journal": "Journal of Clinical Epidemiology",
+    "authors": [
+     "Paula Dhiman",
+     "Jie Ma",
+     "Constanza L. Andaur Navarro",
+     "Benjamin Speich",
+     "Garrett Scott Bullock",
+     "Johanna AAG Damen"
+    ]
+   },
+   {
+    "title": "Completeness of reporting of clinical prediction models developed using supervised machine learning: a systematic review",
+    "year": 2022,
+    "doi": "https://doi.org/10.1186/s12874-021-01469-6",
+    "type": "review",
+    "cited_by": 157,
+    "journal": "BMC Medical Research Methodology",
+    "authors": [
+     "Constanza L. Andaur Navarro",
+     "Johanna AAG Damen",
+     "Toshihiko Takada",
+     "Steven W J Nijman",
+     "Paula Dhiman",
+     "Jie Ma"
+    ]
+   },
+   {
+    "title": "Methodological conduct of prognostic prediction models developed using machine learning in oncology: a systematic review",
+    "year": 2022,
+    "doi": "https://doi.org/10.1186/s12874-022-01577-x",
+    "type": "review",
+    "cited_by": 171,
+    "journal": "BMC Medical Research Methodology",
+    "authors": [
+     "Paula Dhiman",
+     "Jie Ma",
+     "Constanza L. Andaur Navarro",
+     "Benjamin Speich",
+     "Garrett Scott Bullock",
+     "Johanna AAG Damen"
+    ]
+   },
+   {
+    "title": "Cardiovascular complications in a diabetes prediction model using machine learning: a systematic review",
+    "year": 2023,
+    "doi": "https://doi.org/10.1186/s12933-023-01741-7",
+    "type": "review",
+    "cited_by": 105,
+    "journal": "Cardiovascular Diabetology",
+    "authors": [
+     "Ooi Ting Kee",
+     "Harmiza Harun",
+     "Norlaila Mustafa",
+     "Nor Azian Abdul Murad",
+     "Siok‐Fong Chin",
+     "Rosmina Jaafar"
+    ]
+   },
+   {
+    "title": "Machine learning in vascular surgery: a systematic review and critical appraisal",
+    "year": 2022,
+    "doi": "https://doi.org/10.1038/s41746-021-00552-y",
+    "type": "review",
+    "cited_by": 161,
+    "journal": "npj Digital Medicine",
+    "authors": [
+     "Ben Li",
+     "Tiam Feridooni",
+     "César Cuen-Ojeda",
+     "Teruko Kishibe",
+     "Charles de Mestral",
+     "Muhammad Mamdani"
+    ]
+   }
+  ]
+ },
+ "hanley1982": {
+  "doi": "10.1148/radiology.143.1.7063747",
+  "openalex_id": "W2157825442",
+  "cited_by": 24816,
+  "n_citing_2021plus": 1844,
+  "candidates": [
+   {
+    "title": "Area under the ROC Curve has the most consistent evaluation for binary classification",
+    "year": 2024,
+    "doi": "https://doi.org/10.1371/journal.pone.0316019",
+    "type": "article",
+    "cited_by": 201,
+    "journal": "PLoS ONE",
+    "authors": [
+     "Jing Li"
+    ]
+   },
+   {
+    "title": "Estimating the Area under the ROC Curve When Transporting a Prediction Model to a Target Population",
+    "year": 2022,
+    "doi": "https://doi.org/10.1111/biom.13796",
+    "type": "article",
+    "cited_by": 17,
+    "journal": "Biometrics",
+    "authors": [
+     "Bing Li",
+     "Constantine G. Gatsonis",
+     "Issa J Dahabreh",
+     "Jon Arni Steingrimsson"
+    ]
+   },
+   {
+    "title": "Exact Probability Distribution for the ROC Area under Curve",
+    "year": 2023,
+    "doi": "https://doi.org/10.3390/cancers15061788",
+    "type": "article",
+    "cited_by": 23,
+    "journal": "Cancers",
+    "authors": [
+     "Joakim Ekström",
+     "Jim Ögren",
+     "Tobias Sjöblom"
+    ]
+   },
+   {
+    "title": "Receiver Operating Characteristic (ROC) Curves: The Basics and Beyond",
+    "year": 2024,
+    "doi": "https://doi.org/10.1542/hpeds.2023-007462",
+    "type": "article",
+    "cited_by": 40,
+    "journal": "Hospital Pediatrics",
+    "authors": [
+     "Pearl W. Chang",
+     "Thomas B. Newman"
+    ]
+   },
+   {
+    "title": "Comparing the effectiveness of k$$ k $$‐different treatments through the area under the ROC curve",
+    "year": 2024,
+    "doi": "https://doi.org/10.1002/sta4.672",
+    "type": "article",
+    "cited_by": 1,
+    "journal": "Stat",
+    "authors": [
+     "Pablo Martínez‐Camblor",
+     "Sonia Pérez‐Fernández",
+     "Lucas L. Dwiel",
+     "Wilder T. Doucette"
+    ]
+   },
+   {
+    "title": "Sample size determination for external validation of risk models with binary outcomes using the area under the ROC curve",
+    "year": 2025,
+    "doi": "https://doi.org/10.1515/em-2025-0012",
+    "type": "article",
+    "cited_by": 0,
+    "journal": "Epidemiologic Methods",
+    "authors": [
+     "Yiwang Zhou",
+     "Ying Zheng",
+     "Cai Li",
+     "Akshay Sharma",
+     "Li Tang"
+    ]
+   },
+   {
+    "title": "Receiver operating characteristic (ROC) movies, universal ROC (UROC) curves, and coefficient of predictive ability (CPA)",
+    "year": 2021,
+    "doi": "https://doi.org/10.1007/s10994-021-06114-3",
+    "type": "article",
+    "cited_by": 38,
+    "journal": "Machine Learning",
+    "authors": [
+     "Tilmann Gneiting",
+     "Eva‐Maria Walz"
+    ]
+   },
+   {
+    "title": "The walking man approach to interpreting the receiver operating characteristic curve and area under the receiver operating characteristic curve",
+    "year": 2023,
+    "doi": "https://doi.org/10.1016/j.jclinepi.2023.07.020",
+    "type": "article",
+    "cited_by": 26,
+    "journal": "Journal of Clinical Epidemiology",
+    "authors": [
+     "Michael A. Kohn",
+     "Thomas B. Newman"
+    ]
+   }
+  ]
+ },
+ "efron1993": {
+  "doi": "10.1007/978-1-4899-4541-9",
+  "openalex_id": "W3106889297",
+  "cited_by": 18653,
+  "n_citing_2021plus": 741,
+  "candidates": [
+   {
+    "title": "Confidence intervals for validation statistics with data truncation in genomic prediction",
+    "year": 2024,
+    "doi": "https://doi.org/10.1186/s12711-024-00883-w",
+    "type": "article",
+    "cited_by": 21,
+    "journal": "Genetics Selection Evolution",
+    "authors": [
+     "Matias Bermann",
+     "Andrés Legarra",
+     "Alejandra Álvarez Múnera",
+     "I. Misztal",
+     "Daniela A. L. Lourenco"
+    ]
+   },
+   {
+    "title": "Model selection with bootstrap validation",
+    "year": 2023,
+    "doi": "https://doi.org/10.1002/sam.11606",
+    "type": "article",
+    "cited_by": 10,
+    "journal": "Statistical Analysis and Data Mining The ASA Data Science Journal",
+    "authors": [
+     "Rafael Savvides",
+     "Jarmo Mäkelä",
+     "Kai Puolamäki"
+    ]
+   },
+   {
+    "title": "Hour-Ahead Photovoltaic Power Prediction Combining BiLSTM and Bayesian Optimization Algorithm, with Bootstrap Resampling for Interval Predictions",
+    "year": 2024,
+    "doi": "https://doi.org/10.3390/s24030882",
+    "type": "article",
+    "cited_by": 45,
+    "journal": "Sensors",
+    "authors": [
+     "Reinier Herrera Casanova",
+     "Arturo Conde Enríquez",
+     "Carlos Santos"
+    ]
+   },
+   {
+    "title": "Using Bootstrapping to Determine Artificial Neural Network Confidence Intervals—Case Study of Particleboard Internal Bond Determined from Production Data",
+    "year": 2025,
+    "doi": "https://doi.org/10.3390/app15084554",
+    "type": "article",
+    "cited_by": 8,
+    "journal": "Applied Sciences",
+    "authors": [
+     "Francisco García Fernández",
+     "Paloma de Palacios",
+     "Alberto García‐Iruela",
+     "Luis García Esteban"
+    ]
+   },
+   {
+    "title": "The failure of four bootstrap procedures for estimating confidence intervals for predicted-to-expected ratios for hospital profiling",
+    "year": 2022,
+    "doi": "https://doi.org/10.1186/s12874-022-01739-x",
+    "type": "article",
+    "cited_by": 4,
+    "journal": "BMC Medical Research Methodology",
+    "authors": [
+     "Peter C. Austin"
+    ]
+   },
+   {
+    "title": "Probabilistic predictions for partial least squares using bootstrap",
+    "year": 2023,
+    "doi": "https://doi.org/10.1002/aic.18071",
+    "type": "article",
+    "cited_by": 12,
+    "journal": "AIChE Journal",
+    "authors": [
+     "James Odgers",
+     "Chrysoula Dimitra Kappatou",
+     "Ruth Misener",
+     "Salvador García‐Muñoz",
+     "Sarah Filippi"
+    ]
+   },
+   {
+    "title": "Bootstrap and Jackknife Regression Validation under Non-Stationarity and Structural Change: A Comparative Study Using Nigerian Quarterly Macroeconomic Data",
+    "year": 2026,
+    "doi": "https://doi.org/10.64389/isp.2026.02298",
+    "type": "article",
+    "cited_by": 0,
+    "journal": "Innovation in Statistics and Probability",
+    "authors": [
+     "Joy Chinedu Ede",
+     "Chigozie Kelechi Acha",
+     "SAMUEL E"
+    ]
+   },
+   {
+    "title": "Bootstrapping the cross-validation estimate",
+    "year": 2025,
+    "doi": "https://doi.org/10.1214/25-aoas2036",
+    "type": "article",
+    "cited_by": 14,
+    "journal": "The Annals of Applied Statistics",
+    "authors": [
+     "Bryan Cai",
+     "Yuanhui Luo",
+     "Xinzhou Guo",
+     "Fabio Pellegrini",
+     "Menglan Pang",
+     "Carl de Moor"
+    ]
+   }
+  ]
+ },
+ "he2015": {
+  "doi": "10.1109/ICCV.2015.123",
+  "openalex_id": "W1677182931",
+  "cited_by": 24798,
+  "n_citing_2021plus": 3921,
+  "candidates": [
+   {
+    "title": "Improved weight initialization for deep and narrow feedforward neural network",
+    "year": 2024,
+    "doi": "https://doi.org/10.1016/j.neunet.2024.106362",
+    "type": "article",
+    "cited_by": 41,
+    "journal": "Neural Networks",
+    "authors": [
+     "Hyun-Woo Lee",
+     "Yunho Kim",
+     "Seung Yeop Yang",
+     "Hayoung Choi"
+    ]
+   },
+   {
+    "title": "Where Should We Begin? A Low-Level Exploration of Weight Initialization Impact on Quantized Behaviour of Deep Neural Networks",
+    "year": 2021,
+    "doi": "https://doi.org/10.15353/jcvis.v6i1.3538",
+    "type": "article",
+    "cited_by": 4,
+    "journal": "Journal of Computational Vision and Imaging Systems",
+    "authors": [
+     "Stone Yun",
+     "Alexander M. Wong"
+    ]
+   },
+   {
+    "title": "The Role of Weight Initialization and Preprocessing Techniques in Analyzing Chest X-ray Images with Deep Neural Networks: A Comparative Study",
+    "year": 2026,
+    "doi": "https://doi.org/10.24012/dumf.1818553",
+    "type": "article",
+    "cited_by": 2,
+    "journal": "DÜMF Mühendislik Dergisi",
+    "authors": [
+     "Ömer Faruk Söylemez"
+    ]
+   },
+   {
+    "title": "A weight initialization based on the linear product structure for neural networks",
+    "year": 2021,
+    "doi": "https://doi.org/10.1016/j.amc.2021.126722",
+    "type": "article",
+    "cited_by": 15,
+    "journal": "Applied Mathematics and Computation",
+    "authors": [
+     "Qipin Chen",
+     "Wenrui Hao",
+     "Juncai He"
+    ]
+   },
+   {
+    "title": "Improving learning in Artificial Neural Networks using better weight initializations",
+    "year": 2024,
+    "doi": "https://doi.org/10.1007/s41870-024-01869-z",
+    "type": "article",
+    "cited_by": 6,
+    "journal": "International Journal of Information Technology",
+    "authors": [
+     "Apeksha Mittal",
+     "Pravin Chandra"
+    ]
+   },
+   {
+    "title": "Improving deep neural network random initialization through neuronal rewiring",
+    "year": 2024,
+    "doi": "https://doi.org/10.1016/j.neucom.2024.128130",
+    "type": "article",
+    "cited_by": 17,
+    "journal": "Neurocomputing",
+    "authors": [
+     "Leonardo Felipe dos Santos Scabini",
+     "Bernard De Baets",
+     "Odemir Martinez Bruno"
+    ]
+   },
+   {
+    "title": "Fluctuation-driven initialization for spiking neural network training",
+    "year": 2022,
+    "doi": "https://doi.org/10.1088/2634-4386/ac97bb",
+    "type": "article",
+    "cited_by": 56,
+    "journal": "Neuromorphic Computing and Engineering",
+    "authors": [
+     "Julian Rossbroich",
+     "Julia Gygax",
+     "Friedemann Zenke"
+    ]
+   },
+   {
+    "title": "Data-driven weight initialization strategy for convolutional neural networks",
+    "year": 2024,
+    "doi": "https://doi.org/10.1007/s12065-024-00985-w",
+    "type": "article",
+    "cited_by": 12,
+    "journal": "Evolutionary Intelligence",
+    "authors": [
+     "Meenal Narkhede",
+     "Shrinivas Padmakar Mahajan",
+     "Prashant Bartakke"
+    ]
+   }
+  ]
+ },
+ "obermeyer2019": {
+  "doi": "10.1126/science.aax2342",
+  "openalex_id": "W2981869278",
+  "cited_by": 10675,
+  "n_citing_2021plus": 2181,
+  "candidates": [
+   {
+    "title": "Algorithmic bias in public health AI: a silent threat to equity in low-resource settings",
+    "year": 2025,
+    "doi": "https://doi.org/10.3389/fpubh.2025.1643180",
+    "type": "article",
+    "cited_by": 153,
+    "journal": "Frontiers in Public Health",
+    "authors": [
+     "Jeena Joseph"
+    ]
+   },
+   {
+    "title": "Advancing health equity in proactive health management: from data underrepresentation and algorithmic bias to a closed-loop governance framework",
+    "year": 2026,
+    "doi": "https://doi.org/10.3389/fpubh.2026.1863050",
+    "type": "review",
+    "cited_by": 3,
+    "journal": "Frontiers in Public Health",
+    "authors": [
+     "Qiming Zhao",
+     "Wenhui Jiang",
+     "Chen Zhang",
+     "Minglian Ouyang",
+     "Nan Wu",
+     "You Guo"
+    ]
+   },
+   {
+    "title": "Mitigating Racial And Ethnic Bias And Advancing Health Equity In Clinical Algorithms: A Scoping Review",
+    "year": 2023,
+    "doi": "https://doi.org/10.1377/hlthaff.2023.00553",
+    "type": "review",
+    "cited_by": 110,
+    "journal": "Health Affairs",
+    "authors": [
+     "Michael Paul Cary",
+     "Anna Zink",
+     "Sijia Wei",
+     "Andrew Olson",
+     "Mengying Yan",
+     "Rashaud Senior"
+    ]
+   },
+   {
+    "title": "Guiding Principles to Address the Impact of Algorithm Bias on Racial and Ethnic Disparities in Health and Health Care",
+    "year": 2023,
+    "doi": "https://doi.org/10.1001/jamanetworkopen.2023.45050",
+    "type": "article",
+    "cited_by": 372,
+    "journal": "JAMA Network Open",
+    "authors": [
+     "Marshall H. Chin",
+     "Nasim Afsarmanesh",
+     "Arlene S. Bierman",
+     "Christine Chang",
+     "Caleb J. Colón-Rodríguez",
+     "Prashila Dullabh"
+    ]
+   },
+   {
+    "title": "A toolbox for surfacing health equity harms and biases in large language models",
+    "year": 2024,
+    "doi": "https://doi.org/10.1038/s41591-024-03258-2",
+    "type": "article",
+    "cited_by": 237,
+    "journal": "Nature Medicine",
+    "authors": [
+     "Stephen R. Pfohl",
+     "Heather J. Cole-Lewis",
+     "Rory A. Sayres",
+     "Darlene Neal",
+     "Mercy Asiedu",
+     "Awa Dieng"
+    ]
+   },
+   {
+    "title": "Bias in artificial intelligence algorithms and recommendations for mitigation",
+    "year": 2023,
+    "doi": "https://doi.org/10.1371/journal.pdig.0000278",
+    "type": "review",
+    "cited_by": 852,
+    "journal": "PLOS Digital Health",
+    "authors": [
+     "Lama H. Nazer",
+     "Razan Zatarah",
+     "Shai Waldrip",
+     "Janny Xue Chen Ke",
+     "Mira Moukheiber",
+     "Ashish Kumar Khanna"
+    ]
+   },
+   {
+    "title": "Algorithmic Bias, Fairness, and Health Equity in AI-Enabled Cardiovascular Disease Screening for Black Women: A Systematic Review (Preprint)",
+    "year": 2026,
+    "doi": "https://doi.org/10.2196/103004",
+    "type": "review",
+    "cited_by": 0,
+    "journal": "Journal of Medical Internet Research",
+    "authors": [
+     "Soude Ghari",
+     "Pengfei Fu",
+     "Abel Onolunosen Abhaionmhen",
+     "Vijay Mago",
+     "Alvine Boaye Belle"
+    ]
+   },
+   {
+    "title": "Advancing health equity with artificial intelligence",
+    "year": 2021,
+    "doi": "https://doi.org/10.1057/s41271-021-00319-5",
+    "type": "review",
+    "cited_by": 143,
+    "journal": "Journal of Public Health Policy",
+    "authors": [
+     "Nicole M. Thomasian",
+     "Carsten Eickhoff",
+     "Eli Y. Adashi"
+    ]
+   }
+  ]
+ },
+ "raasveldt2019": {
+  "doi": "10.1145/3299869.3320212",
+  "openalex_id": "W2949054050",
+  "cited_by": 705,
+  "n_citing_2021plus": 151,
+  "candidates": [
+   {
+    "title": "Workload-Aware Evaluation of Thread Parallelism and Memory Configuration for Analytical Query Processing in DuckDB",
+    "year": 2026,
+    "doi": "https://doi.org/10.70558/ijmrs.2026.v2.i4.301237",
+    "type": "article",
+    "cited_by": 0,
+    "journal": "Indian Journal of Multidisciplinary Research and Studies",
+    "authors": [
+     "Yalmaz Najmaldeen Taher"
+    ]
+   },
+   {
+    "title": "A Data Science and Business Intelligence Framework for Large-Scale E-Commerce Analytics Using Embedded Databases",
+    "year": 2026,
+    "doi": "https://doi.org/10.56979/1102/2026/1632",
+    "type": "article",
+    "cited_by": 0,
+    "journal": "Journal of Computing & Biomedical Informatics",
+    "authors": [
+     "Afef Gueidi"
+    ]
+   },
+   {
+    "title": "Penerapan Automatic Tuning pada Basis Data DuckDB Menggunakan Metode Bayesian Optimization untuk Optimalisasi Kinerja dan Efisiensi Basis Data",
+    "year": 2025,
+    "doi": null,
+    "type": "article",
+    "cited_by": 0,
+    "journal": "Jurnal Pengembangan Teknologi dan Ilmu Komputer",
+    "authors": [
+     "Rangga Andhito Damahindra",
+     "Nanang Yudi Setiawan",
+     "Satrio Agung Wicaksono"
+    ]
+   },
+   {
+    "title": "Debunking the Myth of Join Ordering: Toward Robust SQL Analytics",
+    "year": 2025,
+    "doi": "https://doi.org/10.1145/3725283",
+    "type": "article",
+    "cited_by": 41,
+    "journal": "Proceedings of the ACM on Management of Data",
+    "authors": [
+     "Junyi Zhao",
+     "Kai Su",
+     "Yifei Yang",
+     "Xiangyao Yu",
+     "Paraschos Koutris",
+     "Huanchen Zhang"
+    ]
+   },
+   {
+    "title": "Effect of point data distribution on spatial join performance: A comparison of GeoPandas and DuckDB Spatial",
+    "year": 2026,
+    "doi": "https://doi.org/10.28948/ngumuh.2013379",
+    "type": "article",
+    "cited_by": 0,
+    "journal": "Ömer Halisdemir Üniversitesi Mühendislik Bilimleri Dergisi",
+    "authors": [
+     "Mustafa Hüsrevoğlu"
+    ]
+   },
+   {
+    "title": "Arbiter: Towards joint and fine-grained index and partition tuning in analytical databases",
+    "year": 2026,
+    "doi": "https://doi.org/10.1016/j.ipm.2026.104684",
+    "type": "article",
+    "cited_by": 1,
+    "journal": "Information Processing & Management",
+    "authors": [
+     "Fengrui Liu",
+     "Rukai Wei",
+     "Hua Wang",
+     "Zhaorui Ding",
+     "Zhongcong Mo",
+     "Ke Zhou"
+    ]
+   },
+   {
+    "title": "Democratizing cloud data lake analytics: natural language access to Apache Iceberg via LLM agents",
+    "year": 2026,
+    "doi": "https://doi.org/10.3389/fdata.2026.1785710",
+    "type": "article",
+    "cited_by": 1,
+    "journal": "Frontiers in Big Data",
+    "authors": [
+     "Vipin Kataria",
+     "Nitin Kumar"
+    ]
+   },
+   {
+    "title": "Membrane: Accelerating Database Analytics with DRAM-Based PIM Filtering and Schema Denormalization",
+    "year": 2026,
+    "doi": "https://doi.org/10.1145/3786775",
+    "type": "article",
+    "cited_by": 2,
+    "journal": "ACM Transactions on Architecture and Code Optimization",
+    "authors": [
+     "Akhil Shekar",
+     "Kevin P. Gaffney",
+     "Martin Prammer",
+     "Khyati Kiyawat",
+     "Lingxi Wu",
+     "Helena Caminal"
+    ]
+   }
+  ]
+ }
+}

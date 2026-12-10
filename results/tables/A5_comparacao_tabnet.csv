@@ -1,0 +1,1702 @@
+uf,ano,grupo,pipeline,tabnet,sistema,dif,dif_rel
+MT,2016,Diabetes,2213,2213,sih,0,0.0
+SP,2020,Insuficiência cardíaca,34460,34460,sih,0,0.0
+TO,2020,Hipertensão,423,423,sih,0,0.0
+RO,2021,Insuficiência cardíaca,1359,1359,sih,0,0.0
+MT,2021,Insuficiência cardíaca,2534,2534,sih,0,0.0
+MT,2022,Insuficiência cardíaca,2813,2813,sih,0,0.0
+GO,2020,Insuficiência cardíaca,4907,4907,sih,0,0.0
+RR,2017,Insuficiência cardíaca,440,440,sih,0,0.0
+RR,2018,Insuficiência cardíaca,379,379,sih,0,0.0
+PA,2015,Insuficiência cardíaca,5080,5080,sih,0,0.0
+MA,2017,Hipertensão,10726,10726,sih,0,0.0
+RR,2022,Diabetes,541,541,sih,0,0.0
+RR,2023,Insuficiência cardíaca,418,418,sih,0,0.0
+TO,2018,Diabetes,907,907,sih,0,0.0
+PR,2019,Insuficiência cardíaca,22716,22716,sih,0,0.0
+TO,2020,Diabetes,1063,1063,sih,0,0.0
+PA,2023,Insuficiência cardíaca,5749,5749,sih,0,0.0
+MA,2021,Insuficiência cardíaca,2964,2964,sih,0,0.0
+TO,2016,Insuficiência cardíaca,1269,1269,sih,0,0.0
+MA,2017,Diabetes,8964,8964,sih,0,0.0
+TO,2018,Hipertensão,507,507,sih,0,0.0
+PB,2019,Insuficiência cardíaca,2733,2733,sih,0,0.0
+AP,2015,Insuficiência cardíaca,364,364,sih,0,0.0
+AP,2020,Insuficiência cardíaca,205,205,sih,0,0.0
+GO,2016,Diabetes,3679,3679,sih,0,0.0
+MG,2019,Hipertensão,5622,5622,sih,0,0.0
+MA,2020,Insuficiência cardíaca,2618,2618,sih,0,0.0
+PI,2020,Hipertensão,1621,1621,sih,0,0.0
+GO,2021,Hipertensão,1379,1379,sih,0,0.0
+MS,2021,Insuficiência cardíaca,2060,2060,sih,0,0.0
+PR,2022,Hipertensão,3336,3336,sih,0,0.0
+CE,2015,Hipertensão,2383,2383,sih,0,0.0
+PE,2016,Insuficiência cardíaca,8664,8664,sih,0,0.0
+PI,2019,Insuficiência cardíaca,4251,4251,sih,0,0.0
+PI,2020,Diabetes,2719,2719,sih,0,0.0
+PE,2020,Insuficiência cardíaca,6583,6583,sih,0,0.0
+SP,2023,Hipertensão,9270,9270,sih,0,0.0
+BA,2023,Diabetes,11154,11154,sih,0,0.0
+PE,2023,Diabetes,5410,5410,sih,0,0.0
+SP,2023,Diabetes,22529,22529,sih,0,0.0
+CE,2015,Diabetes,4552,4552,sih,0,0.0
+PB,2021,Hipertensão,677,677,sih,0,0.0
+GO,2022,Insuficiência cardíaca,5840,5840,sih,0,0.0
+MG,2019,Diabetes,16501,16501,sih,0,0.0
+PB,2021,Diabetes,2904,2904,sih,0,0.0
+AL,2015,Insuficiência cardíaca,2888,2888,sih,0,0.0
+ES,2015,Insuficiência cardíaca,3389,3389,sih,0,0.0
+RS,2016,Insuficiência cardíaca,17127,17127,sih,0,0.0
+RJ,2020,Insuficiência cardíaca,8175,8175,sih,0,0.0
+AL,2022,Insuficiência cardíaca,1494,1494,sih,0,0.0
+PE,2023,Hipertensão,2313,2313,sih,0,0.0
+SE,2020,Insuficiência cardíaca,668,668,sih,0,0.0
+SE,2022,Insuficiência cardíaca,971,971,sih,0,0.0
+MS,2016,Diabetes,1651,1651,sih,0,0.0
+MG,2023,Insuficiência cardíaca,30086,30086,sih,0,0.0
+ES,2017,Insuficiência cardíaca,3606,3606,sih,0,0.0
+BA,2023,Hipertensão,5481,5481,sih,0,0.0
+RJ,2022,Insuficiência cardíaca,12703,12703,sih,0,0.0
+MT,2016,Hipertensão,1224,1224,sih,0,0.0
+MG,2021,Insuficiência cardíaca,24757,24757,sih,0,0.0
+PR,2022,Diabetes,7084,7084,sih,0,0.0
+RS,2022,Diabetes,7322,7322,sih,0,0.0
+MS,2017,Diabetes,1882,1882,sih,0,0.0
+MS,2019,Hipertensão,952,952,sih,0,0.0
+GO,2021,Diabetes,3508,3508,sih,0,0.0
+SC,2016,Diabetes,4715,4715,sih,0,0.0
+MS,2017,Hipertensão,1115,1115,sih,0,0.0
+MS,2016,Hipertensão,1012,1012,sih,0,0.0
+SC,2020,Insuficiência cardíaca,7055,7055,sih,0,0.0
+SC,2016,Hipertensão,2683,2683,sih,0,0.0
+RS,2022,Hipertensão,2201,2201,sih,0,0.0
+MS,2019,Diabetes,2006,2006,sih,0,0.0
+GO,2016,Hipertensão,2603,2603,sih,0,0.0
+DF,2019,Insuficiência cardíaca,2097,2097,sih,0,0.0
+RR,2022,Hipertensão,72,72,sih,0,0.0
+RO,2016,Insuficiência cardíaca,1799,1799,sih,0,0.0
+AM,2017,Insuficiência cardíaca,2019,2019,sih,0,0.0
+RO,2018,Insuficiência cardíaca,1666,1666,sih,0,0.0
+MT,2018,Insuficiência cardíaca,3774,3774,sih,0,0.0
+AC,2019,Insuficiência cardíaca,317,317,sih,0,0.0
+MT,2019,Diabetes,1999,1999,sih,0,0.0
+RO,2020,Insuficiência cardíaca,1540,1540,sih,0,0.0
+AM,2020,Insuficiência cardíaca,2100,2100,sih,0,0.0
+MT,2020,Hipertensão,642,642,sih,0,0.0
+MT,2020,Diabetes,1807,1807,sih,0,0.0
+RO,2022,Diabetes,1715,1715,sih,0,0.0
+RO,2022,Hipertensão,1030,1030,sih,0,0.0
+RO,2023,Insuficiência cardíaca,1695,1695,sih,0,0.0
+AC,2016,Insuficiência cardíaca,369,369,sih,0,0.0
+AP,2019,Hipertensão,129,129,sih,0,0.0
+AC,2021,Hipertensão,195,195,sih,0,0.0
+AC,2021,Diabetes,545,545,sih,0,0.0
+AC,2023,Insuficiência cardíaca,464,464,sih,0,0.0
+PA,2016,Hipertensão,4990,4990,sih,0,0.0
+AM,2019,Insuficiência cardíaca,2807,2807,sih,0,0.0
+RR,2015,Hipertensão,116,116,sih,0,0.0
+RR,2015,Diabetes,596,596,sih,0,0.0
+RR,2020,Insuficiência cardíaca,312,312,sih,0,0.0
+TO,2015,Hipertensão,720,720,sih,0,0.0
+PA,2016,Diabetes,5684,5684,sih,0,0.0
+GO,2017,Insuficiência cardíaca,6331,6331,sih,0,0.0
+PE,2018,Hipertensão,2494,2494,sih,0,0.0
+CE,2018,Hipertensão,2053,2053,sih,0,0.0
+AP,2019,Diabetes,274,274,sih,0,0.0
+TO,2019,Diabetes,1079,1079,sih,0,0.0
+AP,2022,Insuficiência cardíaca,231,231,sih,0,0.0
+BA,2021,Diabetes,11441,11441,sih,0,0.0
+MA,2023,Diabetes,10426,10426,sih,0,0.0
+TO,2015,Diabetes,1126,1126,sih,0,0.0
+BA,2016,Insuficiência cardíaca,15867,15867,sih,0,0.0
+TO,2019,Hipertensão,555,555,sih,0,0.0
+CE,2022,Insuficiência cardíaca,7449,7449,sih,0,0.0
+TO,2023,Insuficiência cardíaca,1087,1087,sih,0,0.0
+RN,2016,Hipertensão,454,454,sih,0,0.0
+SP,2016,Hipertensão,13859,13859,sih,0,0.0
+CE,2016,Diabetes,4273,4273,sih,0,0.0
+RJ,2017,Insuficiência cardíaca,10705,10705,sih,0,0.0
+RN,2018,Diabetes,2632,2632,sih,0,0.0
+GO,2019,Hipertensão,2007,2007,sih,0,0.0
+GO,2019,Diabetes,3654,3654,sih,0,0.0
+MT,2019,Hipertensão,950,950,sih,0,0.0
+MA,2023,Hipertensão,9087,9087,sih,0,0.0
+BA,2015,Insuficiência cardíaca,17674,17674,sih,0,0.0
+CE,2016,Hipertensão,1936,1936,sih,0,0.0
+DF,2018,Insuficiência cardíaca,2474,2474,sih,0,0.0
+CE,2018,Diabetes,4716,4716,sih,0,0.0
+CE,2021,Insuficiência cardíaca,5202,5202,sih,0,0.0
+RN,2016,Diabetes,2952,2952,sih,0,0.0
+RN,2018,Hipertensão,366,366,sih,0,0.0
+PE,2018,Diabetes,5494,5494,sih,0,0.0
+RN,2023,Diabetes,2529,2529,sih,0,0.0
+PB,2023,Diabetes,3272,3272,sih,0,0.0
+RN,2023,Hipertensão,246,246,sih,0,0.0
+PB,2017,Insuficiência cardíaca,3222,3222,sih,0,0.0
+RJ,2019,Hipertensão,5001,5001,sih,0,0.0
+RJ,2019,Diabetes,7770,7770,sih,0,0.0
+PB,2023,Hipertensão,627,627,sih,0,0.0
+BA,2017,Insuficiência cardíaca,15104,15104,sih,0,0.0
+ES,2018,Hipertensão,1327,1327,sih,0,0.0
+BA,2019,Insuficiência cardíaca,14193,14193,sih,0,0.0
+SP,2016,Diabetes,20592,20592,sih,0,0.0
+PE,2021,Insuficiência cardíaca,7572,7572,sih,0,0.0
+BA,2021,Hipertensão,4579,4579,sih,0,0.0
+PR,2020,Insuficiência cardíaca,19604,19604,sih,0,0.0
+AL,2021,Diabetes,1420,1420,sih,0,0.0
+AL,2021,Hipertensão,493,493,sih,0,0.0
+SE,2015,Insuficiência cardíaca,903,903,sih,0,0.0
+SE,2017,Diabetes,1125,1125,sih,0,0.0
+SE,2017,Hipertensão,635,635,sih,0,0.0
+SE,2021,Insuficiência cardíaca,687,687,sih,0,0.0
+SE,2023,Insuficiência cardíaca,1160,1160,sih,0,0.0
+MG,2016,Insuficiência cardíaca,31063,31063,sih,0,0.0
+ES,2018,Diabetes,2280,2280,sih,0,0.0
+SC,2019,Insuficiência cardíaca,9051,9051,sih,0,0.0
+RJ,2023,Insuficiência cardíaca,12516,12516,sih,0,0.0
+RS,2018,Hipertensão,2998,2998,sih,0,0.0
+SC,2023,Insuficiência cardíaca,8490,8490,sih,0,0.0
+RS,2021,Insuficiência cardíaca,13306,13306,sih,0,0.0
+PR,2015,Insuficiência cardíaca,21456,21456,sih,0,0.0
+MS,2020,Insuficiência cardíaca,2230,2230,sih,0,0.0
+SC,2022,Insuficiência cardíaca,8310,8310,sih,0,0.0
+RS,2018,Diabetes,8313,8313,sih,0,0.0
+DF,2016,Insuficiência cardíaca,2438,2438,sih,0,0.0
+RO,2017,Diabetes,1869,1869,sih,0,0.0
+RO,2017,Hipertensão,1376,1376,sih,0,0.0
+SP,2017,Hipertensão,12761,12761,sih,0,0.0
+PR,2023,Hipertensão,3849,3849,sih,0,0.0
+AC,2015,Insuficiência cardíaca,395,395,sih,0,0.0
+AM,2022,Diabetes,4002,4002,sih,0,0.0
+AM,2022,Hipertensão,1204,1204,sih,0,0.0
+AC,2020,Diabetes,417,417,sih,0,0.0
+AC,2020,Hipertensão,163,163,sih,0,0.0
+AM,2023,Diabetes,3668,3668,sih,0,0.0
+MA,2022,Diabetes,10893,10893,sih,0,0.0
+RN,2022,Diabetes,2282,2282,sih,0,0.0
+AM,2023,Hipertensão,1336,1336,sih,0,0.0
+GO,2023,Diabetes,3996,3996,sih,0,0.0
+RR,2019,Hipertensão,103,103,sih,0,0.0
+RR,2019,Diabetes,762,762,sih,0,0.0
+PA,2017,Insuficiência cardíaca,4818,4818,sih,0,0.0
+MA,2019,Insuficiência cardíaca,3543,3543,sih,0,0.0
+ES,2019,Insuficiência cardíaca,3338,3338,sih,0,0.0
+MT,2023,Insuficiência cardíaca,2954,2954,sih,0,0.0
+AP,2021,Diabetes,343,343,sih,0,0.0
+AP,2021,Hipertensão,293,293,sih,0,0.0
+MG,2015,Diabetes,15539,15539,sih,0,0.0
+TO,2022,Insuficiência cardíaca,1080,1080,sih,0,0.0
+DF,2022,Hipertensão,669,669,sih,0,0.0
+PI,2015,Hipertensão,4095,4095,sih,0,0.0
+PI,2015,Diabetes,4336,4336,sih,0,0.0
+AP,2016,Insuficiência cardíaca,287,287,sih,0,0.0
+PI,2022,Diabetes,2827,2827,sih,0,0.0
+SP,2017,Diabetes,21531,21531,sih,0,0.0
+PI,2017,Insuficiência cardíaca,4423,4423,sih,0,0.0
+GO,2018,Insuficiência cardíaca,5852,5852,sih,0,0.0
+MG,2018,Insuficiência cardíaca,30140,30140,sih,0,0.0
+CE,2020,Insuficiência cardíaca,5156,5156,sih,0,0.0
+RN,2020,Hipertensão,227,227,sih,0,0.0
+SP,2021,Hipertensão,8027,8027,sih,0,0.0
+PI,2021,Diabetes,2787,2787,sih,0,0.0
+PI,2021,Hipertensão,1572,1572,sih,0,0.0
+SP,2021,Diabetes,20629,20629,sih,0,0.0
+RN,2021,Diabetes,2230,2230,sih,0,0.0
+MA,2022,Hipertensão,10403,10403,sih,0,0.0
+PE,2022,Diabetes,5883,5883,sih,0,0.0
+GO,2023,Hipertensão,1463,1463,sih,0,0.0
+MG,2017,Insuficiência cardíaca,30801,30801,sih,0,0.0
+SP,2018,Insuficiência cardíaca,38552,38552,sih,0,0.0
+CE,2019,Insuficiência cardíaca,6833,6833,sih,0,0.0
+DF,2020,Diabetes,1470,1470,sih,0,0.0
+PI,2022,Hipertensão,1408,1408,sih,0,0.0
+PI,2023,Insuficiência cardíaca,3591,3591,sih,0,0.0
+PE,2015,Diabetes,5382,5382,sih,0,0.0
+SE,2018,Diabetes,1185,1185,sih,0,0.0
+PE,2019,Insuficiência cardíaca,8629,8629,sih,0,0.0
+RN,2020,Diabetes,2320,2320,sih,0,0.0
+PB,2015,Insuficiência cardíaca,3098,3098,sih,0,0.0
+RN,2017,Diabetes,2750,2750,sih,0,0.0
+RN,2017,Hipertensão,453,453,sih,0,0.0
+RN,2019,Insuficiência cardíaca,1373,1373,sih,0,0.0
+RN,2021,Hipertensão,246,246,sih,0,0.0
+RN,2022,Hipertensão,253,253,sih,0,0.0
+PB,2016,Insuficiência cardíaca,3190,3190,sih,0,0.0
+RJ,2016,Insuficiência cardíaca,12774,12774,sih,0,0.0
+PE,2015,Hipertensão,3253,3253,sih,0,0.0
+RJ,2021,Insuficiência cardíaca,8816,8816,sih,0,0.0
+AL,2017,Diabetes,1967,1967,sih,0,0.0
+AL,2020,Insuficiência cardíaca,1513,1513,sih,0,0.0
+PE,2022,Hipertensão,2184,2184,sih,0,0.0
+AL,2019,Diabetes,1782,1782,sih,0,0.0
+AL,2023,Hipertensão,358,358,sih,0,0.0
+AL,2017,Hipertensão,1042,1042,sih,0,0.0
+AL,2019,Hipertensão,857,857,sih,0,0.0
+SE,2019,Hipertensão,577,577,sih,0,0.0
+AL,2023,Diabetes,1072,1072,sih,0,0.0
+SE,2016,Insuficiência cardíaca,1014,1014,sih,0,0.0
+SE,2018,Hipertensão,634,634,sih,0,0.0
+SE,2019,Diabetes,960,960,sih,0,0.0
+SC,2018,Diabetes,4543,4543,sih,0,0.0
+PR,2023,Diabetes,7167,7167,sih,0,0.0
+DF,2023,Insuficiência cardíaca,1664,1664,sih,0,0.0
+ES,2023,Insuficiência cardíaca,4249,4249,sih,0,0.0
+MG,2015,Hipertensão,7239,7239,sih,0,0.0
+ES,2016,Insuficiência cardíaca,3695,3695,sih,0,0.0
+PR,2016,Insuficiência cardíaca,22665,22665,sih,0,0.0
+PR,2017,Insuficiência cardíaca,21564,21564,sih,0,0.0
+SC,2018,Hipertensão,2893,2893,sih,0,0.0
+MS,2022,Diabetes,1890,1890,sih,0,0.0
+MS,2022,Hipertensão,805,805,sih,0,0.0
+MS,2023,Diabetes,1961,1961,sih,0,0.0
+MS,2023,Hipertensão,911,911,sih,0,0.0
+DF,2022,Diabetes,1676,1676,sih,0,0.0
+DF,2020,Hipertensão,587,587,sih,0,0.0
+RO,2015,Hipertensão,1778,1778,sih,0,0.0
+RO,2015,Diabetes,1879,1879,sih,0,0.0
+MT,2015,Hipertensão,1153,1153,sih,0,0.0
+MS,2015,Insuficiência cardíaca,2428,2428,sih,0,0.0
+MT,2015,Diabetes,2486,2486,sih,0,0.0
+AM,2016,Insuficiência cardíaca,2158,2158,sih,0,0.0
+MT,2017,Insuficiência cardíaca,3894,3894,sih,0,0.0
+RO,2019,Insuficiência cardíaca,1495,1495,sih,0,0.0
+MG,2022,Diabetes,17557,17557,sih,0,0.0
+AM,2015,Diabetes,2153,2153,sih,0,0.0
+AC,2017,Insuficiência cardíaca,392,392,sih,0,0.0
+AC,2018,Insuficiência cardíaca,418,418,sih,0,0.0
+AM,2021,Insuficiência cardíaca,2304,2304,sih,0,0.0
+PR,2021,Insuficiência cardíaca,15933,15933,sih,0,0.0
+AC,2022,Diabetes,519,519,sih,0,0.0
+AC,2022,Hipertensão,186,186,sih,0,0.0
+AM,2015,Hipertensão,1207,1207,sih,0,0.0
+RR,2016,Diabetes,595,595,sih,0,0.0
+MS,2018,Insuficiência cardíaca,2437,2437,sih,0,0.0
+AM,2018,Insuficiência cardíaca,2625,2625,sih,0,0.0
+RJ,2018,Hipertensão,4490,4490,sih,0,0.0
+PA,2018,Insuficiência cardíaca,4843,4843,sih,0,0.0
+PA,2019,Diabetes,6611,6611,sih,0,0.0
+PA,2020,Insuficiência cardíaca,3610,3610,sih,0,0.0
+PA,2021,Hipertensão,3715,3715,sih,0,0.0
+PA,2021,Diabetes,6208,6208,sih,0,0.0
+RR,2016,Hipertensão,121,121,sih,0,0.0
+RR,2021,Insuficiência cardíaca,295,295,sih,0,0.0
+MA,2015,Diabetes,8752,8752,sih,0,0.0
+PA,2019,Hipertensão,4664,4664,sih,0,0.0
+TO,2021,Insuficiência cardíaca,822,822,sih,0,0.0
+PA,2022,Insuficiência cardíaca,5135,5135,sih,0,0.0
+AP,2023,Hipertensão,211,211,sih,0,0.0
+TO,2017,Insuficiência cardíaca,1139,1139,sih,0,0.0
+MA,2018,Diabetes,9627,9627,sih,0,0.0
+MA,2018,Hipertensão,11457,11457,sih,0,0.0
+MA,2015,Hipertensão,11906,11906,sih,0,0.0
+GO,2015,Diabetes,4276,4276,sih,0,0.0
+AP,2017,Hipertensão,128,128,sih,0,0.0
+AP,2017,Diabetes,259,259,sih,0,0.0
+AP,2018,Insuficiência cardíaca,233,233,sih,0,0.0
+AP,2023,Diabetes,528,528,sih,0,0.0
+MA,2016,Insuficiência cardíaca,3596,3596,sih,0,0.0
+PE,2017,Diabetes,5342,5342,sih,0,0.0
+PE,2017,Hipertensão,2972,2972,sih,0,0.0
+CE,2017,Diabetes,4274,4274,sih,0,0.0
+CE,2017,Hipertensão,1867,1867,sih,0,0.0
+PI,2016,Insuficiência cardíaca,4845,4845,sih,0,0.0
+PI,2018,Insuficiência cardíaca,4335,4335,sih,0,0.0
+BA,2018,Hipertensão,8333,8333,sih,0,0.0
+BA,2020,Insuficiência cardíaca,11883,11883,sih,0,0.0
+MG,2020,Insuficiência cardíaca,27039,27039,sih,0,0.0
+CE,2023,Diabetes,5314,5314,sih,0,0.0
+PB,2018,Insuficiência cardíaca,2817,2817,sih,0,0.0
+CE,2023,Hipertensão,924,924,sih,0,0.0
+SP,2022,Diabetes,21841,21841,sih,0,0.0
+RN,2015,Diabetes,2442,2442,sih,0,0.0
+RN,2015,Hipertensão,616,616,sih,0,0.0
+PB,2020,Diabetes,2329,2329,sih,0,0.0
+PB,2020,Hipertensão,573,573,sih,0,0.0
+PB,2022,Insuficiência cardíaca,2370,2370,sih,0,0.0
+RJ,2015,Diabetes,7926,7926,sih,0,0.0
+RS,2015,Insuficiência cardíaca,17461,17461,sih,0,0.0
+SP,2015,Insuficiência cardíaca,42145,42145,sih,0,0.0
+AL,2016,Insuficiência cardíaca,2703,2703,sih,0,0.0
+PR,2018,Insuficiência cardíaca,22350,22350,sih,0,0.0
+AL,2018,Diabetes,1643,1643,sih,0,0.0
+BA,2018,Diabetes,10892,10892,sih,0,0.0
+SP,2019,Insuficiência cardíaca,38843,38843,sih,0,0.0
+RS,2020,Insuficiência cardíaca,14742,14742,sih,0,0.0
+BA,2022,Insuficiência cardíaca,13297,13297,sih,0,0.0
+SP,2022,Hipertensão,9025,9025,sih,0,0.0
+AL,2018,Hipertensão,964,964,sih,0,0.0
+ES,2020,Diabetes,2439,2439,sih,0,0.0
+ES,2020,Hipertensão,1405,1405,sih,0,0.0
+MG,2022,Hipertensão,4109,4109,sih,0,0.0
+ES,2022,Diabetes,2217,2217,sih,0,0.0
+ES,2022,Hipertensão,857,857,sih,0,0.0
+DF,2015,Hipertensão,747,747,sih,0,0.0
+DF,2017,Insuficiência cardíaca,2601,2601,sih,0,0.0
+RJ,2018,Diabetes,7426,7426,sih,0,0.0
+ES,2021,Hipertensão,1173,1173,sih,0,0.0
+ES,2021,Diabetes,2541,2541,sih,0,0.0
+RS,2017,Insuficiência cardíaca,16770,16770,sih,0,0.0
+RJ,2015,Hipertensão,4215,4215,sih,0,0.0
+RS,2019,Insuficiência cardíaca,16168,16168,sih,0,0.0
+SC,2021,Insuficiência cardíaca,6484,6484,sih,0,0.0
+SC,2015,Insuficiência cardíaca,9650,9650,sih,0,0.0
+GO,2015,Hipertensão,2976,2976,sih,0,0.0
+DF,2015,Diabetes,1444,1444,sih,0,0.0
+SC,2017,Insuficiência cardíaca,9730,9730,sih,0,0.0
+RS,2023,Diabetes,7403,7403,sih,0,0.0
+RS,2023,Hipertensão,2037,2037,sih,0,0.0
+DF,2021,Hipertensão,605,605,sih,0,0.0
+DF,2021,Diabetes,1497,1497,sih,0,0.0
+RO,2015,Insuficiência cardíaca,1711,1711,sih,0,0.0
+AM,2015,Insuficiência cardíaca,2156,2156,sih,0,0.0
+MT,2015,Insuficiência cardíaca,3571,3571,sih,0,0.0
+AC,2017,Diabetes,390,390,sih,0,0.0
+RO,2019,Diabetes,1789,1789,sih,0,0.0
+RO,2019,Hipertensão,1306,1306,sih,0,0.0
+PA,2020,Diabetes,5869,5869,sih,0,0.0
+ES,2020,Insuficiência cardíaca,3107,3107,sih,0,0.0
+AM,2021,Diabetes,3253,3253,sih,0,0.0
+AM,2016,Diabetes,2184,2184,sih,0,0.0
+AC,2017,Hipertensão,323,323,sih,0,0.0
+AC,2018,Hipertensão,310,310,sih,0,0.0
+AC,2018,Diabetes,497,497,sih,0,0.0
+AM,2018,Hipertensão,1111,1111,sih,0,0.0
+AC,2022,Insuficiência cardíaca,345,345,sih,0,0.0
+AM,2016,Hipertensão,1055,1055,sih,0,0.0
+PR,2018,Diabetes,7832,7832,sih,0,0.0
+AM,2018,Diabetes,2923,2923,sih,0,0.0
+MS,2018,Hipertensão,1181,1181,sih,0,0.0
+AM,2021,Hipertensão,1239,1239,sih,0,0.0
+SC,2021,Diabetes,3689,3689,sih,0,0.0
+PA,2022,Hipertensão,4415,4415,sih,0,0.0
+RR,2021,Diabetes,554,554,sih,0,0.0
+PA,2022,Diabetes,7163,7163,sih,0,0.0
+RR,2016,Insuficiência cardíaca,399,399,sih,0,0.0
+TO,2017,Hipertensão,499,499,sih,0,0.0
+RR,2021,Hipertensão,63,63,sih,0,0.0
+MA,2015,Insuficiência cardíaca,4120,4120,sih,0,0.0
+PA,2018,Diabetes,6190,6190,sih,0,0.0
+PA,2018,Hipertensão,5039,5039,sih,0,0.0
+PA,2019,Insuficiência cardíaca,4819,4819,sih,0,0.0
+PA,2020,Hipertensão,3532,3532,sih,0,0.0
+PA,2021,Insuficiência cardíaca,3841,3841,sih,0,0.0
+MA,2018,Insuficiência cardíaca,3799,3799,sih,0,0.0
+SP,2022,Insuficiência cardíaca,40641,40641,sih,0,0.0
+TO,2017,Diabetes,919,919,sih,0,0.0
+TO,2021,Hipertensão,437,437,sih,0,0.0
+TO,2021,Diabetes,996,996,sih,0,0.0
+BA,2022,Hipertensão,5546,5546,sih,0,0.0
+SP,2015,Hipertensão,14753,14753,sih,0,0.0
+AP,2017,Insuficiência cardíaca,263,263,sih,0,0.0
+AP,2018,Diabetes,306,306,sih,0,0.0
+AP,2018,Hipertensão,125,125,sih,0,0.0
+AP,2023,Insuficiência cardíaca,343,343,sih,0,0.0
+MA,2016,Diabetes,7619,7619,sih,0,0.0
+MA,2016,Hipertensão,9778,9778,sih,0,0.0
+AL,2016,Diabetes,2084,2084,sih,0,0.0
+MT,2017,Hipertensão,1222,1222,sih,0,0.0
+MT,2017,Diabetes,2092,2092,sih,0,0.0
+AL,2018,Insuficiência cardíaca,2439,2439,sih,0,0.0
+PI,2018,Hipertensão,2285,2285,sih,0,0.0
+SP,2019,Diabetes,22193,22193,sih,0,0.0
+PI,2018,Diabetes,3446,3446,sih,0,0.0
+PI,2016,Diabetes,3861,3861,sih,0,0.0
+PI,2016,Hipertensão,3441,3441,sih,0,0.0
+PE,2017,Insuficiência cardíaca,9115,9115,sih,0,0.0
+BA,2018,Insuficiência cardíaca,14128,14128,sih,0,0.0
+SP,2019,Hipertensão,11041,11041,sih,0,0.0
+BA,2020,Hipertensão,5223,5223,sih,0,0.0
+MG,2020,Hipertensão,4304,4304,sih,0,0.0
+RN,2015,Insuficiência cardíaca,1664,1664,sih,0,0.0
+CE,2017,Insuficiência cardíaca,7339,7339,sih,0,0.0
+CE,2023,Insuficiência cardíaca,6875,6875,sih,0,0.0
+PB,2018,Diabetes,3019,3019,sih,0,0.0
+PB,2022,Diabetes,3486,3486,sih,0,0.0
+PB,2018,Hipertensão,974,974,sih,0,0.0
+RJ,2018,Insuficiência cardíaca,9999,9999,sih,0,0.0
+PB,2020,Insuficiência cardíaca,1905,1905,sih,0,0.0
+PB,2022,Hipertensão,625,625,sih,0,0.0
+RS,2015,Diabetes,9581,9581,sih,0,0.0
+RJ,2015,Insuficiência cardíaca,13931,13931,sih,0,0.0
+AL,2016,Hipertensão,934,934,sih,0,0.0
+BA,2020,Diabetes,11054,11054,sih,0,0.0
+BA,2022,Diabetes,11190,11190,sih,0,0.0
+MG,2022,Insuficiência cardíaca,30099,30099,sih,0,0.0
+SP,2015,Diabetes,21245,21245,sih,0,0.0
+DF,2017,Diabetes,1461,1461,sih,0,0.0
+DF,2021,Insuficiência cardíaca,1656,1656,sih,0,0.0
+ES,2022,Insuficiência cardíaca,4083,4083,sih,0,0.0
+MG,2020,Diabetes,16561,16561,sih,0,0.0
+RS,2020,Hipertensão,2130,2130,sih,0,0.0
+PR,2021,Diabetes,6945,6945,sih,0,0.0
+SC,2021,Hipertensão,1518,1518,sih,0,0.0
+ES,2021,Insuficiência cardíaca,3619,3619,sih,0,0.0
+RS,2023,Insuficiência cardíaca,15973,15973,sih,0,0.0
+SC,2015,Diabetes,4535,4535,sih,0,0.0
+GO,2015,Insuficiência cardíaca,7511,7511,sih,0,0.0
+MS,2015,Diabetes,1713,1713,sih,0,0.0
+RS,2017,Diabetes,8579,8579,sih,0,0.0
+SC,2015,Hipertensão,2581,2581,sih,0,0.0
+SC,2017,Hipertensão,2726,2726,sih,0,0.0
+SC,2017,Diabetes,4510,4510,sih,0,0.0
+PR,2018,Hipertensão,4607,4607,sih,0,0.0
+MS,2018,Diabetes,2071,2071,sih,0,0.0
+RS,2019,Hipertensão,2860,2860,sih,0,0.0
+RS,2020,Diabetes,7158,7158,sih,0,0.0
+PR,2021,Hipertensão,3111,3111,sih,0,0.0
+RS,2015,Hipertensão,4044,4044,sih,0,0.0
+MS,2015,Hipertensão,1092,1092,sih,0,0.0
+RS,2017,Hipertensão,3397,3397,sih,0,0.0
+RS,2019,Diabetes,8026,8026,sih,0,0.0
+DF,2015,Insuficiência cardíaca,2810,2810,sih,0,0.0
+DF,2017,Hipertensão,656,656,sih,0,0.0
+RO,2017,Insuficiência cardíaca,1718,1718,sih,0,0.0
+AM,2023,Insuficiência cardíaca,4444,4444,sih,0,0.0
+MT,2023,Diabetes,2043,2043,sih,0,0.0
+AC,2015,Diabetes,453,453,sih,0,0.0
+AC,2015,Hipertensão,631,631,sih,0,0.0
+ES,2016,Diabetes,2448,2448,sih,0,0.0
+MS,2023,Insuficiência cardíaca,3323,3323,sih,0,0.0
+AC,2020,Insuficiência cardíaca,203,203,sih,0,0.0
+AM,2022,Insuficiência cardíaca,3057,3057,sih,0,0.0
+AL,2019,Insuficiência cardíaca,2629,2629,sih,0,0.0
+RR,2019,Insuficiência cardíaca,400,400,sih,0,0.0
+PR,2016,Hipertensão,3999,3999,sih,0,0.0
+PA,2017,Diabetes,5958,5958,sih,0,0.0
+PA,2017,Hipertensão,5132,5132,sih,0,0.0
+MA,2019,Diabetes,10445,10445,sih,0,0.0
+RN,2019,Diabetes,2725,2725,sih,0,0.0
+CE,2019,Hipertensão,1886,1886,sih,0,0.0
+AP,2021,Insuficiência cardíaca,264,264,sih,0,0.0
+MG,2017,Diabetes,15695,15695,sih,0,0.0
+GO,2018,Diabetes,3442,3442,sih,0,0.0
+TO,2022,Diabetes,1100,1100,sih,0,0.0
+TO,2022,Hipertensão,491,491,sih,0,0.0
+MA,2022,Insuficiência cardíaca,4656,4656,sih,0,0.0
+AP,2016,Hipertensão,142,142,sih,0,0.0
+AP,2016,Diabetes,270,270,sih,0,0.0
+DF,2023,Hipertensão,685,685,sih,0,0.0
+MG,2017,Hipertensão,6420,6420,sih,0,0.0
+PR,2017,Hipertensão,4413,4413,sih,0,0.0
+SP,2017,Insuficiência cardíaca,41246,41246,sih,0,0.0
+PI,2017,Hipertensão,2601,2601,sih,0,0.0
+SP,2018,Diabetes,21853,21853,sih,0,0.0
+SP,2018,Hipertensão,11795,11795,sih,0,0.0
+MG,2018,Hipertensão,5938,5938,sih,0,0.0
+MG,2018,Diabetes,16158,16158,sih,0,0.0
+GO,2018,Hipertensão,2339,2339,sih,0,0.0
+MA,2019,Hipertensão,10120,10120,sih,0,0.0
+CE,2020,Hipertensão,1159,1159,sih,0,0.0
+SP,2021,Insuficiência cardíaca,33386,33386,sih,0,0.0
+PB,2016,Hipertensão,1001,1001,sih,0,0.0
+RJ,2021,Diabetes,7068,7068,sih,0,0.0
+PI,2023,Diabetes,2716,2716,sih,0,0.0
+PI,2015,Insuficiência cardíaca,4461,4461,sih,0,0.0
+RJ,2016,Hipertensão,3855,3855,sih,0,0.0
+PI,2017,Diabetes,3512,3512,sih,0,0.0
+SE,2018,Insuficiência cardíaca,832,832,sih,0,0.0
+CE,2019,Diabetes,5062,5062,sih,0,0.0
+PE,2019,Hipertensão,2625,2625,sih,0,0.0
+CE,2020,Diabetes,4485,4485,sih,0,0.0
+PI,2021,Insuficiência cardíaca,3874,3874,sih,0,0.0
+PI,2022,Insuficiência cardíaca,3962,3962,sih,0,0.0
+PI,2023,Hipertensão,1433,1433,sih,0,0.0
+PE,2015,Insuficiência cardíaca,8594,8594,sih,0,0.0
+RN,2017,Insuficiência cardíaca,1310,1310,sih,0,0.0
+RN,2019,Hipertensão,358,358,sih,0,0.0
+RN,2020,Insuficiência cardíaca,1128,1128,sih,0,0.0
+PB,2015,Hipertensão,1489,1489,sih,0,0.0
+RN,2021,Insuficiência cardíaca,1193,1193,sih,0,0.0
+RN,2022,Insuficiência cardíaca,1520,1520,sih,0,0.0
+PB,2015,Diabetes,3124,3124,sih,0,0.0
+PB,2016,Diabetes,2869,2869,sih,0,0.0
+RJ,2016,Diabetes,7322,7322,sih,0,0.0
+PE,2019,Diabetes,5420,5420,sih,0,0.0
+MG,2015,Insuficiência cardíaca,31932,31932,sih,0,0.0
+AL,2017,Insuficiência cardíaca,2525,2525,sih,0,0.0
+SE,2019,Insuficiência cardíaca,879,879,sih,0,0.0
+AL,2020,Diabetes,1396,1396,sih,0,0.0
+PE,2022,Insuficiência cardíaca,10249,10249,sih,0,0.0
+AL,2020,Hipertensão,517,517,sih,0,0.0
+AL,2023,Insuficiência cardíaca,1645,1645,sih,0,0.0
+SE,2016,Diabetes,1073,1073,sih,0,0.0
+SE,2016,Hipertensão,595,595,sih,0,0.0
+ES,2016,Hipertensão,1720,1720,sih,0,0.0
+DF,2022,Insuficiência cardíaca,1851,1851,sih,0,0.0
+ES,2023,Diabetes,2396,2396,sih,0,0.0
+ES,2019,Hipertensão,1246,1246,sih,0,0.0
+ES,2019,Diabetes,2369,2369,sih,0,0.0
+RJ,2021,Hipertensão,3162,3162,sih,0,0.0
+MS,2022,Insuficiência cardíaca,3053,3053,sih,0,0.0
+ES,2023,Hipertensão,728,728,sih,0,0.0
+DF,2023,Diabetes,1672,1672,sih,0,0.0
+PR,2023,Insuficiência cardíaca,19004,19004,sih,0,0.0
+PR,2016,Diabetes,7248,7248,sih,0,0.0
+PR,2017,Diabetes,7695,7695,sih,0,0.0
+SC,2018,Insuficiência cardíaca,9110,9110,sih,0,0.0
+GO,2023,Insuficiência cardíaca,6345,6345,sih,0,0.0
+MT,2023,Hipertensão,659,659,sih,0,0.0
+DF,2020,Insuficiência cardíaca,1553,1553,sih,0,0.0
+RO,2016,Diabetes,1787,1787,sih,0,0.0
+RO,2016,Hipertensão,1325,1325,sih,0,0.0
+RO,2018,Diabetes,2060,2060,sih,0,0.0
+RO,2018,Hipertensão,1280,1280,sih,0,0.0
+MT,2018,Hipertensão,1265,1265,sih,0,0.0
+MT,2018,Diabetes,1929,1929,sih,0,0.0
+AM,2019,Diabetes,3046,3046,sih,0,0.0
+MT,2019,Insuficiência cardíaca,3255,3255,sih,0,0.0
+AC,2019,Hipertensão,269,269,sih,0,0.0
+RO,2020,Diabetes,1749,1749,sih,0,0.0
+RO,2020,Hipertensão,1255,1255,sih,0,0.0
+AM,2020,Diabetes,2582,2582,sih,0,0.0
+MT,2020,Insuficiência cardíaca,2856,2856,sih,0,0.0
+AM,2020,Hipertensão,1107,1107,sih,0,0.0
+RO,2022,Insuficiência cardíaca,1520,1520,sih,0,0.0
+RO,2023,Diabetes,1753,1753,sih,0,0.0
+RO,2023,Hipertensão,1105,1105,sih,0,0.0
+AC,2016,Diabetes,430,430,sih,0,0.0
+AC,2016,Hipertensão,321,321,sih,0,0.0
+AM,2017,Diabetes,2547,2547,sih,0,0.0
+AC,2019,Diabetes,450,450,sih,0,0.0
+AM,2019,Hipertensão,1238,1238,sih,0,0.0
+AC,2021,Insuficiência cardíaca,293,293,sih,0,0.0
+PR,2020,Diabetes,7095,7095,sih,0,0.0
+RR,2020,Diabetes,526,526,sih,0,0.0
+AC,2023,Hipertensão,247,247,sih,0,0.0
+AC,2023,Diabetes,689,689,sih,0,0.0
+AM,2017,Hipertensão,1083,1083,sih,0,0.0
+RR,2015,Insuficiência cardíaca,372,372,sih,0,0.0
+RR,2020,Hipertensão,38,38,sih,0,0.0
+TO,2015,Insuficiência cardíaca,1186,1186,sih,0,0.0
+PA,2016,Insuficiência cardíaca,4424,4424,sih,0,0.0
+AP,2019,Insuficiência cardíaca,267,267,sih,0,0.0
+BA,2019,Diabetes,11324,11324,sih,0,0.0
+TO,2019,Insuficiência cardíaca,1091,1091,sih,0,0.0
+AP,2022,Diabetes,363,363,sih,0,0.0
+MA,2023,Insuficiência cardíaca,4430,4430,sih,0,0.0
+PB,2023,Insuficiência cardíaca,2517,2517,sih,0,0.0
+GO,2017,Hipertensão,2534,2534,sih,0,0.0
+AP,2022,Hipertensão,172,172,sih,0,0.0
+MG,2016,Hipertensão,6914,6914,sih,0,0.0
+TO,2023,Hipertensão,467,467,sih,0,0.0
+TO,2023,Diabetes,1086,1086,sih,0,0.0
+SP,2016,Insuficiência cardíaca,41816,41816,sih,0,0.0
+DF,2018,Hipertensão,749,749,sih,0,0.0
+DF,2018,Diabetes,1666,1666,sih,0,0.0
+BA,2019,Hipertensão,8254,8254,sih,0,0.0
+GO,2019,Insuficiência cardíaca,5589,5589,sih,0,0.0
+MS,2020,Diabetes,1905,1905,sih,0,0.0
+CE,2021,Hipertensão,949,949,sih,0,0.0
+CE,2016,Insuficiência cardíaca,7433,7433,sih,0,0.0
+BA,2016,Diabetes,11318,11318,sih,0,0.0
+MG,2016,Diabetes,14804,14804,sih,0,0.0
+PE,2018,Insuficiência cardíaca,8904,8904,sih,0,0.0
+CE,2018,Insuficiência cardíaca,7030,7030,sih,0,0.0
+BA,2021,Insuficiência cardíaca,12036,12036,sih,0,0.0
+CE,2021,Diabetes,4836,4836,sih,0,0.0
+CE,2022,Diabetes,5252,5252,sih,0,0.0
+CE,2022,Hipertensão,963,963,sih,0,0.0
+SC,2022,Diabetes,4097,4097,sih,0,0.0
+RN,2016,Insuficiência cardíaca,1425,1425,sih,0,0.0
+RN,2018,Insuficiência cardíaca,1373,1373,sih,0,0.0
+RN,2023,Insuficiência cardíaca,1579,1579,sih,0,0.0
+PB,2017,Diabetes,3002,3002,sih,0,0.0
+PB,2017,Hipertensão,1029,1029,sih,0,0.0
+ES,2018,Insuficiência cardíaca,3393,3393,sih,0,0.0
+BA,2015,Diabetes,15377,15377,sih,0,0.0
+BA,2015,Hipertensão,12327,12327,sih,0,0.0
+RJ,2017,Diabetes,7184,7184,sih,0,0.0
+BA,2017,Hipertensão,8752,8752,sih,0,0.0
+BA,2017,Diabetes,11049,11049,sih,0,0.0
+PE,2021,Hipertensão,1974,1974,sih,0,0.0
+PE,2021,Diabetes,5659,5659,sih,0,0.0
+AL,2021,Insuficiência cardíaca,1537,1537,sih,0,0.0
+SE,2017,Insuficiência cardíaca,982,982,sih,0,0.0
+SE,2015,Diabetes,1007,1007,sih,0,0.0
+SE,2015,Hipertensão,774,774,sih,0,0.0
+BA,2016,Hipertensão,9206,9206,sih,0,0.0
+SE,2021,Diabetes,1141,1141,sih,0,0.0
+SE,2021,Hipertensão,497,497,sih,0,0.0
+SE,2023,Diabetes,1109,1109,sih,0,0.0
+SE,2023,Hipertensão,521,521,sih,0,0.0
+RS,2018,Insuficiência cardíaca,15906,15906,sih,0,0.0
+SC,2019,Diabetes,4487,4487,sih,0,0.0
+RJ,2017,Hipertensão,4036,4036,sih,0,0.0
+RJ,2019,Insuficiência cardíaca,9997,9997,sih,0,0.0
+RS,2021,Diabetes,6800,6800,sih,0,0.0
+RJ,2023,Diabetes,9112,9112,sih,0,0.0
+RJ,2023,Hipertensão,4567,4567,sih,0,0.0
+PR,2020,Hipertensão,3548,3548,sih,0,0.0
+PR,2015,Hipertensão,3843,3843,sih,0,0.0
+PR,2015,Diabetes,7652,7652,sih,0,0.0
+SC,2023,Hipertensão,2151,2151,sih,0,0.0
+SC,2019,Hipertensão,2410,2410,sih,0,0.0
+SC,2022,Hipertensão,1503,1503,sih,0,0.0
+SC,2023,Diabetes,4229,4229,sih,0,0.0
+RS,2021,Hipertensão,1841,1841,sih,0,0.0
+MS,2020,Hipertensão,782,782,sih,0,0.0
+GO,2017,Diabetes,3795,3795,sih,0,0.0
+DF,2016,Hipertensão,737,737,sih,0,0.0
+DF,2016,Diabetes,1530,1530,sih,0,0.0
+MT,2016,Insuficiência cardíaca,3817,3817,sih,0,0.0
+MS,2016,Insuficiência cardíaca,2608,2608,sih,0,0.0
+GO,2020,Diabetes,3565,3565,sih,0,0.0
+RO,2021,Diabetes,1874,1874,sih,0,0.0
+RO,2021,Hipertensão,960,960,sih,0,0.0
+MT,2021,Diabetes,1865,1865,sih,0,0.0
+MT,2022,Diabetes,2012,2012,sih,0,0.0
+MT,2022,Hipertensão,671,671,sih,0,0.0
+RR,2018,Hipertensão,174,174,sih,0,0.0
+MG,2019,Insuficiência cardíaca,30016,30016,sih,0,0.0
+BA,2023,Insuficiência cardíaca,14870,14870,sih,0,0.0
+RR,2017,Diabetes,579,579,sih,0,0.0
+RR,2017,Hipertensão,200,200,sih,0,0.0
+RR,2018,Diabetes,575,575,sih,0,0.0
+PA,2015,Diabetes,5900,5900,sih,0,0.0
+PA,2015,Hipertensão,5856,5856,sih,0,0.0
+MA,2017,Insuficiência cardíaca,4048,4048,sih,0,0.0
+RR,2022,Insuficiência cardíaca,401,401,sih,0,0.0
+RR,2023,Diabetes,553,553,sih,0,0.0
+RR,2023,Hipertensão,113,113,sih,0,0.0
+TO,2018,Insuficiência cardíaca,1025,1025,sih,0,0.0
+PI,2019,Diabetes,3345,3345,sih,0,0.0
+MA,2020,Diabetes,8350,8350,sih,0,0.0
+MA,2021,Diabetes,9544,9544,sih,0,0.0
+PA,2023,Diabetes,6988,6988,sih,0,0.0
+PA,2023,Hipertensão,4062,4062,sih,0,0.0
+PE,2023,Insuficiência cardíaca,10170,10170,sih,0,0.0
+TO,2016,Hipertensão,696,696,sih,0,0.0
+TO,2016,Diabetes,1135,1135,sih,0,0.0
+TO,2020,Insuficiência cardíaca,1002,1002,sih,0,0.0
+AP,2015,Hipertensão,175,175,sih,0,0.0
+AP,2015,Diabetes,290,290,sih,0,0.0
+AP,2020,Diabetes,223,223,sih,0,0.0
+AP,2020,Hipertensão,92,92,sih,0,0.0
+PI,2019,Hipertensão,2146,2146,sih,0,0.0
+DF,2019,Diabetes,1691,1691,sih,0,0.0
+MA,2020,Hipertensão,8331,8331,sih,0,0.0
+SP,2020,Hipertensão,9296,9296,sih,0,0.0
+SP,2020,Diabetes,20404,20404,sih,0,0.0
+MA,2021,Hipertensão,9806,9806,sih,0,0.0
+MT,2021,Hipertensão,678,678,sih,0,0.0
+MS,2021,Hipertensão,611,611,sih,0,0.0
+MG,2021,Hipertensão,3507,3507,sih,0,0.0
+SC,2020,Diabetes,3706,3706,sih,0,0.0
+GO,2022,Diabetes,3905,3905,sih,0,0.0
+PE,2016,Hipertensão,3028,3028,sih,0,0.0
+GO,2016,Insuficiência cardíaca,7030,7030,sih,0,0.0
+PI,2020,Insuficiência cardíaca,3539,3539,sih,0,0.0
+SP,2023,Insuficiência cardíaca,41387,41387,sih,0,0.0
+CE,2015,Insuficiência cardíaca,7953,7953,sih,0,0.0
+RJ,2020,Diabetes,7271,7271,sih,0,0.0
+PE,2020,Diabetes,5095,5095,sih,0,0.0
+PB,2019,Diabetes,2673,2673,sih,0,0.0
+PB,2019,Hipertensão,866,866,sih,0,0.0
+RJ,2020,Hipertensão,3479,3479,sih,0,0.0
+PB,2021,Insuficiência cardíaca,1816,1816,sih,0,0.0
+AL,2015,Diabetes,2046,2046,sih,0,0.0
+PE,2016,Diabetes,5317,5317,sih,0,0.0
+PE,2020,Hipertensão,1791,1791,sih,0,0.0
+SE,2020,Diabetes,1088,1088,sih,0,0.0
+PR,2022,Insuficiência cardíaca,19138,19138,sih,0,0.0
+AL,2015,Hipertensão,1108,1108,sih,0,0.0
+AL,2022,Hipertensão,422,422,sih,0,0.0
+AL,2022,Diabetes,1152,1152,sih,0,0.0
+SC,2016,Insuficiência cardíaca,9985,9985,sih,0,0.0
+SE,2020,Hipertensão,413,413,sih,0,0.0
+SE,2022,Diabetes,1042,1042,sih,0,0.0
+SE,2022,Hipertensão,478,478,sih,0,0.0
+RS,2016,Hipertensão,3671,3671,sih,0,0.0
+GO,2022,Hipertensão,1336,1336,sih,0,0.0
+MG,2023,Diabetes,17541,17541,sih,0,0.0
+ES,2015,Diabetes,2623,2623,sih,0,0.0
+ES,2015,Hipertensão,1931,1931,sih,0,0.0
+ES,2017,Diabetes,2362,2362,sih,0,0.0
+ES,2017,Hipertensão,1681,1681,sih,0,0.0
+MG,2021,Diabetes,16047,16047,sih,0,0.0
+GO,2021,Insuficiência cardíaca,4843,4843,sih,0,0.0
+RJ,2022,Hipertensão,4723,4723,sih,0,0.0
+RJ,2022,Diabetes,8314,8314,sih,0,0.0
+MG,2023,Hipertensão,4071,4071,sih,0,0.0
+SC,2020,Hipertensão,1862,1862,sih,0,0.0
+MS,2019,Insuficiência cardíaca,2515,2515,sih,0,0.0
+PR,2019,Hipertensão,4294,4294,sih,0,0.0
+MS,2021,Diabetes,1764,1764,sih,0,0.0
+MS,2017,Insuficiência cardíaca,2619,2619,sih,0,0.0
+PR,2019,Diabetes,7833,7833,sih,0,0.0
+RS,2016,Diabetes,8929,8929,sih,0,0.0
+DF,2019,Hipertensão,956,956,sih,0,0.0
+RS,2022,Insuficiência cardíaca,15525,15525,sih,0,0.0
+GO,2020,Hipertensão,1562,1562,sih,0,0.0
+AC,2019,Diabetes,168,168,sim,0,0.0
+AC,2019,Hipertensão,132,132,sim,0,0.0
+RR,2020,Hipertensão,95,95,sim,0,0.0
+RR,2020,Diabetes,128,128,sim,0,0.0
+TO,2023,Hipertensão,489,489,sim,0,0.0
+TO,2023,Diabetes,520,520,sim,0,0.0
+PB,2017,Diabetes,1763,1763,sim,0,0.0
+PB,2017,Hipertensão,1220,1220,sim,0,0.0
+SE,2015,Hipertensão,739,739,sim,0,0.0
+SE,2015,Diabetes,903,903,sim,0,0.0
+AC,2021,Insuficiência cardíaca,93,93,sim,0,0.0
+AC,2021,DPOC,154,154,sim,0,0.0
+AM,2019,Diabetes,1102,1102,sim,0,0.0
+AM,2019,Hipertensão,545,545,sim,0,0.0
+CE,2016,Insuficiência cardíaca,1182,1182,sim,0,0.0
+CE,2016,DPOC,1005,1005,sim,0,0.0
+SE,2017,Insuficiência cardíaca,153,153,sim,0,0.0
+SE,2017,DPOC,318,318,sim,0,0.0
+BA,2016,Diabetes,4877,4877,sim,0,0.0
+BA,2016,Hipertensão,3687,3687,sim,0,0.0
+RS,2018,DPOC,4224,4224,sim,0,0.0
+RS,2018,Insuficiência cardíaca,1623,1623,sim,0,0.0
+MT,2020,DPOC,620,620,sim,0,0.0
+MT,2020,Insuficiência cardíaca,337,337,sim,0,0.0
+AC,2023,Diabetes,127,127,sim,0,0.0
+AC,2023,Hipertensão,96,96,sim,0,0.0
+PA,2016,Insuficiência cardíaca,761,761,sim,0,0.0
+PA,2016,DPOC,782,782,sim,0,0.0
+CE,2021,Hipertensão,2549,2549,sim,0,0.0
+CE,2021,Diabetes,2485,2485,sim,0,0.0
+BA,2017,Diabetes,5412,5412,sim,0,0.0
+BA,2017,Hipertensão,4205,4205,sim,0,0.0
+MG,2016,Diabetes,5360,5360,sim,0,0.0
+MG,2016,Hipertensão,5332,5332,sim,0,0.0
+ES,2018,DPOC,653,653,sim,0,0.0
+ES,2018,Insuficiência cardíaca,194,194,sim,0,0.0
+MT,2019,DPOC,723,723,sim,0,0.0
+MT,2019,Insuficiência cardíaca,335,335,sim,0,0.0
+GO,2017,Diabetes,1814,1814,sim,0,0.0
+GO,2017,Hipertensão,1516,1516,sim,0,0.0
+RO,2020,Diabetes,565,565,sim,0,0.0
+RO,2020,Hipertensão,378,378,sim,0,0.0
+AC,2016,Diabetes,155,155,sim,0,0.0
+AC,2016,Hipertensão,176,176,sim,0,0.0
+CE,2022,Hipertensão,2476,2476,sim,0,0.0
+CE,2022,Diabetes,2541,2541,sim,0,0.0
+SE,2023,Hipertensão,692,692,sim,0,0.0
+SE,2023,Diabetes,836,836,sim,0,0.0
+BA,2021,Insuficiência cardíaca,1943,1943,sim,0,0.0
+BA,2021,DPOC,1733,1733,sim,0,0.0
+RJ,2023,Diabetes,6491,6491,sim,0,0.0
+RJ,2023,Hipertensão,7385,7385,sim,0,0.0
+SC,2023,Diabetes,2515,2515,sim,0,0.0
+SC,2023,Hipertensão,2130,2130,sim,0,0.0
+RO,2016,Hipertensão,373,373,sim,0,0.0
+RO,2016,Diabetes,418,418,sim,0,0.0
+AM,2017,Hipertensão,556,556,sim,0,0.0
+AM,2017,Diabetes,929,929,sim,0,0.0
+TO,2019,DPOC,272,272,sim,0,0.0
+TO,2019,Insuficiência cardíaca,131,131,sim,0,0.0
+RJ,2019,Insuficiência cardíaca,2997,2997,sim,0,0.0
+RJ,2019,DPOC,2927,2927,sim,0,0.0
+SP,2016,DPOC,9283,9283,sim,0,0.0
+SP,2016,Insuficiência cardíaca,6881,6881,sim,0,0.0
+PR,2020,Hipertensão,3724,3724,sim,0,0.0
+PR,2020,Diabetes,4143,4143,sim,0,0.0
+SC,2022,Hipertensão,2240,2240,sim,0,0.0
+SC,2022,Diabetes,2532,2532,sim,0,0.0
+MS,2020,Hipertensão,803,803,sim,0,0.0
+MS,2020,Diabetes,570,570,sim,0,0.0
+DF,2016,Diabetes,476,476,sim,0,0.0
+DF,2016,Hipertensão,313,313,sim,0,0.0
+RO,2023,Hipertensão,507,507,sim,0,0.0
+RO,2023,Diabetes,525,525,sim,0,0.0
+AP,2019,DPOC,116,116,sim,0,0.0
+AP,2019,Insuficiência cardíaca,72,72,sim,0,0.0
+TO,2015,DPOC,202,202,sim,0,0.0
+TO,2015,Insuficiência cardíaca,133,133,sim,0,0.0
+CE,2018,Insuficiência cardíaca,1095,1095,sim,0,0.0
+CE,2018,DPOC,1213,1213,sim,0,0.0
+RN,2023,DPOC,516,516,sim,0,0.0
+RN,2023,Insuficiência cardíaca,377,377,sim,0,0.0
+PE,2021,Diabetes,4984,4984,sim,0,0.0
+PE,2021,Hipertensão,3827,3827,sim,0,0.0
+SE,2021,Diabetes,847,847,sim,0,0.0
+SE,2021,Hipertensão,758,758,sim,0,0.0
+BA,2019,Hipertensão,4382,4382,sim,0,0.0
+BA,2019,Diabetes,5126,5126,sim,0,0.0
+PR,2015,Hipertensão,2645,2645,sim,0,0.0
+PR,2015,Diabetes,3355,3355,sim,0,0.0
+MT,2018,Hipertensão,832,832,sim,0,0.0
+MT,2018,Diabetes,1049,1049,sim,0,0.0
+RO,2022,Insuficiência cardíaca,270,270,sim,0,0.0
+RO,2022,DPOC,366,366,sim,0,0.0
+RR,2015,Insuficiência cardíaca,32,32,sim,0,0.0
+RR,2015,DPOC,25,25,sim,0,0.0
+MA,2023,DPOC,775,775,sim,0,0.0
+MA,2023,Insuficiência cardíaca,949,949,sim,0,0.0
+RN,2016,Insuficiência cardíaca,465,465,sim,0,0.0
+RN,2016,DPOC,372,372,sim,0,0.0
+PE,2018,Insuficiência cardíaca,817,817,sim,0,0.0
+PE,2018,DPOC,1602,1602,sim,0,0.0
+RJ,2017,Diabetes,6523,6523,sim,0,0.0
+RJ,2017,Hipertensão,5913,5913,sim,0,0.0
+SC,2019,Diabetes,2007,2007,sim,0,0.0
+SC,2019,Hipertensão,1579,1579,sim,0,0.0
+GO,2019,DPOC,1887,1887,sim,0,0.0
+GO,2019,Insuficiência cardíaca,840,840,sim,0,0.0
+RO,2018,Hipertensão,349,349,sim,0,0.0
+RO,2018,Diabetes,407,407,sim,0,0.0
+AM,2020,Hipertensão,765,765,sim,0,0.0
+AM,2020,Diabetes,1239,1239,sim,0,0.0
+AP,2022,Diabetes,193,193,sim,0,0.0
+AP,2022,Hipertensão,124,124,sim,0,0.0
+RN,2018,DPOC,411,411,sim,0,0.0
+RN,2018,Insuficiência cardíaca,382,382,sim,0,0.0
+PB,2023,Insuficiência cardíaca,621,621,sim,0,0.0
+PB,2023,DPOC,758,758,sim,0,0.0
+AL,2021,DPOC,391,391,sim,0,0.0
+AL,2021,Insuficiência cardíaca,439,439,sim,0,0.0
+BA,2015,Hipertensão,3600,3600,sim,0,0.0
+BA,2015,Diabetes,5106,5106,sim,0,0.0
+RS,2021,Diabetes,5885,5885,sim,0,0.0
+RS,2021,Hipertensão,3566,3566,sim,0,0.0
+DF,2018,Diabetes,508,508,sim,0,0.0
+DF,2018,Hipertensão,398,398,sim,0,0.0
+AC,2019,DPOC,257,257,sim,0,0.0
+AC,2019,Insuficiência cardíaca,77,77,sim,0,0.0
+RR,2020,DPOC,32,32,sim,0,0.0
+RR,2020,Insuficiência cardíaca,42,42,sim,0,0.0
+TO,2023,DPOC,310,310,sim,0,0.0
+TO,2023,Insuficiência cardíaca,178,178,sim,0,0.0
+PB,2017,Insuficiência cardíaca,656,656,sim,0,0.0
+PB,2017,DPOC,676,676,sim,0,0.0
+SE,2015,DPOC,281,281,sim,0,0.0
+SE,2015,Insuficiência cardíaca,186,186,sim,0,0.0
+AC,2021,Diabetes,191,191,sim,0,0.0
+AC,2021,Hipertensão,138,138,sim,0,0.0
+AM,2019,Insuficiência cardíaca,257,257,sim,0,0.0
+AM,2019,DPOC,364,364,sim,0,0.0
+CE,2016,Diabetes,2125,2125,sim,0,0.0
+CE,2016,Hipertensão,1932,1932,sim,0,0.0
+SE,2017,Hipertensão,645,645,sim,0,0.0
+SE,2017,Diabetes,945,945,sim,0,0.0
+BA,2016,DPOC,1578,1578,sim,0,0.0
+BA,2016,Insuficiência cardíaca,1904,1904,sim,0,0.0
+RS,2018,Hipertensão,3221,3221,sim,0,0.0
+RS,2018,Diabetes,5029,5029,sim,0,0.0
+MT,2020,Diabetes,1148,1148,sim,0,0.0
+MT,2020,Hipertensão,977,977,sim,0,0.0
+AC,2023,DPOC,195,195,sim,0,0.0
+AC,2023,Insuficiência cardíaca,96,96,sim,0,0.0
+PA,2016,Diabetes,1996,1996,sim,0,0.0
+PA,2016,Hipertensão,1115,1115,sim,0,0.0
+CE,2021,Insuficiência cardíaca,1237,1237,sim,0,0.0
+CE,2021,DPOC,896,896,sim,0,0.0
+BA,2017,Insuficiência cardíaca,1859,1859,sim,0,0.0
+BA,2017,DPOC,1810,1810,sim,0,0.0
+MG,2016,Insuficiência cardíaca,3607,3607,sim,0,0.0
+MG,2016,DPOC,4578,4578,sim,0,0.0
+ES,2018,Diabetes,1091,1091,sim,0,0.0
+ES,2018,Hipertensão,1060,1060,sim,0,0.0
+MT,2019,Diabetes,968,968,sim,0,0.0
+MT,2019,Hipertensão,838,838,sim,0,0.0
+GO,2017,DPOC,2014,2014,sim,0,0.0
+GO,2017,Insuficiência cardíaca,873,873,sim,0,0.0
+RO,2020,DPOC,241,241,sim,0,0.0
+RO,2020,Insuficiência cardíaca,236,236,sim,0,0.0
+AC,2016,DPOC,208,208,sim,0,0.0
+AC,2016,Insuficiência cardíaca,82,82,sim,0,0.0
+CE,2022,DPOC,1291,1291,sim,0,0.0
+CE,2022,Insuficiência cardíaca,1414,1414,sim,0,0.0
+SE,2023,Insuficiência cardíaca,216,216,sim,0,0.0
+SE,2023,DPOC,328,328,sim,0,0.0
+BA,2021,Diabetes,6341,6341,sim,0,0.0
+BA,2021,Hipertensão,5637,5637,sim,0,0.0
+RJ,2023,DPOC,2783,2783,sim,0,0.0
+RJ,2023,Insuficiência cardíaca,3362,3362,sim,0,0.0
+SC,2023,Insuficiência cardíaca,1095,1095,sim,0,0.0
+SC,2023,DPOC,2043,2043,sim,0,0.0
+RO,2016,Insuficiência cardíaca,194,194,sim,0,0.0
+RO,2016,DPOC,292,292,sim,0,0.0
+AM,2017,DPOC,322,322,sim,0,0.0
+AM,2017,Insuficiência cardíaca,235,235,sim,0,0.0
+TO,2019,Diabetes,587,587,sim,0,0.0
+TO,2019,Hipertensão,480,480,sim,0,0.0
+RJ,2019,Diabetes,6933,6933,sim,0,0.0
+RJ,2019,Hipertensão,6483,6483,sim,0,0.0
+SP,2016,Hipertensão,8786,8786,sim,0,0.0
+SP,2016,Diabetes,10460,10460,sim,0,0.0
+PR,2020,DPOC,2585,2585,sim,0,0.0
+PR,2020,Insuficiência cardíaca,1596,1596,sim,0,0.0
+SC,2022,DPOC,2229,2229,sim,0,0.0
+SC,2022,Insuficiência cardíaca,1266,1266,sim,0,0.0
+MS,2020,DPOC,587,587,sim,0,0.0
+MS,2020,Insuficiência cardíaca,225,225,sim,0,0.0
+DF,2016,DPOC,307,307,sim,0,0.0
+DF,2016,Insuficiência cardíaca,146,146,sim,0,0.0
+RO,2023,DPOC,385,385,sim,0,0.0
+RO,2023,Insuficiência cardíaca,293,293,sim,0,0.0
+AP,2019,Diabetes,180,180,sim,0,0.0
+AP,2019,Hipertensão,96,96,sim,0,0.0
+TO,2015,Diabetes,498,498,sim,0,0.0
+TO,2015,Hipertensão,441,441,sim,0,0.0
+CE,2018,Diabetes,2005,2005,sim,0,0.0
+CE,2018,Hipertensão,1895,1895,sim,0,0.0
+RN,2023,Hipertensão,964,964,sim,0,0.0
+RN,2023,Diabetes,1257,1257,sim,0,0.0
+PE,2021,Insuficiência cardíaca,1068,1068,sim,0,0.0
+PE,2021,DPOC,1366,1366,sim,0,0.0
+SE,2021,DPOC,215,215,sim,0,0.0
+SE,2021,Insuficiência cardíaca,172,172,sim,0,0.0
+BA,2019,Insuficiência cardíaca,1861,1861,sim,0,0.0
+BA,2019,DPOC,2100,2100,sim,0,0.0
+PR,2015,DPOC,3132,3132,sim,0,0.0
+PR,2015,Insuficiência cardíaca,2059,2059,sim,0,0.0
+MT,2018,DPOC,702,702,sim,0,0.0
+MT,2018,Insuficiência cardíaca,317,317,sim,0,0.0
+RO,2022,Diabetes,546,546,sim,0,0.0
+RO,2022,Hipertensão,446,446,sim,0,0.0
+RR,2015,Hipertensão,94,94,sim,0,0.0
+RR,2015,Diabetes,123,123,sim,0,0.0
+MA,2023,Hipertensão,1902,1902,sim,0,0.0
+MA,2023,Diabetes,2508,2508,sim,0,0.0
+RN,2016,Diabetes,1540,1540,sim,0,0.0
+RN,2016,Hipertensão,973,973,sim,0,0.0
+PE,2018,Hipertensão,2344,2344,sim,0,0.0
+PE,2018,Diabetes,3646,3646,sim,0,0.0
+RJ,2017,DPOC,2922,2922,sim,0,0.0
+RJ,2017,Insuficiência cardíaca,2969,2969,sim,0,0.0
+SC,2019,DPOC,1810,1810,sim,0,0.0
+SC,2019,Insuficiência cardíaca,959,959,sim,0,0.0
+GO,2019,Hipertensão,1460,1460,sim,0,0.0
+GO,2019,Diabetes,1912,1912,sim,0,0.0
+RO,2018,Insuficiência cardíaca,199,199,sim,0,0.0
+RO,2018,DPOC,277,277,sim,0,0.0
+AM,2020,DPOC,293,293,sim,0,0.0
+AM,2020,Insuficiência cardíaca,273,273,sim,0,0.0
+AP,2022,Insuficiência cardíaca,65,65,sim,0,0.0
+AP,2022,DPOC,76,76,sim,0,0.0
+RN,2018,Diabetes,1485,1485,sim,0,0.0
+RN,2018,Hipertensão,911,911,sim,0,0.0
+PB,2023,Diabetes,1726,1726,sim,0,0.0
+PB,2023,Hipertensão,1454,1454,sim,0,0.0
+AL,2021,Hipertensão,1301,1301,sim,0,0.0
+AL,2021,Diabetes,1588,1588,sim,0,0.0
+BA,2015,Insuficiência cardíaca,1877,1877,sim,0,0.0
+BA,2015,DPOC,1608,1608,sim,0,0.0
+RS,2021,DPOC,3244,3244,sim,0,0.0
+RS,2021,Insuficiência cardíaca,1790,1790,sim,0,0.0
+DF,2018,DPOC,427,427,sim,0,0.0
+DF,2018,Insuficiência cardíaca,101,101,sim,0,0.0
+AM,2018,Hipertensão,576,576,sim,0,0.0
+AM,2018,Diabetes,1142,1142,sim,0,0.0
+RR,2016,Insuficiência cardíaca,31,31,sim,0,0.0
+RR,2016,DPOC,31,31,sim,0,0.0
+PA,2018,Hipertensão,1385,1385,sim,0,0.0
+PA,2018,Diabetes,2264,2264,sim,0,0.0
+AP,2018,Diabetes,182,182,sim,0,0.0
+AP,2018,Hipertensão,104,104,sim,0,0.0
+TO,2017,Hipertensão,596,596,sim,0,0.0
+TO,2017,Diabetes,610,610,sim,0,0.0
+AL,2016,Diabetes,1675,1675,sim,0,0.0
+AL,2016,Hipertensão,1199,1199,sim,0,0.0
+BA,2020,Hipertensão,5655,5655,sim,0,0.0
+BA,2020,Diabetes,6371,6371,sim,0,0.0
+MG,2020,Hipertensão,7638,7638,sim,0,0.0
+MG,2020,Diabetes,6562,6562,sim,0,0.0
+ES,2020,Insuficiência cardíaca,198,198,sim,0,0.0
+ES,2020,DPOC,615,615,sim,0,0.0
+SP,2015,Diabetes,10238,10238,sim,0,0.0
+SP,2015,Hipertensão,8268,8268,sim,0,0.0
+RO,2019,Diabetes,468,468,sim,0,0.0
+RO,2019,Hipertensão,353,353,sim,0,0.0
+RR,2021,Hipertensão,73,73,sim,0,0.0
+RR,2021,Diabetes,160,160,sim,0,0.0
+PA,2021,DPOC,646,646,sim,0,0.0
+PA,2021,Insuficiência cardíaca,794,794,sim,0,0.0
+AP,2023,Insuficiência cardíaca,74,74,sim,0,0.0
+AP,2023,DPOC,99,99,sim,0,0.0
+MA,2018,Insuficiência cardíaca,766,766,sim,0,0.0
+MA,2018,DPOC,662,662,sim,0,0.0
+RN,2015,Insuficiência cardíaca,349,349,sim,0,0.0
+RN,2015,DPOC,355,355,sim,0,0.0
+MT,2015,DPOC,605,605,sim,0,0.0
+MT,2015,Insuficiência cardíaca,304,304,sim,0,0.0
+PI,2016,Diabetes,1282,1282,sim,0,0.0
+PI,2016,Hipertensão,1340,1340,sim,0,0.0
+SP,2019,Diabetes,11614,11614,sim,0,0.0
+SP,2019,Hipertensão,9349,9349,sim,0,0.0
+PR,2018,Hipertensão,3387,3387,sim,0,0.0
+PR,2018,Diabetes,4055,4055,sim,0,0.0
+RS,2023,DPOC,3994,3994,sim,0,0.0
+RS,2023,Insuficiência cardíaca,1806,1806,sim,0,0.0
+DF,2015,DPOC,330,330,sim,0,0.0
+DF,2015,Insuficiência cardíaca,259,259,sim,0,0.0
+AM,2015,Insuficiência cardíaca,227,227,sim,0,0.0
+AM,2015,DPOC,291,291,sim,0,0.0
+PA,2019,Insuficiência cardíaca,759,759,sim,0,0.0
+PA,2019,DPOC,920,920,sim,0,0.0
+AP,2017,DPOC,85,85,sim,0,0.0
+AP,2017,Insuficiência cardíaca,47,47,sim,0,0.0
+MA,2015,Insuficiência cardíaca,675,675,sim,0,0.0
+MA,2015,DPOC,559,559,sim,0,0.0
+PB,2020,DPOC,569,569,sim,0,0.0
+PB,2020,Insuficiência cardíaca,568,568,sim,0,0.0
+RJ,2015,Insuficiência cardíaca,2602,2602,sim,0,0.0
+RJ,2015,DPOC,2958,2958,sim,0,0.0
+SP,2022,Insuficiência cardíaca,7939,7939,sim,0,0.0
+SP,2022,DPOC,10374,10374,sim,0,0.0
+RS,2020,Diabetes,5244,5244,sim,0,0.0
+RS,2020,Hipertensão,2990,2990,sim,0,0.0
+MT,2017,Diabetes,1064,1064,sim,0,0.0
+MT,2017,Hipertensão,786,786,sim,0,0.0
+GO,2015,DPOC,1754,1754,sim,0,0.0
+GO,2015,Insuficiência cardíaca,960,960,sim,0,0.0
+AC,2017,Diabetes,177,177,sim,0,0.0
+AC,2017,Hipertensão,167,167,sim,0,0.0
+PA,2022,Hipertensão,1567,1567,sim,0,0.0
+PA,2022,Diabetes,2275,2275,sim,0,0.0
+PI,2018,Hipertensão,1317,1317,sim,0,0.0
+PI,2018,Diabetes,1182,1182,sim,0,0.0
+CE,2023,Insuficiência cardíaca,1342,1342,sim,0,0.0
+CE,2023,DPOC,1392,1392,sim,0,0.0
+PB,2018,Hipertensão,1188,1188,sim,0,0.0
+PB,2018,Diabetes,1782,1782,sim,0,0.0
+PE,2017,DPOC,1718,1718,sim,0,0.0
+PE,2017,Insuficiência cardíaca,840,840,sim,0,0.0
+AL,2018,DPOC,482,482,sim,0,0.0
+AL,2018,Insuficiência cardíaca,370,370,sim,0,0.0
+BA,2022,Hipertensão,6083,6083,sim,0,0.0
+BA,2022,Diabetes,6570,6570,sim,0,0.0
+SC,2017,Diabetes,1865,1865,sim,0,0.0
+SC,2017,Hipertensão,1591,1591,sim,0,0.0
+RS,2019,Diabetes,5214,5214,sim,0,0.0
+RS,2019,Hipertensão,2897,2897,sim,0,0.0
+RO,2015,Insuficiência cardíaca,141,141,sim,0,0.0
+RO,2015,DPOC,264,264,sim,0,0.0
+AC,2022,Insuficiência cardíaca,92,92,sim,0,0.0
+AC,2022,DPOC,212,212,sim,0,0.0
+AM,2021,Diabetes,1227,1227,sim,0,0.0
+AM,2021,Hipertensão,762,762,sim,0,0.0
+PB,2022,Hipertensão,1737,1737,sim,0,0.0
+PB,2022,Diabetes,2066,2066,sim,0,0.0
+ES,2021,Insuficiência cardíaca,123,123,sim,0,0.0
+ES,2021,DPOC,590,590,sim,0,0.0
+RJ,2018,Insuficiência cardíaca,2827,2827,sim,0,0.0
+RJ,2018,DPOC,2838,2838,sim,0,0.0
+SC,2015,Hipertensão,1571,1571,sim,0,0.0
+SC,2015,Diabetes,1757,1757,sim,0,0.0
+RS,2015,Hipertensão,2237,2237,sim,0,0.0
+RS,2015,Diabetes,3699,3699,sim,0,0.0
+MS,2015,Diabetes,741,741,sim,0,0.0
+MS,2015,Hipertensão,692,692,sim,0,0.0
+AC,2018,Diabetes,207,207,sim,0,0.0
+AC,2018,Hipertensão,152,152,sim,0,0.0
+AM,2016,Hipertensão,542,542,sim,0,0.0
+AM,2016,Diabetes,842,842,sim,0,0.0
+MA,2016,Diabetes,2315,2315,sim,0,0.0
+MA,2016,Hipertensão,1683,1683,sim,0,0.0
+CE,2017,Insuficiência cardíaca,1170,1170,sim,0,0.0
+CE,2017,DPOC,1316,1316,sim,0,0.0
+BA,2018,DPOC,1868,1868,sim,0,0.0
+BA,2018,Insuficiência cardíaca,1914,1914,sim,0,0.0
+ES,2022,DPOC,752,752,sim,0,0.0
+ES,2022,Insuficiência cardíaca,292,292,sim,0,0.0
+PR,2021,Diabetes,4682,4682,sim,0,0.0
+PR,2021,Hipertensão,4356,4356,sim,0,0.0
+RS,2017,Diabetes,4234,4234,sim,0,0.0
+RS,2017,Hipertensão,2855,2855,sim,0,0.0
+MS,2018,Hipertensão,839,839,sim,0,0.0
+MS,2018,Diabetes,815,815,sim,0,0.0
+DF,2017,Diabetes,485,485,sim,0,0.0
+DF,2017,Hipertensão,412,412,sim,0,0.0
+DF,2021,DPOC,284,284,sim,0,0.0
+DF,2021,Insuficiência cardíaca,179,179,sim,0,0.0
+PA,2020,Hipertensão,1699,1699,sim,0,0.0
+PA,2020,Diabetes,2773,2773,sim,0,0.0
+TO,2021,Diabetes,580,580,sim,0,0.0
+TO,2021,Hipertensão,541,541,sim,0,0.0
+MG,2022,DPOC,5325,5325,sim,0,0.0
+MG,2022,Insuficiência cardíaca,4570,4570,sim,0,0.0
+SC,2021,Hipertensão,2169,2169,sim,0,0.0
+SC,2021,Diabetes,2361,2361,sim,0,0.0
+RO,2021,Insuficiência cardíaca,236,236,sim,0,0.0
+RO,2021,DPOC,256,256,sim,0,0.0
+PE,2016,DPOC,1691,1691,sim,0,0.0
+PE,2016,Insuficiência cardíaca,975,975,sim,0,0.0
+SP,2023,Hipertensão,10330,10330,sim,0,0.0
+SP,2023,Diabetes,13174,13174,sim,0,0.0
+RS,2022,Diabetes,6073,6073,sim,0,0.0
+RS,2022,Hipertensão,4073,4073,sim,0,0.0
+GO,2022,DPOC,2058,2058,sim,0,0.0
+GO,2022,Insuficiência cardíaca,1034,1034,sim,0,0.0
+RR,2017,DPOC,48,48,sim,0,0.0
+RR,2017,Insuficiência cardíaca,23,23,sim,0,0.0
+TO,2020,Hipertensão,562,562,sim,0,0.0
+TO,2020,Diabetes,608,608,sim,0,0.0
+PB,2021,Diabetes,2014,2014,sim,0,0.0
+PB,2021,Hipertensão,1716,1716,sim,0,0.0
+PE,2020,Insuficiência cardíaca,831,831,sim,0,0.0
+PE,2020,DPOC,1573,1573,sim,0,0.0
+MG,2023,DPOC,5277,5277,sim,0,0.0
+MG,2023,Insuficiência cardíaca,4119,4119,sim,0,0.0
+RJ,2022,DPOC,2696,2696,sim,0,0.0
+RJ,2022,Insuficiência cardíaca,3555,3555,sim,0,0.0
+SC,2020,DPOC,1270,1270,sim,0,0.0
+SC,2020,Insuficiência cardíaca,910,910,sim,0,0.0
+MS,2019,Diabetes,721,721,sim,0,0.0
+MS,2019,Hipertensão,787,787,sim,0,0.0
+GO,2020,Insuficiência cardíaca,823,823,sim,0,0.0
+GO,2020,DPOC,1498,1498,sim,0,0.0
+PA,2023,DPOC,980,980,sim,0,0.0
+PA,2023,Insuficiência cardíaca,901,901,sim,0,0.0
+MA,2017,Diabetes,2361,2361,sim,0,0.0
+MA,2017,Hipertensão,1804,1804,sim,0,0.0
+PE,2023,Hipertensão,2793,2793,sim,0,0.0
+PE,2023,Diabetes,3609,3609,sim,0,0.0
+ES,2015,DPOC,643,643,sim,0,0.0
+ES,2015,Insuficiência cardíaca,174,174,sim,0,0.0
+RJ,2020,Insuficiência cardíaca,2909,2909,sim,0,0.0
+RJ,2020,DPOC,2092,2092,sim,0,0.0
+PR,2022,Diabetes,4466,4466,sim,0,0.0
+PR,2022,Hipertensão,4607,4607,sim,0,0.0
+RS,2016,Insuficiência cardíaca,1897,1897,sim,0,0.0
+RS,2016,DPOC,4011,4011,sim,0,0.0
+DF,2019,DPOC,414,414,sim,0,0.0
+DF,2019,Insuficiência cardíaca,124,124,sim,0,0.0
+RR,2018,DPOC,45,45,sim,0,0.0
+RR,2018,Insuficiência cardíaca,32,32,sim,0,0.0
+RR,2023,Insuficiência cardíaca,73,73,sim,0,0.0
+RR,2023,DPOC,59,59,sim,0,0.0
+TO,2016,DPOC,215,215,sim,0,0.0
+TO,2016,Insuficiência cardíaca,143,143,sim,0,0.0
+MG,2019,Hipertensão,6702,6702,sim,0,0.0
+MG,2019,Diabetes,6117,6117,sim,0,0.0
+SC,2016,Diabetes,1851,1851,sim,0,0.0
+SC,2016,Hipertensão,1657,1657,sim,0,0.0
+CE,2015,Hipertensão,2355,2355,sim,0,0.0
+CE,2015,Diabetes,2189,2189,sim,0,0.0
+AL,2022,DPOC,536,536,sim,0,0.0
+AL,2022,Insuficiência cardíaca,506,506,sim,0,0.0
+SE,2022,Insuficiência cardíaca,230,230,sim,0,0.0
+SE,2022,DPOC,391,391,sim,0,0.0
+MG,2021,DPOC,3752,3752,sim,0,0.0
+MG,2021,Insuficiência cardíaca,4239,4239,sim,0,0.0
+MS,2017,Hipertensão,723,723,sim,0,0.0
+MS,2017,Diabetes,777,777,sim,0,0.0
+MT,2016,Hipertensão,773,773,sim,0,0.0
+MT,2016,Diabetes,868,868,sim,0,0.0
+MT,2022,DPOC,738,738,sim,0,0.0
+MT,2022,Insuficiência cardíaca,298,298,sim,0,0.0
+GO,2016,Hipertensão,1160,1160,sim,0,0.0
+GO,2016,Diabetes,1637,1637,sim,0,0.0
+PA,2015,DPOC,852,852,sim,0,0.0
+PA,2015,Insuficiência cardíaca,715,715,sim,0,0.0
+AP,2015,Insuficiência cardíaca,44,44,sim,0,0.0
+AP,2015,DPOC,48,48,sim,0,0.0
+MA,2020,DPOC,548,548,sim,0,0.0
+MA,2020,Insuficiência cardíaca,734,734,sim,0,0.0
+PI,2019,Insuficiência cardíaca,425,425,sim,0,0.0
+PI,2019,DPOC,410,410,sim,0,0.0
+ES,2017,Insuficiência cardíaca,189,189,sim,0,0.0
+ES,2017,DPOC,755,755,sim,0,0.0
+PR,2019,Insuficiência cardíaca,1497,1497,sim,0,0.0
+PR,2019,DPOC,3264,3264,sim,0,0.0
+MS,2016,Diabetes,806,806,sim,0,0.0
+MS,2016,Hipertensão,677,677,sim,0,0.0
+MS,2021,DPOC,535,535,sim,0,0.0
+MS,2021,Insuficiência cardíaca,370,370,sim,0,0.0
+GO,2021,Hipertensão,1908,1908,sim,0,0.0
+GO,2021,Diabetes,2063,2063,sim,0,0.0
+AP,2020,DPOC,67,67,sim,0,0.0
+AP,2020,Insuficiência cardíaca,48,48,sim,0,0.0
+TO,2018,Hipertensão,478,478,sim,0,0.0
+TO,2018,Diabetes,548,548,sim,0,0.0
+PB,2019,DPOC,716,716,sim,0,0.0
+PB,2019,Insuficiência cardíaca,641,641,sim,0,0.0
+AL,2015,DPOC,465,465,sim,0,0.0
+AL,2015,Insuficiência cardíaca,403,403,sim,0,0.0
+SE,2020,DPOC,253,253,sim,0,0.0
+SE,2020,Insuficiência cardíaca,187,187,sim,0,0.0
+MT,2021,DPOC,536,536,sim,0,0.0
+MT,2021,Insuficiência cardíaca,378,378,sim,0,0.0
+RR,2022,Diabetes,135,135,sim,0,0.0
+RR,2022,Hipertensão,80,80,sim,0,0.0
+MA,2021,Insuficiência cardíaca,774,774,sim,0,0.0
+MA,2021,DPOC,541,541,sim,0,0.0
+PI,2020,Diabetes,1348,1348,sim,0,0.0
+PI,2020,Hipertensão,1478,1478,sim,0,0.0
+BA,2023,Hipertensão,5726,5726,sim,0,0.0
+BA,2023,Diabetes,6152,6152,sim,0,0.0
+SP,2020,Insuficiência cardíaca,7081,7081,sim,0,0.0
+SP,2020,DPOC,7262,7262,sim,0,0.0
+MA,2022,Diabetes,2754,2754,sim,0,0.0
+MA,2022,Hipertensão,1960,1960,sim,0,0.0
+PI,2021,Hipertensão,1502,1502,sim,0,0.0
+PI,2021,Diabetes,1334,1334,sim,0,0.0
+CE,2020,Insuficiência cardíaca,1193,1193,sim,0,0.0
+CE,2020,DPOC,975,975,sim,0,0.0
+RN,2019,DPOC,429,429,sim,0,0.0
+RN,2019,Insuficiência cardíaca,392,392,sim,0,0.0
+SE,2019,Hipertensão,569,569,sim,0,0.0
+SE,2019,Diabetes,802,802,sim,0,0.0
+RJ,2016,Insuficiência cardíaca,2909,2909,sim,0,0.0
+RJ,2016,DPOC,2910,2910,sim,0,0.0
+PI,2017,Insuficiência cardíaca,412,412,sim,0,0.0
+PI,2017,DPOC,342,342,sim,0,0.0
+RN,2020,Diabetes,1400,1400,sim,0,0.0
+RN,2020,Hipertensão,1089,1089,sim,0,0.0
+AL,2019,Diabetes,1599,1599,sim,0,0.0
+AL,2019,Hipertensão,1172,1172,sim,0,0.0
+MG,2015,Diabetes,5116,5116,sim,0,0.0
+MG,2015,Hipertensão,5114,5114,sim,0,0.0
+SP,2021,Diabetes,15204,15204,sim,0,0.0
+SP,2021,Hipertensão,12614,12614,sim,0,0.0
+DF,2022,Diabetes,614,614,sim,0,0.0
+DF,2022,Hipertensão,356,356,sim,0,0.0
+RO,2017,Hipertensão,343,343,sim,0,0.0
+RO,2017,Diabetes,446,446,sim,0,0.0
+AC,2015,DPOC,151,151,sim,0,0.0
+AC,2015,Insuficiência cardíaca,93,93,sim,0,0.0
+AM,2022,Diabetes,1140,1140,sim,0,0.0
+AM,2022,Hipertensão,706,706,sim,0,0.0
+PI,2023,DPOC,451,451,sim,0,0.0
+PI,2023,Insuficiência cardíaca,416,416,sim,0,0.0
+PB,2016,Insuficiência cardíaca,721,721,sim,0,0.0
+PB,2016,DPOC,680,680,sim,0,0.0
+PE,2015,Diabetes,3748,3748,sim,0,0.0
+PE,2015,Hipertensão,2269,2269,sim,0,0.0
+SE,2018,Hipertensão,633,633,sim,0,0.0
+SE,2018,Diabetes,761,761,sim,0,0.0
+ES,2023,DPOC,949,949,sim,0,0.0
+ES,2023,Insuficiência cardíaca,75,75,sim,0,0.0
+PI,2015,Diabetes,1338,1338,sim,0,0.0
+PI,2015,Hipertensão,1397,1397,sim,0,0.0
+PI,2022,Diabetes,1631,1631,sim,0,0.0
+PI,2022,Hipertensão,1565,1565,sim,0,0.0
+RN,2021,Diabetes,1362,1362,sim,0,0.0
+RN,2021,Hipertensão,1035,1035,sim,0,0.0
+PE,2019,Insuficiência cardíaca,788,788,sim,0,0.0
+PE,2019,DPOC,1784,1784,sim,0,0.0
+AL,2017,Hipertensão,1278,1278,sim,0,0.0
+AL,2017,Diabetes,1678,1678,sim,0,0.0
+AL,2023,Hipertensão,1341,1341,sim,0,0.0
+AL,2023,Diabetes,1346,1346,sim,0,0.0
+ES,2019,DPOC,788,788,sim,0,0.0
+ES,2019,Insuficiência cardíaca,186,186,sim,0,0.0
+MS,2023,Hipertensão,850,850,sim,0,0.0
+MS,2023,Diabetes,674,674,sim,0,0.0
+GO,2023,Diabetes,1885,1885,sim,0,0.0
+GO,2023,Hipertensão,1642,1642,sim,0,0.0
+AM,2023,Diabetes,1217,1217,sim,0,0.0
+AM,2023,Hipertensão,820,820,sim,0,0.0
+AP,2021,Hipertensão,136,136,sim,0,0.0
+AP,2021,Diabetes,218,218,sim,0,0.0
+MA,2019,DPOC,691,691,sim,0,0.0
+MA,2019,Insuficiência cardíaca,789,789,sim,0,0.0
+PR,2016,Insuficiência cardíaca,2121,2121,sim,0,0.0
+PR,2016,DPOC,3262,3262,sim,0,0.0
+DF,2020,Hipertensão,424,424,sim,0,0.0
+DF,2020,Diabetes,601,601,sim,0,0.0
+TO,2022,Insuficiência cardíaca,218,218,sim,0,0.0
+TO,2022,DPOC,277,277,sim,0,0.0
+RN,2017,Diabetes,1443,1443,sim,0,0.0
+RN,2017,Hipertensão,980,980,sim,0,0.0
+SE,2016,DPOC,278,278,sim,0,0.0
+SE,2016,Insuficiência cardíaca,161,161,sim,0,0.0
+MG,2017,DPOC,4991,4991,sim,0,0.0
+MG,2017,Insuficiência cardíaca,3618,3618,sim,0,0.0
+SP,2017,Hipertensão,8881,8881,sim,0,0.0
+SP,2017,Diabetes,10493,10493,sim,0,0.0
+SC,2018,Hipertensão,1594,1594,sim,0,0.0
+SC,2018,Diabetes,1867,1867,sim,0,0.0
+MT,2023,Insuficiência cardíaca,354,354,sim,0,0.0
+MT,2023,DPOC,776,776,sim,0,0.0
+RR,2019,Diabetes,141,141,sim,0,0.0
+RR,2019,Hipertensão,78,78,sim,0,0.0
+PA,2017,DPOC,996,996,sim,0,0.0
+PA,2017,Insuficiência cardíaca,664,664,sim,0,0.0
+AP,2016,DPOC,62,62,sim,0,0.0
+AP,2016,Insuficiência cardíaca,40,40,sim,0,0.0
+RN,2022,Diabetes,1411,1411,sim,0,0.0
+RN,2022,Hipertensão,1027,1027,sim,0,0.0
+AL,2020,DPOC,352,352,sim,0,0.0
+AL,2020,Insuficiência cardíaca,372,372,sim,0,0.0
+MG,2018,DPOC,4632,4632,sim,0,0.0
+MG,2018,Insuficiência cardíaca,3550,3550,sim,0,0.0
+ES,2016,Insuficiência cardíaca,199,199,sim,0,0.0
+ES,2016,DPOC,613,613,sim,0,0.0
+SP,2018,DPOC,9440,9440,sim,0,0.0
+SP,2018,Insuficiência cardíaca,6401,6401,sim,0,0.0
+PR,2017,DPOC,3287,3287,sim,0,0.0
+PR,2017,Insuficiência cardíaca,1874,1874,sim,0,0.0
+MS,2022,Hipertensão,753,753,sim,0,0.0
+MS,2022,Diabetes,733,733,sim,0,0.0
+AC,2020,Diabetes,173,173,sim,0,0.0
+AC,2020,Hipertensão,136,136,sim,0,0.0
+CE,2019,Insuficiência cardíaca,1151,1151,sim,0,0.0
+CE,2019,DPOC,1317,1317,sim,0,0.0
+PB,2015,DPOC,673,673,sim,0,0.0
+PB,2015,Insuficiência cardíaca,683,683,sim,0,0.0
+PE,2022,Diabetes,4488,4488,sim,0,0.0
+PE,2022,Hipertensão,3666,3666,sim,0,0.0
+RJ,2021,Insuficiência cardíaca,3443,3443,sim,0,0.0
+RJ,2021,DPOC,2227,2227,sim,0,0.0
+PR,2023,Diabetes,4052,4052,sim,0,0.0
+PR,2023,Hipertensão,4085,4085,sim,0,0.0
+GO,2018,Insuficiência cardíaca,809,809,sim,0,0.0
+GO,2018,DPOC,1770,1770,sim,0,0.0
+DF,2023,DPOC,383,383,sim,0,0.0
+DF,2023,Insuficiência cardíaca,199,199,sim,0,0.0
+AM,2018,Insuficiência cardíaca,238,238,sim,0,0.0
+AM,2018,DPOC,359,359,sim,0,0.0
+RR,2016,Hipertensão,81,81,sim,0,0.0
+RR,2016,Diabetes,141,141,sim,0,0.0
+PA,2018,DPOC,936,936,sim,0,0.0
+PA,2018,Insuficiência cardíaca,721,721,sim,0,0.0
+AP,2018,DPOC,90,90,sim,0,0.0
+AP,2018,Insuficiência cardíaca,45,45,sim,0,0.0
+TO,2017,Insuficiência cardíaca,108,108,sim,0,0.0
+TO,2017,DPOC,268,268,sim,0,0.0
+AL,2016,DPOC,522,522,sim,0,0.0
+AL,2016,Insuficiência cardíaca,434,434,sim,0,0.0
+BA,2020,DPOC,1807,1807,sim,0,0.0
+BA,2020,Insuficiência cardíaca,1939,1939,sim,0,0.0
+MG,2020,DPOC,4022,4022,sim,0,0.0
+MG,2020,Insuficiência cardíaca,3782,3782,sim,0,0.0
+ES,2020,Diabetes,1510,1510,sim,0,0.0
+ES,2020,Hipertensão,1416,1416,sim,0,0.0
+SP,2015,DPOC,9020,9020,sim,0,0.0
+SP,2015,Insuficiência cardíaca,6507,6507,sim,0,0.0
+RO,2019,DPOC,335,335,sim,0,0.0
+RO,2019,Insuficiência cardíaca,221,221,sim,0,0.0
+RR,2021,DPOC,29,29,sim,0,0.0
+RR,2021,Insuficiência cardíaca,39,39,sim,0,0.0
+PA,2021,Hipertensão,1473,1473,sim,0,0.0
+PA,2021,Diabetes,2294,2294,sim,0,0.0
+AP,2023,Diabetes,179,179,sim,0,0.0
+AP,2023,Hipertensão,112,112,sim,0,0.0
+MA,2018,Hipertensão,1786,1786,sim,0,0.0
+MA,2018,Diabetes,2558,2558,sim,0,0.0
+RN,2015,Diabetes,1529,1529,sim,0,0.0
+RN,2015,Hipertensão,993,993,sim,0,0.0
+MT,2015,Diabetes,860,860,sim,0,0.0
+MT,2015,Hipertensão,739,739,sim,0,0.0
+PI,2016,DPOC,357,357,sim,0,0.0
+PI,2016,Insuficiência cardíaca,351,351,sim,0,0.0
+SP,2019,DPOC,9612,9612,sim,0,0.0
+SP,2019,Insuficiência cardíaca,6193,6193,sim,0,0.0
+PR,2018,DPOC,3430,3430,sim,0,0.0
+PR,2018,Insuficiência cardíaca,1518,1518,sim,0,0.0
+RS,2023,Diabetes,5403,5403,sim,0,0.0
+RS,2023,Hipertensão,3632,3632,sim,0,0.0
+DF,2015,Diabetes,426,426,sim,0,0.0
+DF,2015,Hipertensão,272,272,sim,0,0.0
+AM,2015,Hipertensão,455,455,sim,0,0.0
+AM,2015,Diabetes,827,827,sim,0,0.0
+PA,2019,Hipertensão,1409,1409,sim,0,0.0
+PA,2019,Diabetes,2338,2338,sim,0,0.0
+AP,2017,Hipertensão,96,96,sim,0,0.0
+AP,2017,Diabetes,164,164,sim,0,0.0
+MA,2015,Diabetes,2361,2361,sim,0,0.0
+MA,2015,Hipertensão,1727,1727,sim,0,0.0
+PB,2020,Hipertensão,1479,1479,sim,0,0.0
+PB,2020,Diabetes,2007,2007,sim,0,0.0
+RJ,2015,Hipertensão,5245,5245,sim,0,0.0
+RJ,2015,Diabetes,6126,6126,sim,0,0.0
+SP,2022,Diabetes,14213,14213,sim,0,0.0
+SP,2022,Hipertensão,11144,11144,sim,0,0.0
+RS,2020,DPOC,3058,3058,sim,0,0.0
+RS,2020,Insuficiência cardíaca,1629,1629,sim,0,0.0
+MT,2017,DPOC,752,752,sim,0,0.0
+MT,2017,Insuficiência cardíaca,288,288,sim,0,0.0
+GO,2015,Hipertensão,1425,1425,sim,0,0.0
+GO,2015,Diabetes,1696,1696,sim,0,0.0
+AC,2017,DPOC,218,218,sim,0,0.0
+AC,2017,Insuficiência cardíaca,77,77,sim,0,0.0
+PA,2022,DPOC,1027,1027,sim,0,0.0
+PA,2022,Insuficiência cardíaca,850,850,sim,0,0.0
+PI,2018,DPOC,335,335,sim,0,0.0
+PI,2018,Insuficiência cardíaca,428,428,sim,0,0.0
+CE,2023,Diabetes,2125,2125,sim,0,0.0
+CE,2023,Hipertensão,2245,2245,sim,0,0.0
+PB,2018,Insuficiência cardíaca,698,698,sim,0,0.0
+PB,2018,DPOC,621,621,sim,0,0.0
+PE,2017,Hipertensão,2459,2459,sim,0,0.0
+PE,2017,Diabetes,4017,4017,sim,0,0.0
+AL,2018,Diabetes,1526,1526,sim,0,0.0
+AL,2018,Hipertensão,1071,1071,sim,0,0.0
+BA,2022,Insuficiência cardíaca,2012,2012,sim,0,0.0
+BA,2022,DPOC,2475,2475,sim,0,0.0
+SC,2017,Insuficiência cardíaca,916,916,sim,0,0.0
+SC,2017,DPOC,1883,1883,sim,0,0.0
+RS,2019,DPOC,4350,4350,sim,0,0.0
+RS,2019,Insuficiência cardíaca,1726,1726,sim,0,0.0
+RO,2015,Diabetes,356,356,sim,0,0.0
+RO,2015,Hipertensão,346,346,sim,0,0.0
+AC,2022,Hipertensão,144,144,sim,0,0.0
+AC,2022,Diabetes,129,129,sim,0,0.0
+AM,2021,Insuficiência cardíaca,344,344,sim,0,0.0
+AM,2021,DPOC,280,280,sim,0,0.0
+PB,2022,DPOC,867,867,sim,0,0.0
+PB,2022,Insuficiência cardíaca,724,724,sim,0,0.0
+ES,2021,Hipertensão,1406,1406,sim,0,0.0
+ES,2021,Diabetes,1883,1883,sim,0,0.0
+RJ,2018,Hipertensão,6406,6406,sim,0,0.0
+RJ,2018,Diabetes,6911,6911,sim,0,0.0
+SC,2015,DPOC,1750,1750,sim,0,0.0
+SC,2015,Insuficiência cardíaca,991,991,sim,0,0.0
+RS,2015,DPOC,3652,3652,sim,0,0.0
+RS,2015,Insuficiência cardíaca,1779,1779,sim,0,0.0
+MS,2015,DPOC,554,554,sim,0,0.0
+MS,2015,Insuficiência cardíaca,182,182,sim,0,0.0
+AC,2018,Insuficiência cardíaca,75,75,sim,0,0.0
+AC,2018,DPOC,215,215,sim,0,0.0
+AM,2016,Insuficiência cardíaca,255,255,sim,0,0.0
+AM,2016,DPOC,295,295,sim,0,0.0
+MA,2016,DPOC,556,556,sim,0,0.0
+MA,2016,Insuficiência cardíaca,763,763,sim,0,0.0
+CE,2017,Diabetes,2281,2281,sim,0,0.0
+CE,2017,Hipertensão,1975,1975,sim,0,0.0
+BA,2018,Hipertensão,4231,4231,sim,0,0.0
+BA,2018,Diabetes,5165,5165,sim,0,0.0
+ES,2022,Hipertensão,1379,1379,sim,0,0.0
+ES,2022,Diabetes,1590,1590,sim,0,0.0
+PR,2021,Insuficiência cardíaca,1905,1905,sim,0,0.0
+PR,2021,DPOC,2539,2539,sim,0,0.0
+RS,2017,DPOC,3810,3810,sim,0,0.0
+RS,2017,Insuficiência cardíaca,1793,1793,sim,0,0.0
+MS,2018,DPOC,797,797,sim,0,0.0
+MS,2018,Insuficiência cardíaca,127,127,sim,0,0.0
+DF,2017,DPOC,421,421,sim,0,0.0
+DF,2017,Insuficiência cardíaca,113,113,sim,0,0.0
+DF,2021,Diabetes,651,651,sim,0,0.0
+DF,2021,Hipertensão,394,394,sim,0,0.0
+PA,2020,DPOC,735,735,sim,0,0.0
+PA,2020,Insuficiência cardíaca,699,699,sim,0,0.0
+TO,2021,DPOC,202,202,sim,0,0.0
+TO,2021,Insuficiência cardíaca,148,148,sim,0,0.0
+MG,2022,Diabetes,7057,7057,sim,0,0.0
+MG,2022,Hipertensão,8347,8347,sim,0,0.0
+SC,2021,DPOC,1517,1517,sim,0,0.0
+SC,2021,Insuficiência cardíaca,1151,1151,sim,0,0.0
+RO,2021,Hipertensão,419,419,sim,0,0.0
+RO,2021,Diabetes,603,603,sim,0,0.0
+PE,2016,Hipertensão,2452,2452,sim,0,0.0
+PE,2016,Diabetes,4090,4090,sim,0,0.0
+SP,2023,Insuficiência cardíaca,7202,7202,sim,0,0.0
+SP,2023,DPOC,9930,9930,sim,0,0.0
+RS,2022,DPOC,4544,4544,sim,0,0.0
+RS,2022,Insuficiência cardíaca,1813,1813,sim,0,0.0
+GO,2022,Diabetes,1859,1859,sim,0,0.0
+GO,2022,Hipertensão,1815,1815,sim,0,0.0
+RR,2017,Hipertensão,106,106,sim,0,0.0
+RR,2017,Diabetes,159,159,sim,0,0.0
+TO,2020,DPOC,236,236,sim,0,0.0
+TO,2020,Insuficiência cardíaca,132,132,sim,0,0.0
+PB,2021,DPOC,556,556,sim,0,0.0
+PB,2021,Insuficiência cardíaca,592,592,sim,0,0.0
+PE,2020,Hipertensão,3573,3573,sim,0,0.0
+PE,2020,Diabetes,4917,4917,sim,0,0.0
+MG,2023,Hipertensão,7949,7949,sim,0,0.0
+MG,2023,Diabetes,6730,6730,sim,0,0.0
+RJ,2022,Diabetes,6621,6621,sim,0,0.0
+RJ,2022,Hipertensão,7703,7703,sim,0,0.0
+SC,2020,Diabetes,2064,2064,sim,0,0.0
+SC,2020,Hipertensão,1788,1788,sim,0,0.0
+MS,2019,DPOC,626,626,sim,0,0.0
+MS,2019,Insuficiência cardíaca,199,199,sim,0,0.0
+GO,2020,Diabetes,2080,2080,sim,0,0.0
+GO,2020,Hipertensão,1818,1818,sim,0,0.0
+PA,2023,Diabetes,2184,2184,sim,0,0.0
+PA,2023,Hipertensão,1561,1561,sim,0,0.0
+MA,2017,Insuficiência cardíaca,797,797,sim,0,0.0
+MA,2017,DPOC,616,616,sim,0,0.0
+PE,2023,Insuficiência cardíaca,1003,1003,sim,0,0.0
+PE,2023,DPOC,1868,1868,sim,0,0.0
+ES,2015,Diabetes,1085,1085,sim,0,0.0
+ES,2015,Hipertensão,994,994,sim,0,0.0
+RJ,2020,Hipertensão,7563,7563,sim,0,0.0
+RJ,2020,Diabetes,7485,7485,sim,0,0.0
+PR,2022,Insuficiência cardíaca,2020,2020,sim,0,0.0
+PR,2022,DPOC,3884,3884,sim,0,0.0
+RS,2016,Diabetes,4081,4081,sim,0,0.0
+RS,2016,Hipertensão,2717,2717,sim,0,0.0
+DF,2019,Diabetes,572,572,sim,0,0.0
+DF,2019,Hipertensão,386,386,sim,0,0.0
+RR,2018,Hipertensão,93,93,sim,0,0.0
+RR,2018,Diabetes,166,166,sim,0,0.0
+RR,2023,Hipertensão,91,91,sim,0,0.0
+RR,2023,Diabetes,113,113,sim,0,0.0
+TO,2016,Hipertensão,534,534,sim,0,0.0
+TO,2016,Diabetes,508,508,sim,0,0.0
+MG,2019,DPOC,4874,4874,sim,0,0.0
+MG,2019,Insuficiência cardíaca,3871,3871,sim,0,0.0
+SC,2016,Insuficiência cardíaca,1131,1131,sim,0,0.0
+SC,2016,DPOC,1817,1817,sim,0,0.0
+CE,2015,Insuficiência cardíaca,1268,1268,sim,0,0.0
+CE,2015,DPOC,1082,1082,sim,0,0.0
+AL,2022,Diabetes,1543,1543,sim,0,0.0
+AL,2022,Hipertensão,1303,1303,sim,0,0.0
+SE,2022,Hipertensão,723,723,sim,0,0.0
+SE,2022,Diabetes,958,958,sim,0,0.0
+MG,2021,Diabetes,7239,7239,sim,0,0.0
+MG,2021,Hipertensão,8040,8040,sim,0,0.0
+MS,2017,DPOC,728,728,sim,0,0.0
+MS,2017,Insuficiência cardíaca,140,140,sim,0,0.0
+MT,2016,DPOC,652,652,sim,0,0.0
+MT,2016,Insuficiência cardíaca,326,326,sim,0,0.0
+MT,2022,Hipertensão,1081,1081,sim,0,0.0
+MT,2022,Diabetes,1161,1161,sim,0,0.0
+GO,2016,DPOC,1628,1628,sim,0,0.0
+GO,2016,Insuficiência cardíaca,884,884,sim,0,0.0
+PA,2015,Diabetes,2046,2046,sim,0,0.0
+PA,2015,Hipertensão,1154,1154,sim,0,0.0
+AP,2015,Diabetes,139,139,sim,0,0.0
+AP,2015,Hipertensão,62,62,sim,0,0.0
+MA,2020,Diabetes,3123,3123,sim,0,0.0
+MA,2020,Hipertensão,2279,2279,sim,0,0.0
+PI,2019,Hipertensão,1254,1254,sim,0,0.0
+PI,2019,Diabetes,1356,1356,sim,0,0.0
+ES,2017,Diabetes,1076,1076,sim,0,0.0
+ES,2017,Hipertensão,1157,1157,sim,0,0.0
+PR,2019,Hipertensão,3310,3310,sim,0,0.0
+PR,2019,Diabetes,3772,3772,sim,0,0.0
+MS,2016,Insuficiência cardíaca,214,214,sim,0,0.0
+MS,2016,DPOC,658,658,sim,0,0.0
+MS,2021,Hipertensão,812,812,sim,0,0.0
+MS,2021,Diabetes,623,623,sim,0,0.0
+GO,2021,Insuficiência cardíaca,922,922,sim,0,0.0
+GO,2021,DPOC,1379,1379,sim,0,0.0
+AP,2020,Diabetes,219,219,sim,0,0.0
+AP,2020,Hipertensão,139,139,sim,0,0.0
+TO,2018,DPOC,263,263,sim,0,0.0
+TO,2018,Insuficiência cardíaca,110,110,sim,0,0.0
+PB,2019,Diabetes,1768,1768,sim,0,0.0
+PB,2019,Hipertensão,1246,1246,sim,0,0.0
+AL,2015,Hipertensão,1113,1113,sim,0,0.0
+AL,2015,Diabetes,1525,1525,sim,0,0.0
+SE,2020,Diabetes,822,822,sim,0,0.0
+SE,2020,Hipertensão,647,647,sim,0,0.0
+MT,2021,Hipertensão,1031,1031,sim,0,0.0
+MT,2021,Diabetes,1093,1093,sim,0,0.0
+RR,2022,Insuficiência cardíaca,63,63,sim,0,0.0
+RR,2022,DPOC,63,63,sim,0,0.0
+MA,2021,Diabetes,2919,2919,sim,0,0.0
+MA,2021,Hipertensão,1994,1994,sim,0,0.0
+PI,2020,DPOC,333,333,sim,0,0.0
+PI,2020,Insuficiência cardíaca,452,452,sim,0,0.0
+BA,2023,DPOC,2275,2275,sim,0,0.0
+BA,2023,Insuficiência cardíaca,1949,1949,sim,0,0.0
+SP,2020,Hipertensão,12275,12275,sim,0,0.0
+SP,2020,Diabetes,14252,14252,sim,0,0.0
+MA,2022,DPOC,724,724,sim,0,0.0
+MA,2022,Insuficiência cardíaca,936,936,sim,0,0.0
+PI,2021,Insuficiência cardíaca,428,428,sim,0,0.0
+PI,2021,DPOC,319,319,sim,0,0.0
+CE,2020,Diabetes,2556,2556,sim,0,0.0
+CE,2020,Hipertensão,2429,2429,sim,0,0.0
+RN,2019,Diabetes,1399,1399,sim,0,0.0
+RN,2019,Hipertensão,916,916,sim,0,0.0
+SE,2019,DPOC,332,332,sim,0,0.0
+SE,2019,Insuficiência cardíaca,174,174,sim,0,0.0
+RJ,2016,Hipertensão,5878,5878,sim,0,0.0
+RJ,2016,Diabetes,6472,6472,sim,0,0.0
+PI,2017,Hipertensão,1388,1388,sim,0,0.0
+PI,2017,Diabetes,1247,1247,sim,0,0.0
+RN,2020,DPOC,367,367,sim,0,0.0
+RN,2020,Insuficiência cardíaca,362,362,sim,0,0.0
+AL,2019,DPOC,536,536,sim,0,0.0
+AL,2019,Insuficiência cardíaca,376,376,sim,0,0.0
+MG,2015,DPOC,4461,4461,sim,0,0.0
+MG,2015,Insuficiência cardíaca,3432,3432,sim,0,0.0
+SP,2021,DPOC,7553,7553,sim,0,0.0
+SP,2021,Insuficiência cardíaca,8135,8135,sim,0,0.0
+DF,2022,DPOC,421,421,sim,0,0.0
+DF,2022,Insuficiência cardíaca,172,172,sim,0,0.0
+RO,2017,DPOC,329,329,sim,0,0.0
+RO,2017,Insuficiência cardíaca,171,171,sim,0,0.0
+AC,2015,Diabetes,159,159,sim,0,0.0
+AC,2015,Hipertensão,142,142,sim,0,0.0
+AM,2022,Insuficiência cardíaca,383,383,sim,0,0.0
+AM,2022,DPOC,340,340,sim,0,0.0
+PI,2023,Diabetes,1537,1537,sim,0,0.0
+PI,2023,Hipertensão,1364,1364,sim,0,0.0
+PB,2016,Hipertensão,1329,1329,sim,0,0.0
+PB,2016,Diabetes,1841,1841,sim,0,0.0
+PE,2015,DPOC,1583,1583,sim,0,0.0
+PE,2015,Insuficiência cardíaca,894,894,sim,0,0.0
+SE,2018,DPOC,309,309,sim,0,0.0
+SE,2018,Insuficiência cardíaca,158,158,sim,0,0.0
+ES,2023,Hipertensão,1721,1721,sim,0,0.0
+ES,2023,Diabetes,1698,1698,sim,0,0.0
+PI,2015,Insuficiência cardíaca,465,465,sim,0,0.0
+PI,2015,DPOC,333,333,sim,0,0.0
+PI,2022,Insuficiência cardíaca,474,474,sim,0,0.0
+PI,2022,DPOC,439,439,sim,0,0.0
+RN,2021,DPOC,377,377,sim,0,0.0
+RN,2021,Insuficiência cardíaca,347,347,sim,0,0.0
+PE,2019,Hipertensão,2372,2372,sim,0,0.0
+PE,2019,Diabetes,3835,3835,sim,0,0.0
+AL,2017,Insuficiência cardíaca,381,381,sim,0,0.0
+AL,2017,DPOC,561,561,sim,0,0.0
+AL,2023,DPOC,503,503,sim,0,0.0
+AL,2023,Insuficiência cardíaca,529,529,sim,0,0.0
+ES,2019,Diabetes,1240,1240,sim,0,0.0
+ES,2019,Hipertensão,1206,1206,sim,0,0.0
+MS,2023,DPOC,758,758,sim,0,0.0
+MS,2023,Insuficiência cardíaca,390,390,sim,0,0.0
+GO,2023,DPOC,1991,1991,sim,0,0.0
+GO,2023,Insuficiência cardíaca,893,893,sim,0,0.0
+AM,2023,Insuficiência cardíaca,400,400,sim,0,0.0
+AM,2023,DPOC,373,373,sim,0,0.0
+AP,2021,DPOC,61,61,sim,0,0.0
+AP,2021,Insuficiência cardíaca,47,47,sim,0,0.0
+MA,2019,Diabetes,2662,2662,sim,0,0.0
+MA,2019,Hipertensão,1871,1871,sim,0,0.0
+PR,2016,Hipertensão,3072,3072,sim,0,0.0
+PR,2016,Diabetes,3586,3586,sim,0,0.0
+DF,2020,DPOC,357,357,sim,0,0.0
+DF,2020,Insuficiência cardíaca,140,140,sim,0,0.0
+TO,2022,Hipertensão,586,586,sim,0,0.0
+TO,2022,Diabetes,539,539,sim,0,0.0
+RN,2017,Insuficiência cardíaca,340,340,sim,0,0.0
+RN,2017,DPOC,437,437,sim,0,0.0
+SE,2016,Diabetes,846,846,sim,0,0.0
+SE,2016,Hipertensão,681,681,sim,0,0.0
+MG,2017,Hipertensão,6357,6357,sim,0,0.0
+MG,2017,Diabetes,5696,5696,sim,0,0.0
+SP,2017,Insuficiência cardíaca,6755,6755,sim,0,0.0
+SP,2017,DPOC,9300,9300,sim,0,0.0
+SC,2018,DPOC,1836,1836,sim,0,0.0
+SC,2018,Insuficiência cardíaca,967,967,sim,0,0.0
+MT,2023,Diabetes,1251,1251,sim,0,0.0
+MT,2023,Hipertensão,1139,1139,sim,0,0.0
+RR,2019,Insuficiência cardíaca,39,39,sim,0,0.0
+RR,2019,DPOC,68,68,sim,0,0.0
+PA,2017,Hipertensão,1360,1360,sim,0,0.0
+PA,2017,Diabetes,2233,2233,sim,0,0.0
+AP,2016,Diabetes,147,147,sim,0,0.0
+AP,2016,Hipertensão,83,83,sim,0,0.0
+RN,2022,DPOC,527,527,sim,0,0.0
+RN,2022,Insuficiência cardíaca,408,408,sim,0,0.0
+AL,2020,Diabetes,1804,1804,sim,0,0.0
+AL,2020,Hipertensão,1327,1327,sim,0,0.0
+MG,2018,Diabetes,5833,5833,sim,0,0.0
+MG,2018,Hipertensão,6426,6426,sim,0,0.0
+ES,2016,Diabetes,1003,1003,sim,0,0.0
+ES,2016,Hipertensão,1095,1095,sim,0,0.0
+SP,2018,Diabetes,11115,11115,sim,0,0.0
+SP,2018,Hipertensão,9140,9140,sim,0,0.0
+PR,2017,Hipertensão,3186,3186,sim,0,0.0
+PR,2017,Diabetes,3594,3594,sim,0,0.0
+MS,2022,DPOC,775,775,sim,0,0.0
+MS,2022,Insuficiência cardíaca,416,416,sim,0,0.0
+AC,2020,DPOC,177,177,sim,0,0.0
+AC,2020,Insuficiência cardíaca,77,77,sim,0,0.0
+CE,2019,Diabetes,2110,2110,sim,0,0.0
+CE,2019,Hipertensão,1924,1924,sim,0,0.0
+PB,2015,Diabetes,1695,1695,sim,0,0.0
+PB,2015,Hipertensão,1199,1199,sim,0,0.0
+PE,2022,DPOC,1756,1756,sim,0,0.0
+PE,2022,Insuficiência cardíaca,1096,1096,sim,0,0.0
+RJ,2021,Hipertensão,8372,8372,sim,0,0.0
+RJ,2021,Diabetes,7427,7427,sim,0,0.0
+PR,2023,DPOC,3270,3270,sim,0,0.0
+PR,2023,Insuficiência cardíaca,2024,2024,sim,0,0.0
+GO,2018,Diabetes,1814,1814,sim,0,0.0
+GO,2018,Hipertensão,1389,1389,sim,0,0.0
+DF,2023,Diabetes,543,543,sim,0,0.0
+DF,2023,Hipertensão,347,347,sim,0,0.0

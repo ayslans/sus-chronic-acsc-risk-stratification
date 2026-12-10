@@ -1,0 +1,973 @@
+uf,ano,valor,grupo
+RO,2015,356,Diabetes
+AC,2015,159,Diabetes
+AM,2015,827,Diabetes
+RR,2015,123,Diabetes
+PA,2015,2046,Diabetes
+AP,2015,139,Diabetes
+TO,2015,498,Diabetes
+MA,2015,2361,Diabetes
+PI,2015,1338,Diabetes
+CE,2015,2189,Diabetes
+RN,2015,1529,Diabetes
+PB,2015,1695,Diabetes
+PE,2015,3748,Diabetes
+AL,2015,1525,Diabetes
+SE,2015,903,Diabetes
+BA,2015,5106,Diabetes
+MG,2015,5116,Diabetes
+ES,2015,1085,Diabetes
+RJ,2015,6126,Diabetes
+SP,2015,10238,Diabetes
+PR,2015,3355,Diabetes
+SC,2015,1757,Diabetes
+RS,2015,3699,Diabetes
+MS,2015,741,Diabetes
+MT,2015,860,Diabetes
+GO,2015,1696,Diabetes
+DF,2015,426,Diabetes
+RO,2016,418,Diabetes
+AC,2016,155,Diabetes
+AM,2016,842,Diabetes
+RR,2016,141,Diabetes
+PA,2016,1996,Diabetes
+AP,2016,147,Diabetes
+TO,2016,508,Diabetes
+MA,2016,2315,Diabetes
+PI,2016,1282,Diabetes
+CE,2016,2125,Diabetes
+RN,2016,1540,Diabetes
+PB,2016,1841,Diabetes
+PE,2016,4090,Diabetes
+AL,2016,1675,Diabetes
+SE,2016,846,Diabetes
+BA,2016,4877,Diabetes
+MG,2016,5360,Diabetes
+ES,2016,1003,Diabetes
+RJ,2016,6472,Diabetes
+SP,2016,10460,Diabetes
+PR,2016,3586,Diabetes
+SC,2016,1851,Diabetes
+RS,2016,4081,Diabetes
+MS,2016,806,Diabetes
+MT,2016,868,Diabetes
+GO,2016,1637,Diabetes
+DF,2016,476,Diabetes
+RO,2017,446,Diabetes
+AC,2017,177,Diabetes
+AM,2017,929,Diabetes
+RR,2017,159,Diabetes
+PA,2017,2233,Diabetes
+AP,2017,164,Diabetes
+TO,2017,610,Diabetes
+MA,2017,2361,Diabetes
+PI,2017,1247,Diabetes
+CE,2017,2281,Diabetes
+RN,2017,1443,Diabetes
+PB,2017,1763,Diabetes
+PE,2017,4017,Diabetes
+AL,2017,1678,Diabetes
+SE,2017,945,Diabetes
+BA,2017,5412,Diabetes
+MG,2017,5696,Diabetes
+ES,2017,1076,Diabetes
+RJ,2017,6523,Diabetes
+SP,2017,10493,Diabetes
+PR,2017,3594,Diabetes
+SC,2017,1865,Diabetes
+RS,2017,4234,Diabetes
+MS,2017,777,Diabetes
+MT,2017,1064,Diabetes
+GO,2017,1814,Diabetes
+DF,2017,485,Diabetes
+RO,2018,407,Diabetes
+AC,2018,207,Diabetes
+AM,2018,1142,Diabetes
+RR,2018,166,Diabetes
+PA,2018,2264,Diabetes
+AP,2018,182,Diabetes
+TO,2018,548,Diabetes
+MA,2018,2558,Diabetes
+PI,2018,1182,Diabetes
+CE,2018,2005,Diabetes
+RN,2018,1485,Diabetes
+PB,2018,1782,Diabetes
+PE,2018,3646,Diabetes
+AL,2018,1526,Diabetes
+SE,2018,761,Diabetes
+BA,2018,5165,Diabetes
+MG,2018,5833,Diabetes
+ES,2018,1091,Diabetes
+RJ,2018,6911,Diabetes
+SP,2018,11115,Diabetes
+PR,2018,4055,Diabetes
+SC,2018,1867,Diabetes
+RS,2018,5029,Diabetes
+MS,2018,815,Diabetes
+MT,2018,1049,Diabetes
+GO,2018,1814,Diabetes
+DF,2018,508,Diabetes
+RO,2019,468,Diabetes
+AC,2019,168,Diabetes
+AM,2019,1102,Diabetes
+RR,2019,141,Diabetes
+PA,2019,2338,Diabetes
+AP,2019,180,Diabetes
+TO,2019,587,Diabetes
+MA,2019,2662,Diabetes
+PI,2019,1356,Diabetes
+CE,2019,2110,Diabetes
+RN,2019,1399,Diabetes
+PB,2019,1768,Diabetes
+PE,2019,3835,Diabetes
+AL,2019,1599,Diabetes
+SE,2019,802,Diabetes
+BA,2019,5126,Diabetes
+MG,2019,6117,Diabetes
+ES,2019,1240,Diabetes
+RJ,2019,6933,Diabetes
+SP,2019,11614,Diabetes
+PR,2019,3772,Diabetes
+SC,2019,2007,Diabetes
+RS,2019,5214,Diabetes
+MS,2019,721,Diabetes
+MT,2019,968,Diabetes
+GO,2019,1912,Diabetes
+DF,2019,572,Diabetes
+RO,2020,565,Diabetes
+AC,2020,173,Diabetes
+AM,2020,1239,Diabetes
+RR,2020,128,Diabetes
+PA,2020,2773,Diabetes
+AP,2020,219,Diabetes
+TO,2020,608,Diabetes
+MA,2020,3123,Diabetes
+PI,2020,1348,Diabetes
+CE,2020,2556,Diabetes
+RN,2020,1400,Diabetes
+PB,2020,2007,Diabetes
+PE,2020,4917,Diabetes
+AL,2020,1804,Diabetes
+SE,2020,822,Diabetes
+BA,2020,6371,Diabetes
+MG,2020,6562,Diabetes
+ES,2020,1510,Diabetes
+RJ,2020,7485,Diabetes
+SP,2020,14252,Diabetes
+PR,2020,4143,Diabetes
+SC,2020,2064,Diabetes
+RS,2020,5244,Diabetes
+MS,2020,570,Diabetes
+MT,2020,1148,Diabetes
+GO,2020,2080,Diabetes
+DF,2020,601,Diabetes
+RO,2021,603,Diabetes
+AC,2021,191,Diabetes
+AM,2021,1227,Diabetes
+RR,2021,160,Diabetes
+PA,2021,2294,Diabetes
+AP,2021,218,Diabetes
+TO,2021,580,Diabetes
+MA,2021,2919,Diabetes
+PI,2021,1334,Diabetes
+CE,2021,2485,Diabetes
+RN,2021,1362,Diabetes
+PB,2021,2014,Diabetes
+PE,2021,4984,Diabetes
+AL,2021,1588,Diabetes
+SE,2021,847,Diabetes
+BA,2021,6341,Diabetes
+MG,2021,7239,Diabetes
+ES,2021,1883,Diabetes
+RJ,2021,7427,Diabetes
+SP,2021,15204,Diabetes
+PR,2021,4682,Diabetes
+SC,2021,2361,Diabetes
+RS,2021,5885,Diabetes
+MS,2021,623,Diabetes
+MT,2021,1093,Diabetes
+GO,2021,2063,Diabetes
+DF,2021,651,Diabetes
+RO,2022,546,Diabetes
+AC,2022,129,Diabetes
+AM,2022,1140,Diabetes
+RR,2022,135,Diabetes
+PA,2022,2275,Diabetes
+AP,2022,193,Diabetes
+TO,2022,539,Diabetes
+MA,2022,2754,Diabetes
+PI,2022,1631,Diabetes
+CE,2022,2541,Diabetes
+RN,2022,1411,Diabetes
+PB,2022,2066,Diabetes
+PE,2022,4488,Diabetes
+AL,2022,1543,Diabetes
+SE,2022,958,Diabetes
+BA,2022,6570,Diabetes
+MG,2022,7057,Diabetes
+ES,2022,1590,Diabetes
+RJ,2022,6621,Diabetes
+SP,2022,14213,Diabetes
+PR,2022,4466,Diabetes
+SC,2022,2532,Diabetes
+RS,2022,6073,Diabetes
+MS,2022,733,Diabetes
+MT,2022,1161,Diabetes
+GO,2022,1859,Diabetes
+DF,2022,614,Diabetes
+RO,2023,525,Diabetes
+AC,2023,127,Diabetes
+AM,2023,1217,Diabetes
+RR,2023,113,Diabetes
+PA,2023,2184,Diabetes
+AP,2023,179,Diabetes
+TO,2023,520,Diabetes
+MA,2023,2508,Diabetes
+PI,2023,1537,Diabetes
+CE,2023,2125,Diabetes
+RN,2023,1257,Diabetes
+PB,2023,1726,Diabetes
+PE,2023,3609,Diabetes
+AL,2023,1346,Diabetes
+SE,2023,836,Diabetes
+BA,2023,6152,Diabetes
+MG,2023,6730,Diabetes
+ES,2023,1698,Diabetes
+RJ,2023,6491,Diabetes
+SP,2023,13174,Diabetes
+PR,2023,4052,Diabetes
+SC,2023,2515,Diabetes
+RS,2023,5403,Diabetes
+MS,2023,674,Diabetes
+MT,2023,1251,Diabetes
+GO,2023,1885,Diabetes
+DF,2023,543,Diabetes
+RO,2015,141,Insuficiência cardíaca
+AC,2015,93,Insuficiência cardíaca
+AM,2015,227,Insuficiência cardíaca
+RR,2015,32,Insuficiência cardíaca
+PA,2015,715,Insuficiência cardíaca
+AP,2015,44,Insuficiência cardíaca
+TO,2015,133,Insuficiência cardíaca
+MA,2015,675,Insuficiência cardíaca
+PI,2015,465,Insuficiência cardíaca
+CE,2015,1268,Insuficiência cardíaca
+RN,2015,349,Insuficiência cardíaca
+PB,2015,683,Insuficiência cardíaca
+PE,2015,894,Insuficiência cardíaca
+AL,2015,403,Insuficiência cardíaca
+SE,2015,186,Insuficiência cardíaca
+BA,2015,1877,Insuficiência cardíaca
+MG,2015,3432,Insuficiência cardíaca
+ES,2015,174,Insuficiência cardíaca
+RJ,2015,2602,Insuficiência cardíaca
+SP,2015,6507,Insuficiência cardíaca
+PR,2015,2059,Insuficiência cardíaca
+SC,2015,991,Insuficiência cardíaca
+RS,2015,1779,Insuficiência cardíaca
+MS,2015,182,Insuficiência cardíaca
+MT,2015,304,Insuficiência cardíaca
+GO,2015,960,Insuficiência cardíaca
+DF,2015,259,Insuficiência cardíaca
+RO,2016,194,Insuficiência cardíaca
+AC,2016,82,Insuficiência cardíaca
+AM,2016,255,Insuficiência cardíaca
+RR,2016,31,Insuficiência cardíaca
+PA,2016,761,Insuficiência cardíaca
+AP,2016,40,Insuficiência cardíaca
+TO,2016,143,Insuficiência cardíaca
+MA,2016,763,Insuficiência cardíaca
+PI,2016,351,Insuficiência cardíaca
+CE,2016,1182,Insuficiência cardíaca
+RN,2016,465,Insuficiência cardíaca
+PB,2016,721,Insuficiência cardíaca
+PE,2016,975,Insuficiência cardíaca
+AL,2016,434,Insuficiência cardíaca
+SE,2016,161,Insuficiência cardíaca
+BA,2016,1904,Insuficiência cardíaca
+MG,2016,3607,Insuficiência cardíaca
+ES,2016,199,Insuficiência cardíaca
+RJ,2016,2909,Insuficiência cardíaca
+SP,2016,6881,Insuficiência cardíaca
+PR,2016,2121,Insuficiência cardíaca
+SC,2016,1131,Insuficiência cardíaca
+RS,2016,1897,Insuficiência cardíaca
+MS,2016,214,Insuficiência cardíaca
+MT,2016,326,Insuficiência cardíaca
+GO,2016,884,Insuficiência cardíaca
+DF,2016,146,Insuficiência cardíaca
+RO,2017,171,Insuficiência cardíaca
+AC,2017,77,Insuficiência cardíaca
+AM,2017,235,Insuficiência cardíaca
+RR,2017,23,Insuficiência cardíaca
+PA,2017,664,Insuficiência cardíaca
+AP,2017,47,Insuficiência cardíaca
+TO,2017,108,Insuficiência cardíaca
+MA,2017,797,Insuficiência cardíaca
+PI,2017,412,Insuficiência cardíaca
+CE,2017,1170,Insuficiência cardíaca
+RN,2017,340,Insuficiência cardíaca
+PB,2017,656,Insuficiência cardíaca
+PE,2017,840,Insuficiência cardíaca
+AL,2017,381,Insuficiência cardíaca
+SE,2017,153,Insuficiência cardíaca
+BA,2017,1859,Insuficiência cardíaca
+MG,2017,3618,Insuficiência cardíaca
+ES,2017,189,Insuficiência cardíaca
+RJ,2017,2969,Insuficiência cardíaca
+SP,2017,6755,Insuficiência cardíaca
+PR,2017,1874,Insuficiência cardíaca
+SC,2017,916,Insuficiência cardíaca
+RS,2017,1793,Insuficiência cardíaca
+MS,2017,140,Insuficiência cardíaca
+MT,2017,288,Insuficiência cardíaca
+GO,2017,873,Insuficiência cardíaca
+DF,2017,113,Insuficiência cardíaca
+RO,2018,199,Insuficiência cardíaca
+AC,2018,75,Insuficiência cardíaca
+AM,2018,238,Insuficiência cardíaca
+RR,2018,32,Insuficiência cardíaca
+PA,2018,721,Insuficiência cardíaca
+AP,2018,45,Insuficiência cardíaca
+TO,2018,110,Insuficiência cardíaca
+MA,2018,766,Insuficiência cardíaca
+PI,2018,428,Insuficiência cardíaca
+CE,2018,1095,Insuficiência cardíaca
+RN,2018,382,Insuficiência cardíaca
+PB,2018,698,Insuficiência cardíaca
+PE,2018,817,Insuficiência cardíaca
+AL,2018,370,Insuficiência cardíaca
+SE,2018,158,Insuficiência cardíaca
+BA,2018,1914,Insuficiência cardíaca
+MG,2018,3550,Insuficiência cardíaca
+ES,2018,194,Insuficiência cardíaca
+RJ,2018,2827,Insuficiência cardíaca
+SP,2018,6401,Insuficiência cardíaca
+PR,2018,1518,Insuficiência cardíaca
+SC,2018,967,Insuficiência cardíaca
+RS,2018,1623,Insuficiência cardíaca
+MS,2018,127,Insuficiência cardíaca
+MT,2018,317,Insuficiência cardíaca
+GO,2018,809,Insuficiência cardíaca
+DF,2018,101,Insuficiência cardíaca
+RO,2019,221,Insuficiência cardíaca
+AC,2019,77,Insuficiência cardíaca
+AM,2019,257,Insuficiência cardíaca
+RR,2019,39,Insuficiência cardíaca
+PA,2019,759,Insuficiência cardíaca
+AP,2019,72,Insuficiência cardíaca
+TO,2019,131,Insuficiência cardíaca
+MA,2019,789,Insuficiência cardíaca
+PI,2019,425,Insuficiência cardíaca
+CE,2019,1151,Insuficiência cardíaca
+RN,2019,392,Insuficiência cardíaca
+PB,2019,641,Insuficiência cardíaca
+PE,2019,788,Insuficiência cardíaca
+AL,2019,376,Insuficiência cardíaca
+SE,2019,174,Insuficiência cardíaca
+BA,2019,1861,Insuficiência cardíaca
+MG,2019,3871,Insuficiência cardíaca
+ES,2019,186,Insuficiência cardíaca
+RJ,2019,2997,Insuficiência cardíaca
+SP,2019,6193,Insuficiência cardíaca
+PR,2019,1497,Insuficiência cardíaca
+SC,2019,959,Insuficiência cardíaca
+RS,2019,1726,Insuficiência cardíaca
+MS,2019,199,Insuficiência cardíaca
+MT,2019,335,Insuficiência cardíaca
+GO,2019,840,Insuficiência cardíaca
+DF,2019,124,Insuficiência cardíaca
+RO,2020,236,Insuficiência cardíaca
+AC,2020,77,Insuficiência cardíaca
+AM,2020,273,Insuficiência cardíaca
+RR,2020,42,Insuficiência cardíaca
+PA,2020,699,Insuficiência cardíaca
+AP,2020,48,Insuficiência cardíaca
+TO,2020,132,Insuficiência cardíaca
+MA,2020,734,Insuficiência cardíaca
+PI,2020,452,Insuficiência cardíaca
+CE,2020,1193,Insuficiência cardíaca
+RN,2020,362,Insuficiência cardíaca
+PB,2020,568,Insuficiência cardíaca
+PE,2020,831,Insuficiência cardíaca
+AL,2020,372,Insuficiência cardíaca
+SE,2020,187,Insuficiência cardíaca
+BA,2020,1939,Insuficiência cardíaca
+MG,2020,3782,Insuficiência cardíaca
+ES,2020,198,Insuficiência cardíaca
+RJ,2020,2909,Insuficiência cardíaca
+SP,2020,7081,Insuficiência cardíaca
+PR,2020,1596,Insuficiência cardíaca
+SC,2020,910,Insuficiência cardíaca
+RS,2020,1629,Insuficiência cardíaca
+MS,2020,225,Insuficiência cardíaca
+MT,2020,337,Insuficiência cardíaca
+GO,2020,823,Insuficiência cardíaca
+DF,2020,140,Insuficiência cardíaca
+RO,2021,236,Insuficiência cardíaca
+AC,2021,93,Insuficiência cardíaca
+AM,2021,344,Insuficiência cardíaca
+RR,2021,39,Insuficiência cardíaca
+PA,2021,794,Insuficiência cardíaca
+AP,2021,47,Insuficiência cardíaca
+TO,2021,148,Insuficiência cardíaca
+MA,2021,774,Insuficiência cardíaca
+PI,2021,428,Insuficiência cardíaca
+CE,2021,1237,Insuficiência cardíaca
+RN,2021,347,Insuficiência cardíaca
+PB,2021,592,Insuficiência cardíaca
+PE,2021,1068,Insuficiência cardíaca
+AL,2021,439,Insuficiência cardíaca
+SE,2021,172,Insuficiência cardíaca
+BA,2021,1943,Insuficiência cardíaca
+MG,2021,4239,Insuficiência cardíaca
+ES,2021,123,Insuficiência cardíaca
+RJ,2021,3443,Insuficiência cardíaca
+SP,2021,8135,Insuficiência cardíaca
+PR,2021,1905,Insuficiência cardíaca
+SC,2021,1151,Insuficiência cardíaca
+RS,2021,1790,Insuficiência cardíaca
+MS,2021,370,Insuficiência cardíaca
+MT,2021,378,Insuficiência cardíaca
+GO,2021,922,Insuficiência cardíaca
+DF,2021,179,Insuficiência cardíaca
+RO,2022,270,Insuficiência cardíaca
+AC,2022,92,Insuficiência cardíaca
+AM,2022,383,Insuficiência cardíaca
+RR,2022,63,Insuficiência cardíaca
+PA,2022,850,Insuficiência cardíaca
+AP,2022,65,Insuficiência cardíaca
+TO,2022,218,Insuficiência cardíaca
+MA,2022,936,Insuficiência cardíaca
+PI,2022,474,Insuficiência cardíaca
+CE,2022,1414,Insuficiência cardíaca
+RN,2022,408,Insuficiência cardíaca
+PB,2022,724,Insuficiência cardíaca
+PE,2022,1096,Insuficiência cardíaca
+AL,2022,506,Insuficiência cardíaca
+SE,2022,230,Insuficiência cardíaca
+BA,2022,2012,Insuficiência cardíaca
+MG,2022,4570,Insuficiência cardíaca
+ES,2022,292,Insuficiência cardíaca
+RJ,2022,3555,Insuficiência cardíaca
+SP,2022,7939,Insuficiência cardíaca
+PR,2022,2020,Insuficiência cardíaca
+SC,2022,1266,Insuficiência cardíaca
+RS,2022,1813,Insuficiência cardíaca
+MS,2022,416,Insuficiência cardíaca
+MT,2022,298,Insuficiência cardíaca
+GO,2022,1034,Insuficiência cardíaca
+DF,2022,172,Insuficiência cardíaca
+RO,2023,293,Insuficiência cardíaca
+AC,2023,96,Insuficiência cardíaca
+AM,2023,400,Insuficiência cardíaca
+RR,2023,73,Insuficiência cardíaca
+PA,2023,901,Insuficiência cardíaca
+AP,2023,74,Insuficiência cardíaca
+TO,2023,178,Insuficiência cardíaca
+MA,2023,949,Insuficiência cardíaca
+PI,2023,416,Insuficiência cardíaca
+CE,2023,1342,Insuficiência cardíaca
+RN,2023,377,Insuficiência cardíaca
+PB,2023,621,Insuficiência cardíaca
+PE,2023,1003,Insuficiência cardíaca
+AL,2023,529,Insuficiência cardíaca
+SE,2023,216,Insuficiência cardíaca
+BA,2023,1949,Insuficiência cardíaca
+MG,2023,4119,Insuficiência cardíaca
+ES,2023,75,Insuficiência cardíaca
+RJ,2023,3362,Insuficiência cardíaca
+SP,2023,7202,Insuficiência cardíaca
+PR,2023,2024,Insuficiência cardíaca
+SC,2023,1095,Insuficiência cardíaca
+RS,2023,1806,Insuficiência cardíaca
+MS,2023,390,Insuficiência cardíaca
+MT,2023,354,Insuficiência cardíaca
+GO,2023,893,Insuficiência cardíaca
+DF,2023,199,Insuficiência cardíaca
+RO,2015,346,Hipertensão
+AC,2015,142,Hipertensão
+AM,2015,455,Hipertensão
+RR,2015,94,Hipertensão
+PA,2015,1154,Hipertensão
+AP,2015,62,Hipertensão
+TO,2015,441,Hipertensão
+MA,2015,1727,Hipertensão
+PI,2015,1397,Hipertensão
+CE,2015,2355,Hipertensão
+RN,2015,993,Hipertensão
+PB,2015,1199,Hipertensão
+PE,2015,2269,Hipertensão
+AL,2015,1113,Hipertensão
+SE,2015,739,Hipertensão
+BA,2015,3600,Hipertensão
+MG,2015,5114,Hipertensão
+ES,2015,994,Hipertensão
+RJ,2015,5245,Hipertensão
+SP,2015,8268,Hipertensão
+PR,2015,2645,Hipertensão
+SC,2015,1571,Hipertensão
+RS,2015,2237,Hipertensão
+MS,2015,692,Hipertensão
+MT,2015,739,Hipertensão
+GO,2015,1425,Hipertensão
+DF,2015,272,Hipertensão
+RO,2016,373,Hipertensão
+AC,2016,176,Hipertensão
+AM,2016,542,Hipertensão
+RR,2016,81,Hipertensão
+PA,2016,1115,Hipertensão
+AP,2016,83,Hipertensão
+TO,2016,534,Hipertensão
+MA,2016,1683,Hipertensão
+PI,2016,1340,Hipertensão
+CE,2016,1932,Hipertensão
+RN,2016,973,Hipertensão
+PB,2016,1329,Hipertensão
+PE,2016,2452,Hipertensão
+AL,2016,1199,Hipertensão
+SE,2016,681,Hipertensão
+BA,2016,3687,Hipertensão
+MG,2016,5332,Hipertensão
+ES,2016,1095,Hipertensão
+RJ,2016,5878,Hipertensão
+SP,2016,8786,Hipertensão
+PR,2016,3072,Hipertensão
+SC,2016,1657,Hipertensão
+RS,2016,2717,Hipertensão
+MS,2016,677,Hipertensão
+MT,2016,773,Hipertensão
+GO,2016,1160,Hipertensão
+DF,2016,313,Hipertensão
+RO,2017,343,Hipertensão
+AC,2017,167,Hipertensão
+AM,2017,556,Hipertensão
+RR,2017,106,Hipertensão
+PA,2017,1360,Hipertensão
+AP,2017,96,Hipertensão
+TO,2017,596,Hipertensão
+MA,2017,1804,Hipertensão
+PI,2017,1388,Hipertensão
+CE,2017,1975,Hipertensão
+RN,2017,980,Hipertensão
+PB,2017,1220,Hipertensão
+PE,2017,2459,Hipertensão
+AL,2017,1278,Hipertensão
+SE,2017,645,Hipertensão
+BA,2017,4205,Hipertensão
+MG,2017,6357,Hipertensão
+ES,2017,1157,Hipertensão
+RJ,2017,5913,Hipertensão
+SP,2017,8881,Hipertensão
+PR,2017,3186,Hipertensão
+SC,2017,1591,Hipertensão
+RS,2017,2855,Hipertensão
+MS,2017,723,Hipertensão
+MT,2017,786,Hipertensão
+GO,2017,1516,Hipertensão
+DF,2017,412,Hipertensão
+RO,2018,349,Hipertensão
+AC,2018,152,Hipertensão
+AM,2018,576,Hipertensão
+RR,2018,93,Hipertensão
+PA,2018,1385,Hipertensão
+AP,2018,104,Hipertensão
+TO,2018,478,Hipertensão
+MA,2018,1786,Hipertensão
+PI,2018,1317,Hipertensão
+CE,2018,1895,Hipertensão
+RN,2018,911,Hipertensão
+PB,2018,1188,Hipertensão
+PE,2018,2344,Hipertensão
+AL,2018,1071,Hipertensão
+SE,2018,633,Hipertensão
+BA,2018,4231,Hipertensão
+MG,2018,6426,Hipertensão
+ES,2018,1060,Hipertensão
+RJ,2018,6406,Hipertensão
+SP,2018,9140,Hipertensão
+PR,2018,3387,Hipertensão
+SC,2018,1594,Hipertensão
+RS,2018,3221,Hipertensão
+MS,2018,839,Hipertensão
+MT,2018,832,Hipertensão
+GO,2018,1389,Hipertensão
+DF,2018,398,Hipertensão
+RO,2019,353,Hipertensão
+AC,2019,132,Hipertensão
+AM,2019,545,Hipertensão
+RR,2019,78,Hipertensão
+PA,2019,1409,Hipertensão
+AP,2019,96,Hipertensão
+TO,2019,480,Hipertensão
+MA,2019,1871,Hipertensão
+PI,2019,1254,Hipertensão
+CE,2019,1924,Hipertensão
+RN,2019,916,Hipertensão
+PB,2019,1246,Hipertensão
+PE,2019,2372,Hipertensão
+AL,2019,1172,Hipertensão
+SE,2019,569,Hipertensão
+BA,2019,4382,Hipertensão
+MG,2019,6702,Hipertensão
+ES,2019,1206,Hipertensão
+RJ,2019,6483,Hipertensão
+SP,2019,9349,Hipertensão
+PR,2019,3310,Hipertensão
+SC,2019,1579,Hipertensão
+RS,2019,2897,Hipertensão
+MS,2019,787,Hipertensão
+MT,2019,838,Hipertensão
+GO,2019,1460,Hipertensão
+DF,2019,386,Hipertensão
+RO,2020,378,Hipertensão
+AC,2020,136,Hipertensão
+AM,2020,765,Hipertensão
+RR,2020,95,Hipertensão
+PA,2020,1699,Hipertensão
+AP,2020,139,Hipertensão
+TO,2020,562,Hipertensão
+MA,2020,2279,Hipertensão
+PI,2020,1478,Hipertensão
+CE,2020,2429,Hipertensão
+RN,2020,1089,Hipertensão
+PB,2020,1479,Hipertensão
+PE,2020,3573,Hipertensão
+AL,2020,1327,Hipertensão
+SE,2020,647,Hipertensão
+BA,2020,5655,Hipertensão
+MG,2020,7638,Hipertensão
+ES,2020,1416,Hipertensão
+RJ,2020,7563,Hipertensão
+SP,2020,12275,Hipertensão
+PR,2020,3724,Hipertensão
+SC,2020,1788,Hipertensão
+RS,2020,2990,Hipertensão
+MS,2020,803,Hipertensão
+MT,2020,977,Hipertensão
+GO,2020,1818,Hipertensão
+DF,2020,424,Hipertensão
+RO,2021,419,Hipertensão
+AC,2021,138,Hipertensão
+AM,2021,762,Hipertensão
+RR,2021,73,Hipertensão
+PA,2021,1473,Hipertensão
+AP,2021,136,Hipertensão
+TO,2021,541,Hipertensão
+MA,2021,1994,Hipertensão
+PI,2021,1502,Hipertensão
+CE,2021,2549,Hipertensão
+RN,2021,1035,Hipertensão
+PB,2021,1716,Hipertensão
+PE,2021,3827,Hipertensão
+AL,2021,1301,Hipertensão
+SE,2021,758,Hipertensão
+BA,2021,5637,Hipertensão
+MG,2021,8040,Hipertensão
+ES,2021,1406,Hipertensão
+RJ,2021,8372,Hipertensão
+SP,2021,12614,Hipertensão
+PR,2021,4356,Hipertensão
+SC,2021,2169,Hipertensão
+RS,2021,3566,Hipertensão
+MS,2021,812,Hipertensão
+MT,2021,1031,Hipertensão
+GO,2021,1908,Hipertensão
+DF,2021,394,Hipertensão
+RO,2022,446,Hipertensão
+AC,2022,144,Hipertensão
+AM,2022,706,Hipertensão
+RR,2022,80,Hipertensão
+PA,2022,1567,Hipertensão
+AP,2022,124,Hipertensão
+TO,2022,586,Hipertensão
+MA,2022,1960,Hipertensão
+PI,2022,1565,Hipertensão
+CE,2022,2476,Hipertensão
+RN,2022,1027,Hipertensão
+PB,2022,1737,Hipertensão
+PE,2022,3666,Hipertensão
+AL,2022,1303,Hipertensão
+SE,2022,723,Hipertensão
+BA,2022,6083,Hipertensão
+MG,2022,8347,Hipertensão
+ES,2022,1379,Hipertensão
+RJ,2022,7703,Hipertensão
+SP,2022,11144,Hipertensão
+PR,2022,4607,Hipertensão
+SC,2022,2240,Hipertensão
+RS,2022,4073,Hipertensão
+MS,2022,753,Hipertensão
+MT,2022,1081,Hipertensão
+GO,2022,1815,Hipertensão
+DF,2022,356,Hipertensão
+RO,2023,507,Hipertensão
+AC,2023,96,Hipertensão
+AM,2023,820,Hipertensão
+RR,2023,91,Hipertensão
+PA,2023,1561,Hipertensão
+AP,2023,112,Hipertensão
+TO,2023,489,Hipertensão
+MA,2023,1902,Hipertensão
+PI,2023,1364,Hipertensão
+CE,2023,2245,Hipertensão
+RN,2023,964,Hipertensão
+PB,2023,1454,Hipertensão
+PE,2023,2793,Hipertensão
+AL,2023,1341,Hipertensão
+SE,2023,692,Hipertensão
+BA,2023,5726,Hipertensão
+MG,2023,7949,Hipertensão
+ES,2023,1721,Hipertensão
+RJ,2023,7385,Hipertensão
+SP,2023,10330,Hipertensão
+PR,2023,4085,Hipertensão
+SC,2023,2130,Hipertensão
+RS,2023,3632,Hipertensão
+MS,2023,850,Hipertensão
+MT,2023,1139,Hipertensão
+GO,2023,1642,Hipertensão
+DF,2023,347,Hipertensão
+RO,2015,264,DPOC
+AC,2015,151,DPOC
+AM,2015,291,DPOC
+RR,2015,25,DPOC
+PA,2015,852,DPOC
+AP,2015,48,DPOC
+TO,2015,202,DPOC
+MA,2015,559,DPOC
+PI,2015,333,DPOC
+CE,2015,1082,DPOC
+RN,2015,355,DPOC
+PB,2015,673,DPOC
+PE,2015,1583,DPOC
+AL,2015,465,DPOC
+SE,2015,281,DPOC
+BA,2015,1608,DPOC
+MG,2015,4461,DPOC
+ES,2015,643,DPOC
+RJ,2015,2958,DPOC
+SP,2015,9020,DPOC
+PR,2015,3132,DPOC
+SC,2015,1750,DPOC
+RS,2015,3652,DPOC
+MS,2015,554,DPOC
+MT,2015,605,DPOC
+GO,2015,1754,DPOC
+DF,2015,330,DPOC
+RO,2016,292,DPOC
+AC,2016,208,DPOC
+AM,2016,295,DPOC
+RR,2016,31,DPOC
+PA,2016,782,DPOC
+AP,2016,62,DPOC
+TO,2016,215,DPOC
+MA,2016,556,DPOC
+PI,2016,357,DPOC
+CE,2016,1005,DPOC
+RN,2016,372,DPOC
+PB,2016,680,DPOC
+PE,2016,1691,DPOC
+AL,2016,522,DPOC
+SE,2016,278,DPOC
+BA,2016,1578,DPOC
+MG,2016,4578,DPOC
+ES,2016,613,DPOC
+RJ,2016,2910,DPOC
+SP,2016,9283,DPOC
+PR,2016,3262,DPOC
+SC,2016,1817,DPOC
+RS,2016,4011,DPOC
+MS,2016,658,DPOC
+MT,2016,652,DPOC
+GO,2016,1628,DPOC
+DF,2016,307,DPOC
+RO,2017,329,DPOC
+AC,2017,218,DPOC
+AM,2017,322,DPOC
+RR,2017,48,DPOC
+PA,2017,996,DPOC
+AP,2017,85,DPOC
+TO,2017,268,DPOC
+MA,2017,616,DPOC
+PI,2017,342,DPOC
+CE,2017,1316,DPOC
+RN,2017,437,DPOC
+PB,2017,676,DPOC
+PE,2017,1718,DPOC
+AL,2017,561,DPOC
+SE,2017,318,DPOC
+BA,2017,1810,DPOC
+MG,2017,4991,DPOC
+ES,2017,755,DPOC
+RJ,2017,2922,DPOC
+SP,2017,9300,DPOC
+PR,2017,3287,DPOC
+SC,2017,1883,DPOC
+RS,2017,3810,DPOC
+MS,2017,728,DPOC
+MT,2017,752,DPOC
+GO,2017,2014,DPOC
+DF,2017,421,DPOC
+RO,2018,277,DPOC
+AC,2018,215,DPOC
+AM,2018,359,DPOC
+RR,2018,45,DPOC
+PA,2018,936,DPOC
+AP,2018,90,DPOC
+TO,2018,263,DPOC
+MA,2018,662,DPOC
+PI,2018,335,DPOC
+CE,2018,1213,DPOC
+RN,2018,411,DPOC
+PB,2018,621,DPOC
+PE,2018,1602,DPOC
+AL,2018,482,DPOC
+SE,2018,309,DPOC
+BA,2018,1868,DPOC
+MG,2018,4632,DPOC
+ES,2018,653,DPOC
+RJ,2018,2838,DPOC
+SP,2018,9440,DPOC
+PR,2018,3430,DPOC
+SC,2018,1836,DPOC
+RS,2018,4224,DPOC
+MS,2018,797,DPOC
+MT,2018,702,DPOC
+GO,2018,1770,DPOC
+DF,2018,427,DPOC
+RO,2019,335,DPOC
+AC,2019,257,DPOC
+AM,2019,364,DPOC
+RR,2019,68,DPOC
+PA,2019,920,DPOC
+AP,2019,116,DPOC
+TO,2019,272,DPOC
+MA,2019,691,DPOC
+PI,2019,410,DPOC
+CE,2019,1317,DPOC
+RN,2019,429,DPOC
+PB,2019,716,DPOC
+PE,2019,1784,DPOC
+AL,2019,536,DPOC
+SE,2019,332,DPOC
+BA,2019,2100,DPOC
+MG,2019,4874,DPOC
+ES,2019,788,DPOC
+RJ,2019,2927,DPOC
+SP,2019,9612,DPOC
+PR,2019,3264,DPOC
+SC,2019,1810,DPOC
+RS,2019,4350,DPOC
+MS,2019,626,DPOC
+MT,2019,723,DPOC
+GO,2019,1887,DPOC
+DF,2019,414,DPOC
+RO,2020,241,DPOC
+AC,2020,177,DPOC
+AM,2020,293,DPOC
+RR,2020,32,DPOC
+PA,2020,735,DPOC
+AP,2020,67,DPOC
+TO,2020,236,DPOC
+MA,2020,548,DPOC
+PI,2020,333,DPOC
+CE,2020,975,DPOC
+RN,2020,367,DPOC
+PB,2020,569,DPOC
+PE,2020,1573,DPOC
+AL,2020,352,DPOC
+SE,2020,253,DPOC
+BA,2020,1807,DPOC
+MG,2020,4022,DPOC
+ES,2020,615,DPOC
+RJ,2020,2092,DPOC
+SP,2020,7262,DPOC
+PR,2020,2585,DPOC
+SC,2020,1270,DPOC
+RS,2020,3058,DPOC
+MS,2020,587,DPOC
+MT,2020,620,DPOC
+GO,2020,1498,DPOC
+DF,2020,357,DPOC
+RO,2021,256,DPOC
+AC,2021,154,DPOC
+AM,2021,280,DPOC
+RR,2021,29,DPOC
+PA,2021,646,DPOC
+AP,2021,61,DPOC
+TO,2021,202,DPOC
+MA,2021,541,DPOC
+PI,2021,319,DPOC
+CE,2021,896,DPOC
+RN,2021,377,DPOC
+PB,2021,556,DPOC
+PE,2021,1366,DPOC
+AL,2021,391,DPOC
+SE,2021,215,DPOC
+BA,2021,1733,DPOC
+MG,2021,3752,DPOC
+ES,2021,590,DPOC
+RJ,2021,2227,DPOC
+SP,2021,7553,DPOC
+PR,2021,2539,DPOC
+SC,2021,1517,DPOC
+RS,2021,3244,DPOC
+MS,2021,535,DPOC
+MT,2021,536,DPOC
+GO,2021,1379,DPOC
+DF,2021,284,DPOC
+RO,2022,366,DPOC
+AC,2022,212,DPOC
+AM,2022,340,DPOC
+RR,2022,63,DPOC
+PA,2022,1027,DPOC
+AP,2022,76,DPOC
+TO,2022,277,DPOC
+MA,2022,724,DPOC
+PI,2022,439,DPOC
+CE,2022,1291,DPOC
+RN,2022,527,DPOC
+PB,2022,867,DPOC
+PE,2022,1756,DPOC
+AL,2022,536,DPOC
+SE,2022,391,DPOC
+BA,2022,2475,DPOC
+MG,2022,5325,DPOC
+ES,2022,752,DPOC
+RJ,2022,2696,DPOC
+SP,2022,10374,DPOC
+PR,2022,3884,DPOC
+SC,2022,2229,DPOC
+RS,2022,4544,DPOC
+MS,2022,775,DPOC
+MT,2022,738,DPOC
+GO,2022,2058,DPOC
+DF,2022,421,DPOC
+RO,2023,385,DPOC
+AC,2023,195,DPOC
+AM,2023,373,DPOC
+RR,2023,59,DPOC
+PA,2023,980,DPOC
+AP,2023,99,DPOC
+TO,2023,310,DPOC
+MA,2023,775,DPOC
+PI,2023,451,DPOC
+CE,2023,1392,DPOC
+RN,2023,516,DPOC
+PB,2023,758,DPOC
+PE,2023,1868,DPOC
+AL,2023,503,DPOC
+SE,2023,328,DPOC
+BA,2023,2275,DPOC
+MG,2023,5277,DPOC
+ES,2023,949,DPOC
+RJ,2023,2783,DPOC
+SP,2023,9930,DPOC
+PR,2023,3270,DPOC
+SC,2023,2043,DPOC
+RS,2023,3994,DPOC
+MS,2023,758,DPOC
+MT,2023,776,DPOC
+GO,2023,1991,DPOC
+DF,2023,383,DPOC

@@ -1,0 +1,166 @@
+NEED {'spearman_obs_adm_vs_obs_death': 0.12680670308821407, 'spearman_ols_pred_vs_obs_death': 0.10546307321142298, 'spearman_cur_death_vs_obs_death': 0.46330301528637685, 'top25_overlap_ols_pred_vs_obs_death': 0.3036611629576454, 'top25_overlap_obs_adm_vs_obs_death': 0.3108399138549892} {'persistence': np.float64(0.02752707759111095), 'ols': np.float64(0.2712270543804125)}
+STRATA {
+"plan_t": {
+"high": {
+"n_mun": 1857,
+"pop_share_pct": 71.5038880418623,
+"plan_cov_median_pct": 20.38562790321566,
+"adm_ratio_mean": 1.1868880102552088,
+"death_ratio_mean": 1.0508203952576782,
+"r2_pers": 0.65438824176513,
+"r2_ols": 0.6965572161174316,
+"covered_pct_OLS admissions": 24.28032417053005,
+"covered_pct_OLS deaths": 27.158412448082462,
+"covered_pct_Composite": 24.92192831844277
+},
+"low": {
+"n_mun": 1857,
+"pop_share_pct": 13.145090141519084,
+"plan_cov_median_pct": 1.1321748288572933,
+"adm_ratio_mean": 1.269846809276827,
+"death_ratio_mean": 1.0450820093403623,
+"r2_pers": 0.642710979472716,
+"r2_ols": 0.6915320541089124,
+"covered_pct_OLS admissions": 43.89946872475323,
+"covered_pct_OLS deaths": 30.803826552209998,
+"covered_pct_Composite": 39.02319960107962
+},
+"mid": {
+"n_mun": 1856,
+"pop_share_pct": 15.351021816618617,
+"plan_cov_median_pct": 5.574728293040987,
+"adm_ratio_mean": 1.377350649404489,
+"death_ratio_mean": 1.0832562794414333,
+"r2_pers": 0.606400779536701,
+"r2_ols": 0.6604437755263886,
+"covered_pct_OLS admissions": 44.73968922349504,
+"covered_pct_OLS deaths": 42.54758074006435,
+"covered_pct_Composite": 45.926698547248016
+}
+},
+"size": {
+"20k-100k": {
+"n_mun": 1400,
+"pop_share_pct": 26.99313590176978,
+"plan_cov_median_pct": 7.894438082725919,
+"adm_ratio_mean": 1.3213145031967686,
+"death_ratio_mean": 1.1018953435869983,
+"r2_pers": 0.7144785615805768,
+"r2_ols": 0.749610279516826,
+"covered_pct_OLS admissions": 46.6054905003643,
+"covered_pct_OLS deaths": 33.080924272566904,
+"covered_pct_Composite": 42.039155751757335
+},
+"<20k": {
+"n_mun": 3842,
+"pop_share_pct": 15.417813422828074,
+"plan_cov_median_pct": 4.332944116765051,
+"adm_ratio_mean": 1.2951653018570912,
+"death_ratio_mean": 1.0458357398497526,
+"r2_pers": 0.6050839635183277,
+"r2_ols": 0.6597045012697829,
+"covered_pct_OLS admissions": 51.48934302387943,
+"covered_pct_OLS deaths": 54.14292722238102,
+"covered_pct_Composite": 58.07212727796849
+},
+">100k": {
+"n_mun": 328,
+"pop_share_pct": 57.58905067540215,
+"plan_cov_median_pct": 28.831542942432076,
+"adm_ratio_mean": 0.8922377163271393,
+"death_ratio_mean": 1.04225617822352,
+"r2_pers": 0.660058559724331,
+"r2_ols": 0.6516178787166791,
+"covered_pct_OLS admissions": 16.46352155538862,
+"covered_pct_OLS deaths": 22.092334399556936,
+"covered_pct_Composite": 16.841502347823432
+}
+}
+}
+BTNEED {
+"Uniform|0.1": {
+"adm_averted": 4863.8,
+"deaths_in_covered_pct": 9.999999999999998
+},
+"Persistence|0.1": {
+"adm_averted": 12631.546837241312,
+"deaths_in_covered_pct": 13.033887575198518
+},
+"OLS admissions|0.1": {
+"adm_averted": 12546.710771187207,
+"deaths_in_covered_pct": 13.024483712932298
+},
+"OLS deaths|0.1": {
+"adm_averted": 8192.992268273127,
+"deaths_in_covered_pct": 15.962452798102458
+},
+"Composite|0.1": {
+"adm_averted": 10920.595208236946,
+"deaths_in_covered_pct": 15.106113767521903
+},
+"Oracle admissions|0.1": {
+"adm_averted": 13312.258303182949,
+"deaths_in_covered_pct": 13.11266789573158
+},
+"Oracle deaths|0.1": {
+"adm_averted": 7673.807062611807,
+"deaths_in_covered_pct": 18.619681799031586
+},
+"Uniform|0.3": {
+"adm_averted": 14591.4,
+"deaths_in_covered_pct": 30.0
+},
+"Persistence|0.3": {
+"adm_averted": 24897.507992001585,
+"deaths_in_covered_pct": 35.1080889098607
+},
+"OLS admissions|0.3": {
+"adm_averted": 24957.74908945609,
+"deaths_in_covered_pct": 35.21836960819264
+},
+"OLS deaths|0.3": {
+"adm_averted": 18934.45262458772,
+"deaths_in_covered_pct": 41.15458041483998
+},
+"Composite|0.3": {
+"adm_averted": 24036.199218618123,
+"deaths_in_covered_pct": 39.34821098103269
+},
+"Oracle admissions|0.3": {
+"adm_averted": 25855.094758871535,
+"deaths_in_covered_pct": 35.33664134371686
+},
+"Oracle deaths|0.3": {
+"adm_averted": 18371.33363615944,
+"deaths_in_covered_pct": 44.52093714757018
+},
+"Uniform|0.5": {
+"adm_averted": 24319.0,
+"deaths_in_covered_pct": 50.0
+},
+"Persistence|0.5": {
+"adm_averted": 34116.12484954939,
+"deaths_in_covered_pct": 55.869515814579486
+},
+"OLS admissions|0.5": {
+"adm_averted": 34185.88470981135,
+"deaths_in_covered_pct": 55.950355396369396
+},
+"OLS deaths|0.5": {
+"adm_averted": 28631.872792928363,
+"deaths_in_covered_pct": 61.13392713445001
+},
+"Composite|0.5": {
+"adm_averted": 32513.86322520087,
+"deaths_in_covered_pct": 60.598589433140866
+},
+"Oracle admissions|0.5": {
+"adm_averted": 34841.19647287154,
+"deaths_in_covered_pct": 55.81653885221972
+},
+"Oracle deaths|0.5": {
+"adm_averted": 28162.403403369033,
+"deaths_in_covered_pct": 65.14145124431755
+}
+}
+REV45_DONE 4s

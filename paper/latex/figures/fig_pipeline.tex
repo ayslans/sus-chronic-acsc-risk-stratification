@@ -1,0 +1,28 @@
+% Standalone source of Fig. 2 (compiled separately because TikZ conflicts with ieeeaccess.cls).
+\documentclass[border=2pt]{standalone}
+\usepackage{mathptmx}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  node distance=4mm and 5mm,
+  box/.style={draw, rounded corners=2pt, align=center, font=\scriptsize, minimum height=10mm, text width=27mm, fill=white},
+  stage/.style={font=\scriptsize\bfseries, align=center},
+  arr/.style={-{Stealth[length=2mm]}, thick}]
+\node[box] (src) {Public microdata\\SIH-RD, SIM-DO\\IBGE, ANS\\2015--2023};
+\node[box, right=of src] (val) {Aggregation by\\residence $\times$ year\\$\times$ condition $\times$ age\\28 validation checks};
+\node[box, right=of val] (std) {Indirect age\\standardisation (O/E)\\Empirical Bayes\\smoothing};
+\node[box, right=of std] (sp) {Queen contiguity graph\\Global Moran's $I$\\LISA + FDR};
+\node[box, below=9mm of sp] (pred) {Features at $t$ $\to$ O/E at $t{+}1$\\Persistence, OLS, MLP\\Temporal split + LORO};
+\node[box, left=of pred] (eval) {RMSE, MAE, $R^2$\\F1, AUC, calibration\\Bootstrap 95\% CI};
+\node[box, left=of eval] (cen) {2023 backtest\\7 allocation strategies\\coverage $\times$ assumed RR};
+\node[box, left=of cen] (out) {Averted admissions\\efficiency vs. regional\\equity};
+\draw[arr] (src) -- (val); \draw[arr] (val) -- (std); \draw[arr] (std) -- (sp);
+\draw[arr] (sp) -- (pred); \draw[arr] (pred) -- (eval); \draw[arr] (eval) -- (cen); \draw[arr] (cen) -- (out);
+\node[stage, above=1mm of src] {Data};
+\node[stage, above=1mm of std] {1. Measure};
+\node[stage, above=1mm of sp] {2. Locate};
+\node[stage, below=1mm of pred] {3. Predict};
+\node[stage, below=1mm of cen] {4. Value};
+\end{tikzpicture}
+\end{document}

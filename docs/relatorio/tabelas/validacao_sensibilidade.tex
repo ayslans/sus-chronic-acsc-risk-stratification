@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering
+\caption{Análises de sensibilidade: $R^2$ de teste da previsão da razão O/E em $t+1$}\label{tab:sensibilidade}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Cenário & Persistência & MQO & MLP \\ \midrule
+principal & 0,634 & 0,683 & 0,681 \\
+sem pandemia & 0,634 & 0,671 & 0,587 \\
+sem municípios a auditar & 0,574 & 0,647 & 0,636 \\
+corte em 2019 & 0,676 & 0,710 & 0,667 \\
+corte em 2020 & 0,639 & 0,684 & 0,677 \\
+\bottomrule
+\end{tabular}
+\fonte{Elaboração própria (2026), com dados do DATASUS (SIH, SIM).}
+\nota{MLP: média de 3 sementes. Principal: treino com alvos até 2021, teste 2022--2023.}
+\end{table}

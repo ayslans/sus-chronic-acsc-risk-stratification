@@ -1,0 +1,946 @@
+\documentclass{ieeeaccess}
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{icomma}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{url}
+\usepackage{bm}
+\makeatletter
+\AtBeginDocument{\DeclareMathVersion{bold}
+\SetSymbolFont{operators}{bold}{T1}{times}{b}{n}
+\SetSymbolFont{NewLetters}{bold}{T1}{times}{b}{it}
+\SetMathAlphabet{\mathrm}{bold}{T1}{times}{b}{n}
+\SetMathAlphabet{\mathit}{bold}{T1}{times}{b}{it}
+\SetMathAlphabet{\mathbf}{bold}{T1}{times}{b}{n}
+\SetMathAlphabet{\mathtt}{bold}{OT1}{pcr}{b}{n}
+\SetSymbolFont{symbols}{bold}{OMS}{cmsy}{b}{n}
+\renewcommand\boldmath{\@nomath\boldmath\mathversion{bold}}}
+% Rótulos da classe em português (o pacote babel-portuges não está instalado)
+\def\tablename{TABELA}
+\def\figurename{FIGURA}
+\def\refname{REFERÊNCIAS}
+\def\abstracttitle{{\color{accessblue}\abstractheadfont RESUMO}\space}
+\def\indextitle{{\color{accessblue}\indexheadfont PALAVRAS-CHAVE}\space}
+\makeatother
+
+% Espaçamento uniforme das tabelas
+\renewcommand{\arraystretch}{1.08}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{0pt}
+
+% Informações que ainda faltam são marcadas com \insertdata{...}
+\newcommand{\insertdata}[1]{\textbf{[INSERIR DADO: #1]}}
+
+\begin{document}
+\history{Data de publicação xxxx 00, 0000, data da versão atual xxxx 00, 0000.}
+\doi{10.1109/ACCESS.2026.0000000}
+
+\title{Espacialmente Estruturada e Previsível: Estratificação Municipal de Risco das Condições Crônicas Sensíveis à Atenção Primária no Brasil para Direcionar o Cuidado Digital}
+
+\author{\uppercase{\insertdata{nome completo do primeiro autor}}\authorrefmark{1},
+\uppercase{\insertdata{nome completo do segundo autor}}\authorrefmark{2} E
+\uppercase{\insertdata{nome completo do terceiro autor}}\authorrefmark{1}}
+
+\address[1]{\insertdata{departamento, instituição, cidade, estado, país} (e-mail: \insertdata{e-mail})}
+\address[2]{\insertdata{departamento, instituição, cidade, estado, país} (e-mail: \insertdata{e-mail})}
+\tfootnote{\insertdata{declaração de financiamento, por exemplo, ``Este trabalho foi apoiado em parte por ... sob o processo ...''; escreva ``Este trabalho não recebeu financiamento externo'' se for o caso.}}
+
+\markboth
+{\insertdata{Sobrenome} \headeretal: Estratificação Municipal de Risco das Condições Crônicas Sensíveis à Atenção Primária no Brasil}
+{\insertdata{Sobrenome} \headeretal: Estratificação Municipal de Risco das Condições Crônicas Sensíveis à Atenção Primária no Brasil}
+
+\corresp{Autor correspondente: \insertdata{nome} (e-mail: \insertdata{e-mail}).}
+
+\begin{abstract}
+Condições crônicas que uma atenção primária oportuna consegue controlar ainda geram milhões de internações públicas no Brasil, e programas de monitoramento digital não podem ser implantados em todos os lugares ao mesmo tempo. Este estudo investiga se a carga municipal de insuficiência cardíaca, diabetes, hipertensão e doença pulmonar obstrutiva crônica é espacialmente estruturada e previsível com um ano de antecedência, e quantas internações uma implantação priorizada evitaria. Microdados públicos dos 5.570 municípios entre 2015 e 2023 cobriram 4.339.630 internações públicas e 1.750.573 óbitos e reproduziram exatamente os totais oficiais. As internações foram expressas como razões entre observado e esperado, padronizadas por idade e suavizadas por Bayes empírico, e a autocorrelação espacial foi testada com controle da taxa de falsas descobertas. Persistência, mínimos quadrados ordinários e um conjunto de perceptrons multicamadas foram comparados com validação temporal e validação que deixa uma região de fora, e um teste retrospectivo em 2023 comparou sete estratégias de alocação. A carga foi espacialmente agrupada em todos os anos (índice de Moran médio de 0,295, $p$ de permutação de no máximo 0,001), e 82 municípios alto-alto resistiram à correção. Os mínimos quadrados ordinários melhoraram o coeficiente de determinação da persistência em 0,049 (intervalo de confiança de 95\% de 0,033 a 0,067), chegando a 0,683, e o conjunto de redes (0,678) não diferiu deles. Ambos identificaram os municípios do quartil superior com área sob a curva de cerca de 0,93, contra 0,918 da persistência. Com 30\% da população coberta, o ranking por mínimos quadrados evitou 1,71 vez mais internações que a alocação uniforme, mas não mais que o ranking pela taxa bruta atual (diferença de 0,2\%, intervalo de $-0,2$\% a 0,6\%); excluir 166 municípios marcados para auditoria reduziu a razão para 1,65. Nesse contexto, o benefício parece depender da priorização, e não da escolha do modelo.
+\end{abstract}
+
+\begin{keywords}
+Autocorrelação espacial, condições sensíveis à atenção primária, equidade em saúde, aprendizado de máquina, estratificação de risco, telemonitoramento.
+\end{keywords}
+
+\titlepgskip=-21pt
+
+\maketitle
+
+%=====================================================================
+\section{Introdução}
+\label{sec:introduction}
+\PARstart{O}{} Sistema Único de Saúde (SUS) oferece atenção universal, financiada por impostos, a uma população de mais de 200 milhões de pessoas \cite{ibge}, distribuída em 5.570 municípios com marcadas desigualdades regionais e sociais; a saúde é direito constitucional e dever do Estado desde 1988 \cite{padilha2025}. As doenças crônicas não transmissíveis pesam muito sobre esse sistema: entre os estados brasileiros, a desigualdade de renda está associada a maior morbidade por diabetes \cite{gaspar2021}, e idosos com multimorbidade têm mais que o dobro de chance de internação em relação aos que não a têm \cite{shi2021}. Parte dessas condições é classificada como sensível à atenção primária: para elas, uma atenção primária oportuna e efetiva pode reduzir a probabilidade de internação, e por isso suas taxas de internação são usadas como indicador do desempenho da atenção primária desde o trabalho de Billings \emph{et al.} \cite{billings1993}. O Brasil adotou sua própria lista em 2009 \cite{alfradique2009}; entre 2000 e 2022, essas condições responderam por 56,3 milhões de internações, 20,8\% de todas as internações do SUS, com uma taxa em queda que se estabilizou entre 2015 e 2019 \cite{oliveira2026}. Uma revisão sistemática encontrou associação inversa entre acesso à atenção primária e internações evitáveis na maioria dos 51 estudos analisados \cite{rosano2013}.
+
+A escala do problema continua grande. Entre 2015 e 2023, residentes dos municípios brasileiros tiveram 4.339.630 internações no SUS com insuficiência cardíaca (IC), diabetes mellitus (DM), hipertensão ou doença pulmonar obstrutiva crônica (DPOC) como diagnóstico principal, a um custo reembolsado de R\$ 5,34 bilhões, e 1.750.573 óbitos tiveram uma dessas condições como causa básica (Seção~\ref{sec:results}). A Fig.~\ref{fig:burden} mostra que a insuficiência cardíaca domina as internações, que as taxas caíram fortemente nos anos de pandemia de 2020 e 2021 e que as razões de internação padronizadas por idade diferem de forma persistente entre as regiões: o Sul ficou acima da expectativa nacional durante todo o período, e o Sudeste ficou abaixo dela.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_burden.pdf}
+\caption{\textbf{Carga das condições crônicas sensíveis à atenção primária no Brasil, 2015--2023.} (a) Taxa bruta de internação no SUS por condição. (b) Razão de internação observado/esperado (O/E) padronizada por idade, por região; linha tracejada: expectativa nacional. Faixa cinza: anos de pandemia. A insuficiência cardíaca domina as internações, e as diferenças regionais persistem após a padronização por idade.}
+\label{fig:burden}
+\end{figure*}
+
+Intervenções digitais e remotas são uma resposta a essa carga. Para a insuficiência cardíaca, uma metanálise de 92 estudos com 36.549 pacientes verificou que o telemonitoramento domiciliar reduziu a primeira hospitalização por insuficiência cardíaca em 19\% e o total dessas hospitalizações em 15\% \cite{scholte2023}. O ensaio TIM-HF2 relatou menos dias perdidos por internações cardiovasculares não planejadas ou óbito com o manejo remoto de pacientes \cite{koehler2018}, efeito que uma análise pré-especificada encontrou em toda a faixa de fração de ejeção \cite{kerwagen2023}. Esses programas exigem equipe, dispositivos e conectividade, de modo que um sistema de saúde que os adote precisa decidir por onde começar. Essa decisão costuma se basear nas taxas de internação atuais ou em fronteiras administrativas, e as duas abordagens têm fragilidades. As taxas municipais brutas são dominadas pelo ruído amostral nos municípios pequenos e confundidas pela estrutura etária; a alocação uniforme ou per capita ignora a concentração do risco; e um ranking puramente nacional pode concentrar a cobertura em poucas regiões.
+
+Três questões permanecem, portanto, em aberto para o SUS. Primeira: a carga municipal padronizada por idade das condições crônicas sensíveis à atenção primária é espacialmente estruturada, ou se comporta como ruído independente entre municípios vizinhos? Segunda: o risco municipal do ano seguinte pode ser previsto com dados já disponíveis nos sistemas de informação de rotina, e um modelo não linear agrega valor em relação a referências simples? Terceira: quantas internações uma implantação priorizada de uma intervenção digital evitaria em comparação com a cobertura uniforme, e a que custo em equidade regional?
+
+Este artigo responde às três questões com um fluxo de análise nacional, totalmente público e reprodutível. Suas contribuições são as seguintes:
+\begin{enumerate}
+\item Um painel municipal validado para 2015--2023, que reproduz exatamente os totais oficiais do DATASUS e documenta 28 verificações de qualidade dos dados, incluindo a remoção de registros duplicados de longa permanência e a correção de códigos de residência.
+\item Evidência de que a carga padronizada por idade é espacialmente estruturada em todos os anos e dentro de todas as regiões, com aglomerados que resistem à correção da taxa de falsas descobertas e a definições alternativas de vizinhança.
+\item Uma comparação com controle de vazamento entre persistência, mínimos quadrados ordinários (MQO) e um conjunto de perceptrons multicamadas (MLP), com validação temporal e validação que deixa uma região de fora, que indica que a relação entre os indicadores atuais e o risco do ano seguinte é próxima da linear e que o MQO é um modelo de referência competitivo.
+\item Um teste retrospectivo contrafactual que quantifica as internações evitadas por sete estratégias de alocação em comparação com a regra da taxa atual, já usada pelos gestores, com e sem os municípios marcados para auditoria, e que torna explícito o equilíbrio entre eficiência e equidade regional.
+\end{enumerate}
+
+O restante do artigo está organizado da seguinte forma. A Seção~\ref{sec:related} revisa os trabalhos relacionados. A Seção~\ref{sec:methods} descreve os dados, a mensuração, os modelos e o protocolo de validação. A Seção~\ref{sec:results} apresenta os resultados, a Seção~\ref{sec:discussion} os discute e a Seção~\ref{sec:conclusion} conclui.
+
+%=====================================================================
+\section{Revisão da Literatura}
+\label{sec:related}
+
+\subsection{Infraestrutura de Dados para as Condições Sensíveis à Atenção Primária no Brasil}
+O Sistema de Informações Hospitalares do SUS (SIH) registra toda internação reembolsada com recursos públicos, incluindo diagnóstico principal, idade, município de residência, óbito hospitalar, tempo de permanência e valor reembolsado, e o Sistema de Informações sobre Mortalidade (SIM) registra toda declaração de óbito com sua causa básica \cite{datasus}. Ambos são divulgados como microdados públicos pelo DATASUS e resumidos no portal TabNet \cite{tabnet}. A lista brasileira de condições sensíveis à atenção primária agrupa códigos da Classificação Internacional de Doenças, 10.ª revisão (CID-10), em 20 grupos diagnósticos; em 2006, esses grupos representavam 28,3\% das internações do SUS, e a insuficiência cardíaca congestiva estava entre as três mais frequentes \cite{alfradique2009}. Uma série nacional de 2000 a 2022 mostra que essas internações caíram na maioria dos estados e regiões, recuaram em 2020 e 2021 e voltaram a subir em 2022 \cite{oliveira2026}, padrão de pandemia também visível nos presentes dados (Fig.~\ref{fig:burden}). Ferramentas de código aberto automatizam hoje a classificação das internações segundo essa lista \cite{nedel2019} e o download dos arquivos brutos \cite{pysus}, o que reduz o custo de análises nacionais.
+
+\subsection{Limitações das Intervenções Atuais na Atenção Primária}
+O Programa Saúde da Família, depois Estratégia Saúde da Família (ESF), é o principal veículo de expansão da atenção primária no Brasil. Estudos ecológicos em painel associaram sua expansão a quedas mais rápidas das internações por doenças crônicas sensíveis à atenção primária entre 1999 e 2007, com taxas de internação por doenças crônicas 13\% menores nos municípios com alta adesão \cite{macinko2010} e quedas maiores nos estados com maior cobertura \cite{dourado2011}. Associações semelhantes foram relatadas em Belo Horizonte, onde as internações sensíveis caíram 17,9\% entre 2003 e 2006 \cite{mendonca2012}, e para a mortalidade por doenças cardíacas e cerebrovasculares em 1.622 municípios \cite{rasella2014}. As taxas padronizadas de internações sensíveis caíram 45\% entre 2001 e 2016 \cite{pinto2018}.
+
+Estudos mais recentes ampliam e qualificam essa evidência. Em 143 municípios do Pará, na Amazônia brasileira, um aumento de 40\% na cobertura da ESF entre 2008 e 2017 se associou a uma redução de 22\% nas hospitalizações evitáveis \cite{carneiro2021}. Em uma coorte de 1,2 milhão de adultos no Rio de Janeiro, cada consulta adicional na ESF se associou a uma taxa 3\% menor de internações sensíveis à atenção primária \cite{hone2022}. Em 3.500 municípios, as taxas de internações sensíveis caíram cerca de 2\% ao ano para cada dez pontos de aumento em um escore nacional de qualidade da atenção primária, enquanto cada leito adicional por 1.000 habitantes se associou a taxas cerca de 6,4\% maiores \cite{santos2023}. O benefício monetário líquido da ESF foi positivo em média, mas variou com a intensidade da cobertura \cite{ferreira2023}.
+
+A evidência não é uniforme. Uma análise em primeiras diferenças de 5.506 municípios entre 2000 e 2014 verificou que a expansão da ESF não se associou significativamente à redução das internações por nenhuma das 19 condições da lista \cite{dasilva2017}, e uma coorte em Porto Alegre verificou que a maior qualidade da atenção primária não previu menos internações evitáveis, ao contrário de idade, escolaridade e etnia \cite{goncalves2016}. Em 5.411 municípios, dois indicadores de qualidade da atenção primária mostraram associação significativa com apenas quatro de 24 desfechos de hospitalização e mortalidade \cite{mrejen2021}. Intervenções que reduziram internações sensíveis em outros países costumavam combinar um médico de atenção primária com gestão do cuidado e coordenação entre grupos profissionais \cite{duminy2022}. Em conjunto, esses estudos sugerem que as internações por essas condições dependem em parte de determinantes sociais que a cobertura da atenção primária, sozinha, pode não alterar, e que sua redução pode exigir intervenções complementares dirigidas às pessoas e aos lugares com maior risco residual.
+
+O monitoramento remoto é uma dessas intervenções complementares, e sua base de evidência é mais forte para a insuficiência cardíaca. Uma metanálise de Scholte \emph{et al.} reuniu 65 estudos de telemonitoramento domiciliar não invasivo e 27 de invasivo, com 36.549 pacientes: o telemonitoramento reduziu a mortalidade por todas as causas (razão de chances de 0,84), a primeira hospitalização por insuficiência cardíaca (razão de chances de 0,81) e o total dessas hospitalizações (razão de taxas de incidência de 0,85), embora os métodos de telemonitoramento continuassem diversos \cite{scholte2023}. No ensaio TIM-HF2, com 1.538 pacientes no conjunto completo de análise, o manejo remoto reduziu a porcentagem de dias perdidos por internações cardiovasculares não planejadas ou óbito de 6,64\% para 4,88\% e a mortalidade por todas as causas (razão de riscos de 0,70) \cite{koehler2018}; as estimativas pontuais favoreceram a intervenção em todos os subgrupos de fração de ejeção, com razões de taxas de incidência de 0,72 a 0,93 \cite{kerwagen2023}. Esses ensaios indicam que programas remotos podem reduzir internações específicas em populações selecionadas com insuficiência cardíaca, mas não indicam quais municípios de um país deveriam receber primeiro um programa. Os ensaios selecionam pacientes elegíveis; um sistema de saúde precisa antes selecionar lugares, e essa seleção é o problema tratado aqui.
+
+\subsection{Modelos Computacionais Aplicados a Dados de Saúde de Pequenas Áreas}
+Duas tradições metodológicas são relevantes. A primeira é o mapeamento de doenças. Razões brutas em pequenas áreas são instáveis, e os estimadores de Bayes empírico as encolhem em direção a uma média comum na proporção de sua variância \cite{marshall1991}; propostas recentes combinam essa estabilização com interpolação espacial \cite{hsu2023}. Modelos totalmente bayesianos, como o modelo de Besag, York e Mollié e sua reparametrização escalonada, acrescentam efeitos aleatórios espacialmente estruturados \cite{besag1991}, \cite{riebler2016}, \cite{macnab2022}. No Paraná, um modelo bayesiano espaço-temporal das internações por doenças cardiovasculares sensíveis à atenção primária encontrou razões padronizadas de hospitalização acima de dois em quase metade dos municípios pequenos e médios, mas em nenhum grande \cite{bonfim2024}, o que mostra por que a instabilidade das pequenas áreas precisa ser tratada explicitamente. A dependência espacial costuma ser testada com o índice de Moran \cite{moran1950}, \cite{westerholt2023}, suas variantes ajustadas pela população \cite{assuncao1999} e os indicadores locais de associação espacial (LISA) \cite{anselin1995}, implementados em bibliotecas abertas como a PySAL \cite{rey2022}. Na perspectiva do processamento de sinais em grafos, um indicador municipal é um sinal nos vértices de um grafo de adjacência, e sua suavidade em relação a esse grafo é uma forma quadrática do operador do grafo \cite{shuman2013}, \cite{ortega2018}, \cite{leus2023}; o índice de Moran é uma dessas formas quadráticas normalizadas. Essa perspectiva aproxima o mapeamento de doenças das ferramentas de processamento de sinais para filtragem, amostragem e previsão em domínios irregulares, e deixa explícito que a defasagem espacial (a média dos vizinhos) é um filtro de grafo aplicado ao sinal municipal. O presente estudo usa o filtro mais simples desse tipo como preditor e deixa modelos de grafo mais ricos para trabalhos futuros.
+
+A segunda tradição é a modelagem preditiva de dados tabulares. Em conjuntos tabulares de tamanho médio, conjuntos de árvores costumam superar redes profundas \cite{grinsztajn2022}, enquanto MLPs simples e cuidadosamente regularizados podem ser competitivos \cite{kadra2021}. Conjuntos de redes inicializadas de forma independente reduzem a variância e melhoram a calibração \cite{lakshminarayanan2017}. As diretrizes de relato de modelos de predição em saúde, agora harmonizadas para regressão e aprendizado de máquina na TRIPOD+AI, exigem a descrição transparente de preditores, desfecho, validação e medidas de desempenho \cite{collins2024}.
+
+\subsection{Lacunas Metodológicas na Literatura}
+Os estudos acima deixam quatro lacunas. Primeira: a literatura brasileira sobre condições sensíveis à atenção primária é sobretudo explicativa; ela estima associações entre cobertura e taxas de internação, mas não avalia se o risco municipal futuro pode ser previsto fora da amostra. Segunda: mapas de aglomerados locais dessas internações costumam ser apresentados sem correção para testes múltiplos, embora se saiba que mapas LISA sem correção produzem falsos aglomerados \cite{castro2006}. Terceira: estudos de aprendizado de máquina em saúde frequentemente usam validação cruzada aleatória em dados de painel ou espaciais, o que vaza informação no tempo e no espaço e superestima o desempenho \cite{roberts2017}; o desenho de validação adequado depende de como os dados de treino se distribuem em relação ao domínio da previsão \cite{linnenbrink2026}. Quarta: algoritmos de priorização podem reproduzir iniquidades quando a variável-alvo reflete acesso ao cuidado, e não necessidade. Obermeyer \emph{et al.} mostraram que um algoritmo comercial amplamente usado, que previa custos de saúde em vez de doença, atribuía o mesmo escore de risco a pacientes negros consideravelmente mais doentes que pacientes brancos; corrigir essa disparidade elevaria a parcela de pacientes negros selecionados para cuidado adicional de 17,7\% para 46,5\% \cite{obermeyer2019}. Princípios orientadores para algoritmos em saúde pedem agora que a equidade seja considerada em todo o ciclo de vida do algoritmo, da formulação do problema ao monitoramento \cite{chin2023}. As taxas de internação pública são um indicador indireto comparável, pois dependem do uso de planos de saúde privados e da oferta de leitos públicos, além da doença. Estudos que ordenam áreas por essas taxas raramente relatam como o ranking distribui a cobertura entre as regiões.
+
+\subsection{Lacuna de Pesquisa e Solução Proposta}
+Até onde sabemos, nenhum estudo combinou um painel nacional validado de condições crônicas sensíveis à atenção primária, inferência espacial com controle de testes múltiplos, previsão fora da amostra com validação temporal e espacial e uma avaliação explícita de estratégias de alocação com suas consequências para a equidade regional. Este artigo trata dessa combinação. Seu escopo é a priorização de municípios para um programa genérico de monitoramento digital ou remoto. Ele não estima o efeito causal de nenhuma intervenção: os tamanhos de efeito dos cenários de alocação são suposições informadas pelos ensaios e metanálises citados acima, e os resultados quantificam o valor do direcionamento sob essas suposições.
+
+%=====================================================================
+\section{Metodologia}
+\label{sec:methods}
+O estudo segue a cadeia de hipóteses da Fig.~\ref{fig:pipeline}. Cada etapa só faz sentido se a anterior se sustentar: a carga precisa ser relevante e heterogênea (medir), espacialmente não aleatória (localizar), previsível com dados disponíveis no momento da decisão (prever), e só então se avalia o valor da priorização (valorar). O componente de predição é relatado segundo a declaração TRIPOD+AI \cite{collins2024}.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_pipeline.pdf}
+\caption{\textbf{Fluxo metodológico.} Os microdados públicos são validados, padronizados por idade e suavizados, analisados quanto à estrutura espacial, usados para prever o risco do ano seguinte com validação temporal e com validação que deixa uma região de fora (LORO) e usados para comparar estratégias de alocação em um teste retrospectivo de 2023.}
+\label{fig:pipeline}
+\end{figure*}
+
+A Tabela~\ref{tab:notation} lista a notação principal.
+
+\begin{table}[!t]
+\caption{\textbf{Notação Principal}}
+\label{tab:notation}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lp{62mm}@{}}
+\toprule
+Símbolo & Significado \\
+\midrule
+$m$, $t$, $a$ & Município, ano e faixa etária \\
+$O_{m,t}$, $E_{m,t}$ & Internações observadas e esperadas pela idade \\
+$R_{m,t}$ & Razão bruta observado/esperado, $O_{m,t}/E_{m,t}$ \\
+$\hat{\theta}_{m,t}$ & Razão suavizada por Bayes empírico (alvo da regressão em $t{+}1$) \\
+$P_{m,t}$, $s_{m,a}$ & População e participação da faixa $a$ no Censo de 2022 \\
+$r_{a,t}$ & Taxa nacional de internação na faixa $a$ e no ano $t$ \\
+$\mathbf{W}$ & Matriz de adjacência Queen padronizada por linha \\
+$I$, $I_m$ & Estatísticas de Moran global e local \\
+$c$, $\rho$ & Fração da população coberta e risco relativo suposto \\
+$f_m(c)$ & Fração coberta do município $m$ \\
+$A(c,\rho)$ & Internações evitadas por uma estratégia de alocação \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Descrição dos Dados}
+A unidade de análise é o município-ano. O estudo abrange as 27 unidades federativas, os 5.570 municípios e os anos de 2015 a 2023. A Tabela~\ref{tab:sources} lista as fontes.
+
+\begin{table}[!t]
+\caption{\textbf{Fontes de Dados}}
+\label{tab:sources}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{22mm}p{57mm}@{}}
+\toprule
+Fonte & Conteúdo utilizado \\
+\midrule
+SIH-RD \cite{datasus} & Internações no SUS: diagnóstico principal, idade, município de residência, óbito hospitalar, valor reembolsado, tempo de permanência \\
+SIM-DO \cite{datasus} & Óbitos: causa básica, idade, município de residência \\
+IBGE SIDRA \cite{ibge} & População municipal (estimativas e Censo de 2022; 2023 interpolado) e estrutura etária do Censo de 2022 \\
+Malhas do IBGE \cite{ibge} & Polígonos municipais, nomes, unidade federativa e região \\
+ANS PDA-047 \cite{ans} & Beneficiários de planos de saúde privados por município (retrato atual) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Condições}
+Quatro condições crônicas, não mentais, da lista brasileira foram selecionadas por serem a população-alvo dos programas de monitoramento remoto discutidos na Seção~\ref{sec:introduction}: diabetes (CID-10 E10--E14), insuficiência cardíaca (I50), hipertensão (I10--I13, I15) e DPOC (J44). Uma internação foi contada quando seu diagnóstico principal pertencia a esses códigos, e um óbito, quando sua causa básica pertencia.
+
+\subsubsection{Desfecho}
+O alvo da regressão é a razão de internação observado/esperado, padronizada por idade e suavizada por Bayes empírico, do município $m$ no ano $t{+}1$ (Seção~\ref{sec:std}). O alvo da classificação é um indicador binário de que essa razão está no quartil superior da distribuição nacional do ano $t{+}1$, o que define os municípios de alto risco. Por construção, 25\% dos municípios-ano são positivos; no conjunto de teste, 2.786 de 11.140 (25,0\%) foram positivos, de modo que não houve necessidade de rebalancear as classes.
+
+\subsubsection{Preditores}
+Foram usados dezessete preditores, todos medidos no ano $t$ ou antes: (1) razão de internação suavizada em $t$; (2) razão de internação suavizada em $t{-}1$; (3) defasagem espacial da razão de internação (média dos vizinhos); (4) razão de óbitos suavizada; (5) taxa bruta de internação (por 10.000 habitantes); (6) letalidade hospitalar (proporção); (7) valor médio reembolsado por internação (R\$); (8) tempo médio de permanência (dias); (9) proporção da população com 60 anos ou mais (\%); (10) cobertura de planos de saúde privados (proporção); (11) a (14) participação do diabetes, da hipertensão, da insuficiência cardíaca e da DPOC nas internações; (15) logaritmo da população; (16) tendência temporal linear; e (17) um indicador de que o ano-alvo é ano de pandemia (2020 ou 2021). Indicadores de região foram deliberadamente excluídos para que os modelos pudessem ser avaliados em regiões ausentes do treino.
+
+\subsection{Pré-processamento dos Dados}
+\subsubsection{Limpeza dos dados}
+Os arquivos brutos foram agregados com o DuckDB \cite{raasveldt2019} por município de residência, ano, condição e faixa etária. Todas as colunas do DATASUS foram lidas como texto para preservar os zeros à esquerda dos códigos de município e de CID. Cinco decisões foram tomadas:
+\begin{itemize}
+\item \emph{Ano}: o período de faturamento da autorização de internação hospitalar (AIH) no SIH, o que evita perder internações de dezembro processadas no ano seguinte, e o ano do óbito no SIM.
+\item \emph{Residência}: todos os arquivos de todas as unidades federativas foram lidos em conjunto, de modo que cada evento foi contado no município de residência mesmo quando ocorreu em outra unidade.
+\item \emph{Duplicatas}: os registros de AIH de longa permanência (tipo de identificação 5) repetem a mesma internação a cada período de faturamento; 14.535 de 4.356.940 registros correspondentes foram removidos.
+\item \emph{Distrito Federal}: entre 2015 e 2017, o SIH registrou a residência no Distrito Federal por região administrativa; esses códigos foram mapeados para Brasília, o que recuperou 393 mil registros de internação que, de outro modo, ficariam sem município.
+\item \emph{Idade}: os códigos de idade do SIH e do SIM foram convertidos em anos; crianças com menos de um ano receberam idade zero.
+\end{itemize}
+
+\subsubsection{Codificação}
+Todos os preditores são numéricos. A informação categórica (condição e faixa etária) entra pela padronização e pelas participações das condições; não foi necessária codificação \emph{one-hot}.
+
+\subsubsection{Escalonamento}
+Os preditores foram padronizados para média zero e variância unitária com um padronizador ajustado apenas na partição de treino e depois aplicado, sem alteração, às partições de validação e de teste, de modo que nenhuma estatística dos anos de teste influenciou o treino.
+
+\subsection{Padronização por Idade e Suavização}
+\label{sec:std}
+Seja $O_{m,t}$ o número observado de internações de residentes do município $m$ no ano $t$ com idade conhecida. O número esperado sob as taxas nacionais por idade é
+\begin{equation}
+E_{m,t}=\sum_{a\in\mathcal{A}} r_{a,t}\, P_{m,t}\, s_{m,a},\qquad r_{a,t}=\frac{\sum_{m} O_{m,t,a}}{\sum_{m} P_{m,t}\, s_{m,a}},
+\label{eq:expected}
+\end{equation}
+em que $\mathcal{A}$ é o conjunto de faixas etárias (0 a 39, 40 a 49, 50 a 59, 60 a 69, 70 a 79 e 80 anos ou mais), $r_{a,t}$ é a taxa nacional de internação na faixa $a$ e no ano $t$, $P_{m,t}$ é a população de $m$ no ano $t$, $s_{m,a}$ é a participação da faixa $a$ na população de $m$ no Censo de 2022 e $O_{m,t,a}$ é a contagem observada na faixa $a$. A razão indiretamente padronizada é $R_{m,t}=O_{m,t}/E_{m,t}$; valores acima de um indicam mais internações que o esperado pela estrutura etária. Os óbitos foram tratados da mesma forma.
+
+Cerca de 1.200 municípios têm menos de 5.000 habitantes, de modo que $R_{m,t}$ é ruidosa. Seguindo Marshall \cite{marshall1991}, as razões de cada ano foram encolhidas com o estimador global de Bayes empírico
+\begin{equation}
+\hat{\theta}_{m,t}=\bar{\theta}_t+\frac{s_t^2}{s_t^2+\bar{\theta}_t/E_{m,t}}\left(R_{m,t}-\bar{\theta}_t\right),
+\label{eq:eb}
+\end{equation}
+em que $\bar{\theta}_t=\sum_m O_{m,t}/\sum_m E_{m,t}$ é a razão média nacional, $s_t^2$ é a estimativa pelo método dos momentos da variância entre municípios das razões verdadeiras e $\bar{\theta}_t/E_{m,t}$ é a variância amostral de Poisson de $R_{m,t}$. Os municípios grandes mantêm quase a razão original, e os pequenos são puxados em direção à média.
+
+\subsection{Estrutura Espacial}
+Os municípios foram ligados por contiguidade Queen nas malhas do IBGE; municípios sem vizinhos contíguos foram ligados ao vizinho mais próximo ($k=1$). Seja $\mathbf{W}$ a matriz de adjacência padronizada por linha e $\mathbf{z}$ o vetor das razões suavizadas centradas. O índice de Moran é
+\begin{equation}
+I=\frac{n}{S_0}\,\frac{\mathbf{z}^{\top}\mathbf{W}\mathbf{z}}{\mathbf{z}^{\top}\mathbf{z}},
+\label{eq:moran}
+\end{equation}
+em que $n$ é o número de municípios e $S_0$ é a soma dos pesos ($S_0=n$ após a padronização por linha). A equação \eqref{eq:moran} é uma forma quadrática normalizada de um sinal em grafo \cite{shuman2013}: ela é positiva quando municípios vizinhos têm desvios semelhantes em relação à média. A significância foi avaliada com 999 permutações aleatórias de $\mathbf{z}$. O índice foi calculado para cada ano, para a média do período e dentro de cada região.
+
+Os aglomerados locais foram identificados com a estatística de Moran local $I_m=z_m\sum_{j}w_{mj}z_j$ \cite{anselin1995} na razão do período, com 999 permutações condicionais. Os municípios foram classificados como alto-alto, baixo-baixo, alto-baixo ou baixo-alto quando o pseudo valor $p$ era menor que 0,05. Como são feitos 5.570 testes dependentes, aplicou-se também o procedimento de Benjamini e Hochberg para a taxa de falsas descobertas (FDR) \cite{benjamini1995}, recomendado para o LISA \cite{castro2006}. A robustez à definição de vizinhança foi avaliada com contiguidade Rook e com os $k$ vizinhos mais próximos, com $k=5$ e $k=8$.
+
+\subsection{Seleção dos Modelos}
+Os modelos são apresentados em ordem crescente de complexidade.
+
+\subsubsection{Persistência}
+A referência de persistência prevê $\hat{y}_{m,t+1}=\hat{\theta}_{m,t}$. É a regra que um gestor aplicaria ao ordenar os municípios pela razão atual, e qualquer modelo útil precisa superá-la.
+
+\subsubsection{Mínimos quadrados ordinários}
+O MQO regride o alvo sobre os 17 preditores padronizados, com intercepto, resolvido em forma fechada no NumPy. É interpretável, não tem hiperparâmetros e é uma referência forte quando a relação é próxima da linear. Para a classificação do quartil superior, sua contraparte é uma regressão logística com os mesmos preditores padronizados, ajustada por mínimos quadrados iterativamente reponderados com uma penalização ridge desprezível ($10^{-4}$); seu limiar foi escolhido com a mesma regra do F1 usada na MLP, em uma separação estratificada de 20\% do conjunto de treino.
+
+\subsubsection{Conjunto de perceptrons multicamadas}
+A MLP foi implementada do zero em NumPy (entrada, 32 unidades, 16 unidades e uma saída). As camadas ocultas usam a unidade linear exponencial (ELU) \cite{clevert2016} com inicialização de He \cite{he2015}; a camada de saída usa inicialização de Xavier \cite{glorot2010}, com ativação identidade e perda de erro quadrático médio na regressão, ou ativação sigmoide com entropia cruzada binária na classificação. O treino usou gradiente descendente em minilotes. Como redes isoladas treinadas em dados tabulares são sensíveis à inicialização, o preditor final é a média de cinco redes treinadas com sementes diferentes \cite{lakshminarayanan2017}.
+
+Conjuntos de árvores e arquiteturas tabulares profundas não foram incluídos. O objetivo não era encontrar o aprendiz mais preciso, e sim testar se um aprendiz não linear agrega valor às referências linear e de persistência; se um conjunto moderado de MLPs não supera o MQO, a relação é próxima da linear, e modelos mais pesados teriam menor probabilidade de mudar a decisão de alocação, que depende das posições no ranking e não dos valores exatos (Seção~\ref{sec:discussion}). Essa expectativa não foi testada e consta como limitação.
+
+\subsection{Protocolo de Treino e Validação}
+\subsubsection{Estratégia de validação}
+Cada linha associa os preditores do ano $t$ ao alvo em $t{+}1$. Como os preditores incluem a razão em $t{-}1$, o primeiro ano-alvo utilizável é 2017. As linhas com anos-alvo de 2017 a 2021 formam o conjunto de treino (27.850 municípios-ano), e as linhas com anos-alvo 2022 e 2023 formam o conjunto de teste (11.140 municípios-ano). Não se usou validação cruzada aleatória em $k$ partes, pois ela misturaria anos e municípios vizinhos entre as partes e vazaria informação \cite{roberts2017}. Dois protocolos adicionais foram aplicados: um protocolo que deixa uma região de fora (LORO), no qual os modelos foram treinados em quatro regiões e testados na quinta nos anos de teste, e uma análise de sensibilidade com anos de corte alternativos (2019, 2020 e 2021), sem os anos de pandemia e sem os municípios marcados para auditoria.
+
+\subsubsection{Prevenção de vazamento de dados}
+A ordem das operações foi: (i) construir o painel e os preditores apenas com dados do ano $t$; (ii) separar por ano-alvo; (iii) ajustar o padronizador na partição de treino; (iv) reservar 20\% aleatórios da partição de treino para a parada antecipada; (v) treinar; e (vi) avaliar uma única vez na partição de teste. A defasagem espacial do ano $t$ usa apenas razões do ano $t$. Como controle negativo, os modelos foram reajustados com o alvo permutado aleatoriamente; um fluxo sem vazamento deve então produzir $R^2\approx 0$.
+
+\subsubsection{Relato}
+A Tabela~\ref{tab:tripod} relaciona os principais itens da TRIPOD+AI \cite{collins2024} às seções deste artigo.
+
+\begin{table}[!t]
+\caption{\textbf{Correspondência com os Principais Itens de Relato da TRIPOD+AI}}
+\label{tab:tripod}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{30mm}p{50mm}@{}}
+\toprule
+Item da TRIPOD+AI & Onde é relatado \\
+\midrule
+Fonte dos dados & Seção~\ref{sec:methods}-A, Tabela~\ref{tab:sources} \\
+Participantes (unidades) & 5.570 municípios, 2015--2023 \\
+Desfecho & Razão suavizada em $t{+}1$; indicador de quartil superior \\
+Preditores & 17 preditores medidos em $t$ ou antes \\
+Tamanho da amostra & 27.850 municípios-ano de treino e 11.140 de teste \\
+Dados faltantes & Linhas sem a razão de $t{-}1$ ou sem o alvo de $t{+}1$ excluídas; primeiro ano-alvo 2017 \\
+Desenvolvimento do modelo & Seções~\ref{sec:methods}-E e \ref{sec:methods}-F, Tabela~\ref{tab:hyper} \\
+Validação & Separação temporal, LORO, sensibilidade ao ano de corte \\
+Medidas de desempenho & RMSE, MAE, $R^2$, desvio de Poisson, F1, AUC, escore de Brier, calibração \\
+Limitações & Seção~\ref{sec:discussion}-D \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Hiperparâmetros}
+Não houve busca de hiperparâmetros: a arquitetura e os parâmetros do otimizador foram fixados \emph{a priori} (Tabela~\ref{tab:hyper}) para evitar ajuste nos anos de teste. A única escolha guiada pelos dados foi o limiar de classificação, escolhido para maximizar o F1 na separação de validação de cada semente e depois promediado entre as sementes.
+
+\begin{table}[!t]
+\caption{\textbf{Configuração dos Modelos (Fixada a Priori, Sem Busca nos Dados de Teste)}}
+\label{tab:hyper}
+\centering
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}llp{33mm}@{}}
+\toprule
+Modelo & Parâmetro & Valor e justificativa \\
+\midrule
+Persistência & -- & Sem parâmetros \\
+MQO & Solução & Forma fechada; sem regularização, com 17 preditores e 27.850 linhas \\
+\midrule
+\multirow{8}{*}{MLP} & Arquitetura & 32 e 16 unidades ELU; capacidade moderada para 17 entradas \\
+ & Inicialização & He (ocultas), Xavier (saída) \\
+ & Otimizador & Gradiente descendente em minilotes, taxa de aprendizado 0,05, lote 128 \\
+ & Épocas & No máximo 1.000 \\
+ & Parada antecipada & Verificada a cada 10 épocas, paciência 10, melhores pesos restaurados \\
+ & Validação & 20\% aleatórios da partição de treino \\
+ & Conjunto & Média de 5 sementes (1 a 5) para reduzir a variância \\
+ & Limiar & Maximiza o F1 na validação; média 0,39 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Métricas de Avaliação de Desempenho}
+Na regressão, foram calculados a raiz do erro quadrático médio (RMSE), o erro absoluto médio (MAE) e o coeficiente de determinação:
+\begin{equation}
+R^2=1-\frac{\sum_i (y_i-\hat{y}_i)^2}{\sum_i (y_i-\bar{y})^2},
+\label{eq:r2}
+\end{equation}
+em que $y_i$ é o alvo observado, $\hat{y}_i$ a previsão e $\bar{y}$ a média dos alvos observados. Como os municípios grandes pesam mais na carga, relatou-se também um $R^2$ ponderado pela população, no qual cada termo quadrático é multiplicado pela população municipal. As métricas na escala da razão dão o mesmo peso a municípios pequenos e grandes e não mostram se as internações previstas correspondem às contagens observadas. Por isso, as previsões também foram avaliadas na escala das contagens: a contagem prevista é $\hat{\mu}_i=\hat{y}_i E_i$, em que $E_i$ é o número de internações esperado pela idade no ano-alvo, e o desvio de Poisson $D=2\sum_i[O_i\ln(O_i/\hat{\mu}_i)-(O_i-\hat{\mu}_i)]$ foi comparado com o de um modelo nulo que usa a razão nacional do treino, $D_0$, por meio do desvio explicado $D^2=1-D/D_0$. Esses resultados foram estratificados por porte municipal.
+
+Na classificação, a acurácia isolada é insuficiente, pois um em cada quatro municípios é positivo: um modelo que prevê ``baixo risco'' para todos os municípios chega a 75\% de acurácia e é inútil para o direcionamento. Com verdadeiros positivos (VP), falsos positivos (FP), verdadeiros negativos (VN) e falsos negativos (FN),
+\begin{align}
+\mathrm{Precisão}&=\frac{VP}{VP+FP},\qquad \mathrm{Sensibilidade}=\frac{VP}{VP+FN},\label{eq:clf}\\
+\mathrm{F1}&=\frac{2\,\mathrm{Precisão}\cdot\mathrm{Sensibilidade}}{\mathrm{Precisão}+\mathrm{Sensibilidade}},\label{eq:f1}
+\end{align}
+e a especificidade é $VN/(VN+FP)$. A área sob a curva característica de operação do receptor (AUC) foi calculada com a estatística de Mann e Whitney \cite{hanley1982}, \cite{kohn2023}. A calibração foi avaliada com o escore de Brier, $\frac{1}{N}\sum_i (p_i-y_i)^2$, em que $p_i$ é a probabilidade prevista, e com as frequências observadas e previstas por decil. Como os limiares dos modelos produzem números diferentes de previsões positivas, os classificadores também foram comparados em um ponto de operação pareado, marcando os 25\% superiores de cada escore em cada ano-alvo (2.786 positivos, como na persistência). Os intervalos de confiança de 95\% foram obtidos com o \emph{bootstrap} não paramétrico de percentis \cite{efron1993}, reamostrando municípios com reposição 1.000 vezes, de modo que os dois anos de teste de um município permanecem juntos; a persistência é a referência de todas as diferenças relatadas, pois ordenar pela taxa atual é a regra que um gestor aplicaria de outro modo. Como municípios vizinhos são correlacionados, os principais intervalos foram recalculados com um \emph{bootstrap} espacial em blocos, que reamostra blocos inteiros em vez de municípios: as 27 unidades federativas e 150 aglomerados contíguos obtidos por $k$-médias nos centroides municipais (mediana de 35 municípios por aglomerado). Para os coeficientes, o MQO foi reajustado em cada reamostragem do conjunto de treino; para as diferenças no teste, os modelos ajustados foram mantidos fixos.
+
+\subsection{Cenários de Alocação}
+O valor da predição foi avaliado com um teste retrospectivo contrafactual em 2023. Um programa hipotético cobre uma fração $c\in\{0{,}1;\ 0{,}3;\ 0{,}5\}$ da população nacional e reduz as internações das pessoas cobertas segundo um risco relativo $\rho\in\{0{,}95;\ 0{,}90;\ 0{,}80\}$. As internações evitadas por uma estratégia são
+\begin{equation}
+A(c,\rho)=(1-\rho)\sum_{m} f_m(c)\,O_{m,2023},
+\label{eq:averted}
+\end{equation}
+em que $f_m(c)\in[0,1]$ é a fração coberta do município $m$ e $O_{m,2023}$ são suas internações observadas. Os municípios são cobertos em ordem decrescente de um escore até que a restrição de população seja atendida; o último município é coberto parcialmente, de modo que toda estratégia cobre exatamente a fração $c$. Foram comparadas sete estratégias: \emph{uniforme} ($f_m=c$ para todo $m$); \emph{persistência} (escore: taxa bruta de internação em 2022), o comparador principal; \emph{MQO nacional} e \emph{MLP nacional} (escore: razão prevista vezes as internações esperadas pela idade por habitante); \emph{MQO com cota estadual} e \emph{MLP com cota estadual} (mesmos escores, mas cada unidade federativa cobre a fração $c$ da própria população); e um \emph{oráculo}, que ordena pela taxa realizada em 2023 e fornece um limite superior. As previsões do MQO e da MLP usadas no teste retrospectivo vêm dos modelos treinados com os anos-alvo de 2017 a 2021, de modo que nenhum desfecho de 2022 ou 2023 entrou no treino. Os custos evitados multiplicam as internações evitadas pelo valor médio reembolsado do município. Como 166 municípios foram marcados para auditoria (Seção~\ref{sec:results}-A), o teste retrospectivo foi repetido sem eles.
+
+Para examinar se o ranking de internações acompanha necessidade ou acesso, as estratégias também foram avaliadas em um segundo desfecho: a parcela dos óbitos de 2023 pelas quatro condições (SIM, causa básica) ocorrida na população coberta, $\sum_m f_m(c)D_{m,2023}/\sum_m D_{m,2023}$, em que $D_{m,2023}$ é o número de óbitos no município $m$. O SIM registra os óbitos de toda a população, independentemente de plano de saúde, de modo que esse desfecho depende menos do acesso aos hospitais do SUS que as internações. Três estratégias adicionais foram avaliadas: \emph{MQO por óbitos}, que ordena pela previsão do MQO para a razão de óbitos suavizada do ano seguinte (mesmos 17 preditores) vezes os óbitos esperados pela idade por habitante; um \emph{composto}, que ordena pela média das posições percentuais dos escores de internação e de óbitos do MQO; e um \emph{oráculo de óbitos}, que ordena pela taxa de óbitos realizada em 2023. A cobertura foi relatada por tercil de cobertura de planos privados e por porte municipal (menos de 20.000, de 20.000 a 100.000 e mais de 100.000 habitantes).
+
+O risco relativo $\rho$ é uma suposição, e não uma estimativa. Os valores foram escolhidos em torno das reduções relatadas para o telemonitoramento domiciliar na insuficiência cardíaca, de 15\% a 19\% nas hospitalizações por insuficiência cardíaca (razão de taxas de incidência de 0,85; razão de chances de 0,81) \cite{scholte2023}: $\rho=0{,}80$ aproxima esse efeito, enquanto $\rho=0{,}90$ e $\rho=0{,}95$ são valores mais conservadores para as condições além da insuficiência cardíaca, para as quais a evidência de ensaios é mais escassa. Como $A$ é linear em $(1-\rho)$, a razão entre as estratégias não depende de $\rho$.
+
+\subsection{Interpretabilidade}
+\subsubsection{O problema da caixa-preta}
+Um gestor municipal precisa ver por que um município aparece no alto do ranking antes de comprometer equipe e dispositivos com ele. Escores opacos também escondem problemas de indicador indireto: um modelo treinado com internações públicas pode ordenar os municípios pelo acesso ao SUS, e não pela necessidade \cite{obermeyer2019}.
+
+\subsubsection{Abordagem}
+A interpretabilidade foi buscada pelo desenho, e não por atribuição \emph{post hoc}. Primeiro, a própria medida é interpretável: uma razão de 1,5 significa 50\% mais internações que o esperado pela estrutura etária do município. Segundo, o modelo de referência é linear, de modo que cada coeficiente padronizado do MQO é a variação da razão do ano seguinte por desvio padrão de um preditor, mantidos os demais constantes. Terceiro, a concordância entre as previsões da MLP e do MQO, e entre ambas e a persistência, indica quanto do ranking é explicado apenas pela razão atual.
+
+\subsubsection{Implementação}
+\emph{a) Interpretabilidade global:} os coeficientes padronizados do MQO e seus intervalos de confiança por \emph{bootstrap} resumem a contribuição de cada preditor (Tabela~\ref{tab:coef}). \emph{b) Interpretabilidade local:} para um dado município, a previsão se decompõe aditivamente no intercepto mais o produto de cada coeficiente pelos valores padronizados dos preditores do município, o que pode ser exibido como um gráfico de cascata simples em um painel de decisão.
+
+%=====================================================================
+\section{Análise dos Dados e Resultados}
+\label{sec:results}
+
+\subsection{Validação dos Dados}
+As 3.159 partições brutas esperadas estavam presentes. A parcela de campos-chave inválidos no pior ano foi de 0,27\% no SIM e praticamente nula no SIH, nenhum número de AIH se repetiu entre as autorizações regulares e a parcela de eventos com residência desconhecida foi desprezível. Após as correções da Seção~\ref{sec:methods}, os totais da extração coincidiram exatamente com os do TabNet em todas as unidades federativas, anos e condições: 3.613.761 internações no SIH por diabetes, insuficiência cardíaca e hipertensão (a DPOC só está disponível no TabNet agregada a outros códigos) e 1.750.990 óbitos no SIM. A proporção de internações com valor reembolsado nulo foi inferior a 0,01\%, 0,21\% duraram mais de 60 dias e 0,49\% tinham diagnóstico incompatível com a idade. Nenhuma quebra acima de 50\% ocorreu em qualquer série fora dos anos de pandemia. Substituir a estrutura etária fixa de 2022 por uma estrutura interpolada alterou muito pouco as razões municipais (correlação de Spearman de 0,999 no pior ano; 0,8\% dos municípios mudaram de situação quanto ao quartil superior).
+
+Restaram dois alertas. Primeiro, 1.072 municípios-ano em 346 municípios tinham razão bruta acima de cinco. Segundo, 166 municípios foram marcados para auditoria, 121 deles porque um único hospital respondia por pelo menos 80\% de suas internações, com permanência média inferior a três dias, padrão compatível com artefatos de registro. Eles foram mantidos na análise principal e removidos em uma análise de sensibilidade. A Tabela~\ref{tab:validation} resume as verificações; das 28, 24 foram aprovadas e 4 geraram alertas: os dois acima e os dois alertas de estabilidade dos modelos discutidos na Seção~\ref{sec:results}-C.
+
+\begin{table}[!t]
+\caption{\textbf{Principais Verificações de Validação dos Dados}}
+\label{tab:validation}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{47mm}p{24mm}c@{}}
+\toprule
+Verificação & Resultado & Situação \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{A. Integridade}} \\
+Partições brutas presentes & 3.159 / 3.159 & OK \\
+Campos-chave inválidos (pior ano) & 0,27\% & OK \\
+Registros duplicados de longa permanência removidos & 14.535 de 4.356.940 & OK \\
+SIH vs. TabNet, maior diferença & 0,000\% & OK \\
+SIM vs. TabNet, maior diferença & 0,000\% & OK \\
+\addlinespace[2pt]
+\multicolumn{3}{@{}l}{\emph{B. Plausibilidade}} \\
+Municípios para auditoria & 166 (121 com hospital dominante) & Alerta \\
+Municípios-ano com razão bruta $>5$ & 1.072 (346 mun.) & Alerta \\
+Diagnóstico incompatível com a idade & 0,489\% & OK \\
+Quebras de série $>50\%$ fora da pandemia & 0 & OK \\
+\addlinespace[2pt]
+\multicolumn{3}{@{}l}{\emph{C. Denominadores}} \\
+Soma dos municípios vs. total estadual & 0,000\% & OK \\
+Spearman, estrutura etária fixa vs. interpolada & 0,999 & OK \\
+\addlinespace[2pt]
+\multicolumn{3}{@{}l}{\emph{D. Robustez espacial e estatística}} \\
+$I$ de Moran em 4 vizinhanças & 0,342--0,375 & OK \\
+Aglomerados alto-alto após FDR & 82 de 511 & OK \\
+$R^2$ da MLP nas variantes de sensibilidade & 0,587--0,681 & Alerta \\
+\addlinespace[2pt]
+\multicolumn{3}{@{}l}{\emph{E. Modelo}} \\
+$R^2$ com alvo permutado (MQO / MLP) & 0,009 / $-0,016$ & OK \\
+Escore de Brier / erro médio de calibração & 0,087 / 0,007 & OK \\
+$R^2$ da MLP por ano de corte, 2019--2021 & 0,667--0,681 & Alerta \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Análise Exploratória dos Dados}
+\subsubsection{Carga por condição}
+A Tabela~\ref{tab:burden} resume a carga. A insuficiência cardíaca respondeu por 41,1\% das internações, enquanto o diabetes respondeu pelo maior número de óbitos. A hipertensão causou relativamente poucas internações, mas 521.121 óbitos, o que sugere que os desfechos de internação e de óbito captam aspectos diferentes da carga.
+
+\begin{table}[!t]
+\caption{\textbf{Carga das Quatro Condições no Brasil, 2015--2023}}
+\label{tab:burden}
+\centering
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Condição & Internações no SUS & Óbitos (causa básica) \\
+\midrule
+Insuficiência cardíaca & 1.784.731 & 260.283 \\
+Diabetes & 1.196.585 & 616.429 \\
+DPOC & 725.869 & 352.740 \\
+Hipertensão & 632.445 & 521.121 \\
+\midrule
+Total & 4.339.630 & 1.750.573 \\
+\bottomrule
+\multicolumn{3}{@{}l}{\footnotesize Valor reembolsado das internações: R\$ 5,34 bilhões.}
+\end{tabular*}
+\end{table}
+
+\subsubsection{Distribuição do alvo}
+A Fig.~\ref{fig:oedist} mostra a distribuição da razão suavizada do período entre os municípios. A mediana foi de 1,053, e 52,9\% dos municípios superaram a expectativa baseada na idade. A distribuição é assimétrica à direita: o percentil 75, que separa a classe de alto risco, foi de 1,672, e 78 municípios superaram cinco, a maioria entre os marcados para auditoria.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_oe_dist.pdf}
+\caption{\textbf{Distribuição da razão de internação suavizada, 2015--2023.} Valores acima de 5 aparecem em 5. Linha tracejada: expectativa; linha pontilhada: percentil 75, que define a classe de alto risco. A cauda direita justifica o encolhimento por Bayes empírico e a auditoria dos municípios extremos.}
+\label{fig:oedist}
+\end{figure}
+
+\subsubsection{Estratificação regional e acesso}
+A Fig.~\ref{fig:regions} compara as razões de internação e de óbito com a cobertura de planos privados. O Sudeste teve a menor razão de internação (0,84), a menor razão de óbito (0,92) e a maior cobertura de planos (36,1\%), padrão compatível com a hipótese de que parte de sua baixa taxa de internação pública reflete o uso de cuidado privado, embora essa comparação regional não permita estabelecer o vínculo. O Sul teve as maiores razões nos dois desfechos (1,34 e 1,10), excesso que a cobertura de planos, sozinha, não parece explicar, já que sua cobertura (25,5\%) é próxima à do Centro-Oeste. No Norte, as internações superaram a expectativa (1,19), enquanto os óbitos ficaram próximos aos das demais regiões (1,06).
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_regions.pdf}
+\caption{\textbf{Razões de internação e de óbito e cobertura de planos privados por região, 2015--2023.} Barras: razões padronizadas por idade (linha tracejada: expectativa); losangos: cobertura de planos privados. A razão baixa do Sudeste coincide com a maior cobertura, enquanto o Sul apresenta excesso nos dois desfechos.}
+\label{fig:regions}
+\end{figure}
+
+\subsubsection{Estrutura espacial}
+A Tabela~\ref{tab:moran} apresenta as estatísticas de autocorrelação espacial. O índice de Moran global da razão de internação anual variou de 0,256 (2021) a 0,333 (2016), com média de 0,295, e foi significativo nos nove anos ($p=0{,}001$ por permutação). O índice caiu nos anos de pandemia e se recuperou em parte em 2022, o que sugere que a desorganização do cuidado hospitalar em 2020 e 2021 pode ter enfraquecido, mas não apagado, o padrão geográfico.
+
+\begin{table}[!t]
+\caption{\textbf{Autocorrelação Espacial das Razões Suavizadas}}
+\label{tab:moran}
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\multicolumn{4}{@{}l}{\emph{(a) $I$ de Moran global da razão de internação por ano (Queen)}} \\
+Ano & $I$ & Ano & $I$ \\
+\midrule
+2015 & 0,325 & 2020 & 0,262 \\
+2016 & 0,333 & 2021 & 0,256 \\
+2017 & 0,315 & 2022 & 0,301 \\
+2018 & 0,302 & 2023 & 0,270 \\
+2019 & 0,292 & Média & 0,295 \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{(b) Razão do período dentro das regiões}} \\
+Região ($n$) & Internações & Óbitos & \\
+\midrule
+Nordeste (1.794) & 0,389 & 0,439 & \\
+Sudeste (1.668) & 0,354 & 0,379 & \\
+Sul (1.191) & 0,306 & 0,390 & \\
+Norte (450) & 0,308 & 0,255 & \\
+Centro-Oeste (467) & 0,119 & 0,103 & \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{(c) Razão de internação do período por vizinhança}} \\
+Queen / Rook & 0,363 / 0,363 & & \\
+$k$-NN 5 / $k$-NN 8 & 0,375 / 0,342 & & \\
+\bottomrule
+\multicolumn{4}{@{}p{80mm}@{}}{\footnotesize Todos os valores $p$ de permutação iguais a 0,001 (999 permutações). Razões de óbito por vizinhança: 0,386--0,399.}
+\end{tabular}
+\end{table} Para a razão do período, o índice foi de 0,363 com contiguidade Queen, 0,363 com contiguidade Rook, 0,375 com 5 vizinhos mais próximos e 0,342 com 8 vizinhos mais próximos. Dentro das regiões, o índice para internações e óbitos foi de 0,389 e 0,439 no Nordeste, 0,354 e 0,379 no Sudeste, 0,306 e 0,390 no Sul, 0,308 e 0,255 no Norte e 0,119 e 0,103 no Centro-Oeste (todos com $p=0{,}001$).
+
+A Fig.~\ref{fig:lisa} mapeia os aglomerados locais. Com $p<0{,}05$, 511 municípios foram alto-alto, 916 baixo-baixo, 41 alto-baixo e 118 baixo-alto; 3.984 não foram significativos. Após a correção da FDR ($p$ crítico $<0{,}0045$), permaneceram 82 municípios alto-alto e 397 baixo-baixo. Os aglomerados alto-alto se concentram no Sul, no interior do Nordeste e em partes do Norte e do Centro-Oeste.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_lisa.pdf}
+\caption{\textbf{Aglomerados locais da razão de internação suavizada, 2015--2023.} Classes LISA com pseudo $p<0{,}05$ (999 permutações, contiguidade Queen); contagens entre parênteses. Após a correção da taxa de falsas descobertas, permanecem 82 municípios alto-alto e 397 baixo-baixo.}
+\label{fig:lisa}
+\end{figure}
+
+\subsection{Análise Comparativa dos Modelos Preditivos}
+\subsubsection{Métricas de desempenho}
+A Tabela~\ref{tab:reg} apresenta os resultados da regressão no conjunto de teste de 2022 e 2023. Os dois modelos aprendidos melhoraram em relação à persistência. O MQO obteve as melhores estimativas pontuais (RMSE 0,601, MAE 0,351, $R^2$ 0,683, $R^2$ ponderado pela população 0,752), e o conjunto de MLPs ficou próximo ($R^2$ 0,678). As sementes individuais da MLP variaram de 0,635 a 0,670, e o conjunto superou todas elas, o que confirma a redução de variância esperada da média. Em relação à persistência, o MQO ganhou 0,049 em $R^2$ (IC de 95\% de 0,033 a 0,067), e o conjunto de MLPs, 0,043 (0,022 a 0,066); os dois ganhos são significativos, mas modestos, pois a razão atual sozinha já explica 63,4\% da variância.
+
+\begin{table*}[!t]
+\caption{\textbf{Regressão da Razão de Internação do Ano Seguinte, Teste 2022--2023 ($n=11.140$)}}
+\label{tab:reg}
+\centering
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Modelo & RMSE & MAE & $R^2$ & IC de 95\% do $R^2$ & $R^2$ ponderado \\
+\midrule
+Persistência & 0,646 & 0,374 & 0,634 & 0,591--0,677 & 0,718 \\
+MQO & \textbf{0,601} & \textbf{0,351} & \textbf{0,683} & 0,646--0,719 & \textbf{0,752} \\
+Conjunto de MLPs & 0,606 & 0,364 & 0,678 & 0,643--0,711 & 0,719 \\
+\midrule
+Sementes 1 a 5 da MLP & 0,614--0,646 & 0,368--0,415 & 0,635--0,670 & -- & 0,591--0,715 \\
+\midrule
+\multicolumn{6}{@{}l@{}}{Ganho sobre a persistência, $\Delta R^2$ (IC de 95\%): MQO 0,049 (0,033 a 0,067); MLPs 0,043 (0,022 a 0,066); MLP $-$ MQO $-0,006$ ($-0,016$ a 0,008)} \\
+\bottomrule
+\multicolumn{6}{@{}p{150mm}@{}}{\footnotesize Negrito: melhor valor. Intervalos de confiança de 1.000 reamostragens \emph{bootstrap} de municípios. $R^2$ ponderado: ponderado pela população municipal.}
+\end{tabular}
+\end{table*}
+
+Na escala das contagens, a ordem dos modelos mudou (Tabela~\ref{tab:count}). No conjunto, o MQO e a persistência explicaram a mesma parcela do desvio de Poisson (0,792 e 0,795; diferença no desvio médio de 0,10, IC de 95\% de $-0,12$ a 0,29), e o conjunto de MLPs explicou menos (0,747). Os estratos de porte mostram por quê. Nos municípios com menos de 20.000 habitantes, o MQO melhorou em relação à persistência (desvio médio 0,24 menor, IC de 95\% de 0,14 a 0,34). Nos municípios com mais de 100.000 habitantes, que respondem por 44\% das internações, a persistência foi melhor que o MQO (diferença de 5,2; de 1,7 a 8,0) e que a MLP (25,3; de 15,6 a 39,4). Os modelos aprendidos também erraram o total: o MQO previu 7,6\% menos internações que as observadas em 2022 e 2023, e a MLP, 8,0\% mais, contra 0,2\% menos da persistência. A falta do MQO foi semelhante em todos os estratos (7\% a 9\%), o que é compatível com a extrapolação da tendência negativa e dos anos de pandemia no treino. Um deslocamento uniforme não muda o ranking, mas as contagens previstas devem ser recalibradas antes de serem usadas no orçamento. Os ganhos em $R^2$ vêm, portanto, sobretudo dos municípios pequenos, em que os preditores adicionais corrigem o ruído da razão atual; nos municípios grandes, cujas contagens são altas e estáveis, a razão atual é a melhor previsão.
+
+\begin{table}[!t]
+\caption{\textbf{Avaliação na Escala das Contagens por Porte Municipal, Teste 2022--2023}}
+\label{tab:count}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+Estrato (municípios-ano) & Persistência & MQO & MLP \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Desvio explicado, $D^2$}} \\
+Todos (11.140) & \textbf{0,795} & 0,792 & 0,747 \\
+Menos de 20.000 (7.703) & 0,756 & \textbf{0,767} & 0,758 \\
+20.000 a 100.000 (2.790) & 0,789 & \textbf{0,792} & 0,769 \\
+Mais de 100.000 (647) & \textbf{0,865} & 0,832 & 0,700 \\
+\multicolumn{4}{@{}l}{\emph{Internações previstas / observadas}} \\
+Todos & \textbf{0,998} & 0,924 & 1,080 \\
+Mais de 100.000 & \textbf{0,987} & 0,912 & 1,154 \\
+\bottomrule
+\multicolumn{4}{@{}p{82mm}@{}}{\footnotesize Contagem prevista: razão prevista vezes as internações esperadas pela idade no ano-alvo. $D^2$: desvio de Poisson explicado em relação à razão nacional do treino. Negrito: melhor valor.}
+\end{tabular*}
+\end{table}
+
+\subsubsection{Robustez dos modelos}
+A Tabela~\ref{tab:robust} resume as análises de robustez. O intervalo de confiança de 95\% por \emph{bootstrap} da diferença de $R^2$ entre o conjunto de MLPs e o MQO foi de $-0,016$ a $0,008$, de modo que não se detectou diferença entre os dois modelos. Reamostrar blocos espaciais em vez de municípios não alterou essa conclusão: o intervalo foi de $-0,017$ a $0,009$ com 150 aglomerados contíguos e de $-0,016$ a $0,009$ com as 27 unidades federativas. O ganho do MQO sobre a persistência continuou positivo (0,037 a 0,065 e 0,038 a 0,066), assim como os ganhos de AUC (unidades federativas: 0,005 a 0,010 para o MQO e 0,005 a 0,013 para a MLP). No teste retrospectivo com 30\% de cobertura, a diferença entre o MQO e a persistência ficou entre $-0,3$\% e 0,6\%, e a diferença entre a MLP e a persistência, entre $-2,3$\% e $-0,03$\% (unidades federativas). Com o alvo permutado aleatoriamente, o $R^2$ caiu para 0,009 no MQO e $-0,016$ em uma MLP isolada, resultado compatível com a ausência de vazamento de informação do teste.
+
+O MQO foi mais estável que a MLP. Excluir os anos de pandemia do treino reduziu o $R^2$ da MLP para 0,587, mas o do MQO apenas para 0,671. Excluir os 166 municípios de auditoria reduziu todos os modelos (persistência 0,574, MQO 0,647, MLP 0,636). Com corte em 2019, a MLP (0,667) ficou abaixo da persistência (0,676), enquanto o MQO chegou a 0,710.
+
+\begin{table}[!t]
+\caption{\textbf{Análises de Robustez e Sensibilidade ($R^2$ nos Dados de Teste)}}
+\label{tab:robust}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Cenário & Persistência & MQO & MLP \\
+\midrule
+Principal (corte em 2021) & 0,634 & 0,683 & 0,681$^{a}$ \\
+Sem os anos de pandemia no treino & 0,634 & 0,671 & 0,587 \\
+Sem os 166 municípios de auditoria & 0,574 & 0,647 & 0,636 \\
+Corte em 2020 & 0,639 & 0,684 & 0,677 \\
+Corte em 2019 & \textbf{0,676} & 0,710 & 0,667 \\
+Alvo permutado (controle negativo) & -- & 0,009 & $-0,016^{b}$ \\
+\midrule
+\multicolumn{4}{@{}l@{}}{IC de 95\% por \emph{bootstrap} de $R^2_{\mathrm{MLP}}-R^2_{\mathrm{MQO}}$, por unidade reamostrada:} \\
+\multicolumn{4}{@{}l@{}}{\quad municípios $-0,016$ a $0,008$; 150 aglomerados $-0,017$ a $0,009$;} \\
+\multicolumn{4}{@{}l@{}}{\quad 27 unidades federativas $-0,016$ a $0,009$} \\
+\bottomrule
+\multicolumn{4}{@{}p{82mm}@{}}{\footnotesize $^{a}$Reajustado no fluxo de sensibilidade; o valor do conjunto principal é 0,678 (Tabela~\ref{tab:reg}). $^{b}$Semente única. Negrito: persistência acima da MLP.}
+\end{tabular}
+\end{table}
+
+A Fig.~\ref{fig:lorr} mostra os resultados da validação que deixa uma região de fora. Os dois modelos aprendidos superaram a persistência em todas as regiões deixadas de fora. O conjunto de MLPs foi ligeiramente melhor que o MQO no Nordeste (0,762 contra 0,746), no Norte (0,689 contra 0,674) e no Sudeste (0,666 contra 0,655), empatou no Centro-Oeste (0,606) e foi ligeiramente pior no Sul (0,607 contra 0,615). O desempenho foi menor no Centro-Oeste, que tem a autocorrelação espacial mais fraca dentro da região, e no Sul, que tem as maiores razões de internação.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_lorr.pdf}
+\caption{\textbf{Validação que deixa uma região de fora.} $R^2$ quando os modelos treinados em quatro regiões (anos-alvo até 2021) são testados na quinta (2022--2023). Os modelos aprendidos superam a persistência em todas as regiões; MLP e MQO diferem em no máximo 0,016.}
+\label{fig:lorr}
+\end{figure}
+
+\subsubsection{Classificação do quartil superior e limiar}
+A Tabela~\ref{tab:clf} apresenta a classificação dos municípios de alto risco. A persistência já alcança F1 de 0,740 e AUC de 0,918. Com os próprios limiares escolhidos na validação, os modelos ficam em pontos de operação diferentes: o conjunto de MLPs (limiar 0,39) marcou 2.983 municípios-ano e alcançou sensibilidade de 0,775 e precisão de 0,724, enquanto a contraparte logística do MQO (limiar 0,34) marcou 2.366 e alcançou sensibilidade de 0,680 e precisão de 0,801. No ponto de operação pareado de 2.786 positivos, o F1 foi de 0,740 na persistência, 0,747 no escore do MQO, 0,748 no modelo logístico e 0,753 no conjunto de MLPs. Os ganhos sobre a persistência foram pequenos, mas seus intervalos de confiança excluíram o zero: em AUC, 0,008 (IC de 95\% de 0,006 a 0,009) para o MQO, 0,010 (0,008 a 0,012) para o modelo logístico e 0,009 (0,006 a 0,012) para a MLP; no F1 pareado, 0,007 (0,002 a 0,013) para o MQO e 0,013 (0,005 a 0,021) para a MLP. As sementes isoladas da MLP variaram muito no equilíbrio entre precisão e sensibilidade (sensibilidade de 0,669 a 0,841), o que favorece o conjunto em relação a qualquer rede isolada.
+
+\begin{table*}[!t]
+\caption{\textbf{Classificação dos Municípios do Quartil Superior, Teste 2022--2023}}
+\label{tab:clf}
+\centering
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Modelo & Acur. & Prec. & Sensib. & Espec. & F1 & AUC \\
+\midrule
+Persistência & 0,870 & 0,740 & 0,740 & 0,913 & 0,740 & 0,918 \\
+Logístico, contraparte do MQO (0,34) & \textbf{0,878} & \textbf{0,801} & 0,680 & \textbf{0,944} & 0,736 & \textbf{0,928} \\
+Conjunto de MLPs (0,39) & 0,870 & 0,724 & \textbf{0,775} & 0,901 & \textbf{0,748} & \textbf{0,928} \\
+Sementes 1 a 5 da MLP & 0,834--0,878 & 0,625--0,810 & 0,669--0,841 & 0,832--0,948 & 0,717--0,749 & 0,920--0,927 \\
+\midrule
+\multicolumn{7}{@{}l@{}}{Ponto de operação pareado (25\% superiores de cada escore, 2.786 positivos), F1: persistência 0,740; escore do MQO 0,747; logístico 0,748; MLP 0,753} \\
+\multicolumn{7}{@{}l@{}}{$\Delta$AUC sobre a persistência (IC de 95\%): escore do MQO 0,008 (0,006 a 0,009); logístico 0,010 (0,008 a 0,012); MLP 0,009 (0,006 a 0,012)} \\
+\midrule
+\multicolumn{7}{@{}l@{}}{Definições alternativas de risco (AUC, MLP / persistência)$^{a}$:} \\
+\multicolumn{7}{@{}l@{}}{\quad 25\% superiores: 0,928 / 0,918;\; 20\% superiores: 0,937 / 0,929;\; 10\% superiores: 0,959 / 0,955} \\
+\bottomrule
+\multicolumn{7}{@{}p{150mm}@{}}{\footnotesize Acur.: acurácia; Prec.: precisão; Sensib.: sensibilidade; Espec.: especificidade. Limiar entre parênteses. $^{a}$Reajustado no fluxo de validação para cada definição por percentil.}
+\end{tabular}
+\end{table*}
+
+A AUC do conjunto foi pelo menos igual à da persistência em todas as definições de alto risco por percentil (Tabela~\ref{tab:clf}), e o ganho foi maior na classe mais ampla. As probabilidades previstas pela MLP foram bem calibradas (Fig.~\ref{fig:calib}): o escore de Brier foi de 0,087, e a diferença absoluta média entre as frequências previstas e observadas nos decis foi de 0,007. O modelo logístico foi menos bem calibrado (escore de Brier de 0,093; erro absoluto médio por decil de 0,048), de modo que, quando são necessárias probabilidades calibradas, e não apenas posições no ranking, o conjunto de MLPs tem vantagem.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.75\columnwidth]{figures/fig_calibration.pdf}
+\caption{\textbf{Calibração do classificador do quartil superior no conjunto de teste.} Cada ponto é um decil da probabilidade prevista (1.114 municípios-ano). Erro absoluto médio de 0,007; escore de Brier de 0,087.}
+\label{fig:calib}
+\end{figure}
+
+\subsubsection{Adequação ao domínio}
+Para a priorização, a propriedade relevante é a ordenação dos municípios. A persistência já ordena bem, o que é coerente com a persistência e a estrutura espacial da carga; os modelos aprendidos melhoram a ordenação de forma modesta, e o MQO o faz com uma especificação transparente, estável e fácil de auditar. A MLP acrescenta um pequeno ganho no F1 pareado e probabilidades mais bem calibradas, mas é menos estável quando o período de treino muda. Os dois ganhos se concentram nos municípios pequenos: na escala das contagens, que pondera os municípios por suas internações, a persistência foi tão boa quanto o MQO no conjunto e melhor nos maiores municípios (Tabela~\ref{tab:count}).
+
+\subsection{Análise das Matrizes de Confusão}
+A Fig.~\ref{fig:confusion} mostra as matrizes de confusão. A persistência produziu 725 falsos positivos e 725 falsos negativos; a simetria é uma propriedade da regra, pois a parcela de municípios de alto risco é fixada em um quarto nos dois anos. O conjunto de MLPs reduziu os falsos negativos para 627 (98 municípios de alto risco a mais encontrados) ao custo de 99 falsos positivos adicionais (824). Para um programa cujo objetivo é alcançar municípios de alto risco, deixar de encontrar um costuma ser mais custoso que cobrir um município pouco abaixo do limiar, o que favorece o ponto de operação do conjunto. A maior parte dessa diferença, porém, reflete a escolha do ponto de operação, e não uma discriminação melhor: o conjunto marcou 197 municípios-ano a mais que a persistência, e, com o mesmo número de positivos, seu F1 superou o da persistência em 0,013 (Tabela~\ref{tab:clf}).
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_confusion.pdf}
+\caption{\textbf{Matrizes de confusão da classificação do quartil superior, teste 2022--2023.} Linhas: classe observada; colunas: classe prevista. O conjunto de MLPs encontra 98 municípios de alto risco a mais que a persistência, com 99 falsos alarmes a mais.}
+\label{fig:confusion}
+\end{figure}
+
+\subsection{Interpretabilidade}
+A Tabela~\ref{tab:coef} lista os coeficientes padronizados do MQO, reajustado na partição de treino (27.850 linhas; $R^2$ de teste de 0,683, idêntico ao da Tabela~\ref{tab:reg}), com intervalos de confiança de 95\% de 1.000 reamostragens \emph{bootstrap} de municípios e fatores de inflação da variância (VIF). Cada coeficiente é a variação da razão do ano seguinte por desvio padrão do preditor; o desvio padrão do alvo no conjunto de treino é de 1,29.
+
+A razão suavizada atual domina a previsão (0,983 por desvio padrão), seguida pela razão do ano anterior (0,168) e pela defasagem espacial (0,050). A defasagem espacial positiva e significativa indica que um município cercado de vizinhos de alto risco tem previsão de razão mais alta no ano seguinte que um município em tudo mais idêntico, o que liga a estrutura espacial da Seção~\ref{sec:results}-B à previsão. Seu intervalo permaneceu acima de zero quando o \emph{bootstrap} reamostrou blocos espaciais (150 aglomerados: 0,036 a 0,067; 27 unidades federativas: 0,031 a 0,063), e o mesmo ocorreu com o da cobertura de planos ($-0,025$ a $-0,009$ e $-0,027$ a $-0,007$). Entre os efeitos menores, maior cobertura de planos privados ($-0,017$), letalidade ($-0,013$), tempo de permanência ($-0,011$) e razão de óbitos ($-0,013$) se associam a razões de internação menores no ano seguinte, e a tendência negativa ($-0,034$) é coerente com uma regressão gradual das razões extremas em direção à média. O coeficiente negativo da cobertura de planos é coerente com a interpretação de acesso da Fig.~\ref{fig:regions}: parte do sinal das internações públicas reflete o uso do SUS, e não a doença.
+
+Duas ressalvas se aplicam. Primeiro, a razão atual e a taxa bruta de internação são fortemente correlacionadas ($r=0{,}948$; VIF de 21,1 e 18,5), de modo que seus coeficientes individuais são imprecisos; o intervalo da taxa bruta inclui o zero, e apenas a contribuição conjunta das duas deve ser interpretada. Segundo, as participações das condições somam quase um, de modo que cada coeficiente de participação é relativo aos demais. Os coeficientes descrevem associações preditivas, e não efeitos causais.
+
+\begin{table}[!t]
+\caption{\textbf{Coeficientes Padronizados do MQO (Interpretabilidade Global)}}
+\label{tab:coef}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcc@{}}
+\toprule
+Preditor (ano $t$) & Coeficiente (IC de 95\%) & VIF \\
+\midrule
+Razão de internação suavizada & 0,983 (0,748; 1,200) & 21,1 \\
+Razão suavizada em $t{-}1$ & 0,168 (0,131; 0,211) & 4,6 \\
+Defasagem espacial da razão & 0,050 (0,034; 0,068) & 1,4 \\
+Razão de óbitos suavizada & $-0,013$ ($-0,021$; $-0,005$) & 1,1 \\
+Taxa bruta de internação & $-0,046$ ($-0,224$; 0,164) & 18,5 \\
+Letalidade hospitalar & $-0,013$ ($-0,019$; $-0,007$) & 1,1 \\
+Valor médio reembolsado & $-0,003$ ($-0,009$; 0,002) & 1,3 \\
+Tempo médio de permanência & $-0,011$ ($-0,020$; $-0,004$) & 1,5 \\
+Proporção com 60 anos ou mais & 0,005 ($-0,032$; 0,035) & 2,2 \\
+Cobertura de planos privados & $-0,017$ ($-0,023$; $-0,011$) & 1,4 \\
+Participação do diabetes & $-0,020$ ($-0,030$; $-0,009$) & 6,9 \\
+Participação da hipertensão & 0,002 ($-0,010$; 0,016) & 5,5 \\
+Participação da insuficiência cardíaca & $-0,028$ ($-0,039$; $-0,015$) & 9,2 \\
+Participação da DPOC & $-0,019$ ($-0,031$; $-0,007$) & 6,1 \\
+Logaritmo da população & 0,014 (0,007; 0,021) & 1,7 \\
+Tendência linear & $-0,034$ ($-0,054$; $-0,012$) & 4,1 \\
+Ano-alvo de pandemia & 0,010 ($-0,004$; 0,024) & 4,0 \\
+\bottomrule
+\multicolumn{3}{@{}p{82mm}@{}}{\footnotesize Variação da razão do ano seguinte por desvio padrão do preditor; intercepto de 1,370. Intervalos de confiança de 1.000 reamostragens \emph{bootstrap} de municípios; intervalos por blocos espaciais no texto. VIF: fator de inflação da variância.}
+\end{tabular*}
+\end{table}
+
+\subsection{Valor da Priorização}
+A Tabela~\ref{tab:targeting} e a Fig.~\ref{fig:targeting} apresentam o teste retrospectivo de 2023 com $\rho=0{,}90$. Todas as estratégias priorizadas evitaram mais internações que a cobertura uniforme: com o ranking nacional do MQO, 2,58 vezes mais com 10\% de cobertura, 1,71 vez mais com 30\% (IC de 95\% de 1,66 a 1,75) e 1,41 vez mais com 50\%. A razão foi idêntica para $\rho=0{,}95$, $0{,}90$ e $0{,}80$, como esperado pela equação \eqref{eq:averted}.
+
+O comparador realista, porém, é a persistência, e em relação a ela os modelos aprendidos não acrescentaram nada mensurável. Com 30\% de cobertura, o ranking do MQO evitou 0,2\% mais internações que a persistência (IC de 95\% de $-0,2$\% a 0,6\%), e o ranking da MLP evitou 0,9\% menos ($-2,1$\% a $-0,1$\%). Os três rankings alcançaram de 94\% a 98\% do teto do oráculo. Os pequenos ganhos em $R^2$ e AUC, portanto, não se traduziram em mais internações evitadas, provavelmente porque os municípios que mais contribuem para as internações evitadas, os de taxas atuais altas, já são identificados pela taxa atual.
+
+\begin{table}[!t]
+\caption{\textbf{Internações Evitadas no Teste Retrospectivo de 2023 ($\rho=0{,}90$)}}
+\label{tab:targeting}
+\centering
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Estratégia & 10\% & 30\% & 50\% \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{(a) Todos os 5.570 municípios}} \\
+Uniforme & 4.864 & 14.591 & 24.319 \\
+Persistência & 12.632 & 24.898 & 34.116 \\
+MQO nacional & 12.547 & 24.958 & 34.186 \\
+MQO com cota estadual & 11.610 & 23.757 & 32.668 \\
+MLP nacional & 12.570 & 24.671 & 33.834 \\
+MLP com cota estadual & 11.536 & 23.674 & 32.602 \\
+Oráculo (limite superior) & 13.312 & 25.855 & 34.841 \\
+\midrule
+MQO nacional / uniforme & 2,58 & 1,71 & 1,41 \\
+Persistência / uniforme & 2,60 & 1,71 & 1,40 \\
+MQO nacional / oráculo & 0,943 & 0,965 & 0,981 \\
+Custo da cota, MQO / MLP & 7,5 / 8,2\% & 4,8 / 4,0\% & 4,4 / 3,6\% \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{(b) Sem os 166 municípios de auditoria}} \\
+Uniforme & 4.626 & 13.877 & 23.129 \\
+Persistência & 10.951 & 22.937 & 31.942 \\
+MQO nacional & 10.951 & 22.943 & 32.006 \\
+MLP nacional & 10.926 & 22.674 & 31.687 \\
+MQO com cota estadual & 10.233 & 21.813 & 30.546 \\
+Oráculo (limite superior) & 11.667 & 23.857 & 32.661 \\
+MQO nacional / uniforme & 2,37 & 1,65 & 1,38 \\
+\bottomrule
+\multicolumn{4}{@{}p{80mm}@{}}{\footnotesize Colunas: parcela da população nacional coberta. Custo da cota: $1-$(cota estadual / ranking nacional) para o mesmo modelo. Com 30\%, MQO contra persistência: $+0,2$\% (IC de 95\% de $-0,2$\% a 0,6\%); MLP contra persistência: $-0,9$\% ($-2,1$\% a $-0,1$\%).}
+\end{tabular*}
+\end{table}
+
+Os municípios de auditoria contribuíram de forma desproporcional para as internações evitadas de todas as estratégias priorizadas: 17\% a 19\% com 10\% de cobertura, cerca de 10\% com 30\% e cerca de 7\% com 50\%, contra 4,9\% na cobertura uniforme. Excluí-los reduziu a razão em relação à cobertura uniforme de 2,58 para 2,37 com 10\% e de 1,71 para 1,65 com 30\% no MQO (Tabela~\ref{tab:targeting}b) e manteve a ordem das estratégias: MQO e persistência continuaram empatados, e o custo da cota do MQO ficou entre 4,6\% e 6,6\%. O valor da priorização não é, portanto, um artefato dos municípios marcados, embora eles o inflem moderadamente com baixa cobertura.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_targeting.pdf}
+\caption{\textbf{Eficiência e equidade das estratégias de alocação no teste retrospectivo de 2023.} (a) Internações evitadas com $\rho=0{,}90$ por cobertura nacional (rankings da MLP; ver a Tabela~\ref{tab:targeting} para o MQO). (b) Parcela de cada região coberta quando 30\% da população nacional é coberta: um ranking nacional concentra a cobertura no Sul, e uma cota estadual a equaliza.}
+\label{fig:targeting}
+\end{figure*}
+
+A priorização tem um custo distributivo. Com 30\% de cobertura nacional, o ranking nacional da MLP cobriu 42\% da população do Sul, mas apenas 16\% da do Centro-Oeste e 20\% da do Norte; a persistência cobriu 46\% do Sul. A cota estadual equalizou a cobertura em 30\% em todas as regiões, a um custo de eficiência de 8,2\%, 4,0\% e 3,6\% das internações evitadas com 10\%, 30\% e 50\% de cobertura no ranking da MLP, e de 7,5\%, 4,8\% e 4,4\% no ranking do MQO.
+
+\subsection{Internações e Necessidade}
+A razão de internação e a razão de óbitos ordenaram os municípios de forma diferente. Em 2023, a correlação de Spearman entre as razões suavizadas observadas de internação e de óbito foi de 0,13, e a correlação entre a razão de internação prevista pelo MQO e a razão de óbito observada foi de 0,11. Dos municípios no quartil superior previsto de internações, 30\% também estavam no quartil superior de óbitos, perto dos 25\% esperados ao acaso. A razão de óbitos também foi menos previsível: no conjunto de teste, o $R^2$ foi de 0,03 na persistência e de 0,27 no MQO, contra 0,63 e 0,68 nas internações.
+
+A Tabela~\ref{tab:need} mostra a consequência para a alocação. Com 30\% de cobertura, o ranking de internações do MQO alcançou 35,2\% dos óbitos, pouco mais que os 30\% da cobertura uniforme. Ordenar pelos óbitos previstos elevou essa parcela para 41,2\%, mas evitou 24\% menos internações (18.934 contra 24.958). O ranking composto manteve 96\% das internações evitadas pelo ranking do MQO (24.036) e alcançou 39,3\% dos óbitos, cerca de dois terços do caminho entre o ranking de internações e o de óbitos. O padrão foi o mesmo com 10\% de cobertura (13,0\%, 16,0\% e 15,1\% dos óbitos para os rankings de internação, de óbito e composto) e com 50\% (56,0\%, 61,1\% e 60,6\%).
+
+Os estratos mostram onde os dois rankings divergem. O ranking de internações cobriu de 44\% a 45\% da população nos tercis inferior e intermediário de cobertura de planos privados, mas 24\% no superior, e 16\% da população dos municípios com mais de 100.000 habitantes, contra 52\% nos de menos de 20.000. A razão média de internação foi de 1,27 e 1,38 nos tercis inferior e intermediário e de 1,19 no superior, enquanto a razão média de óbitos variou pouco (1,05 a 1,08). O ranking de óbitos deslocou a cobertura para municípios grandes e com muitos beneficiários de planos. A acurácia preditiva das internações foi semelhante entre os tercis de cobertura de planos ($R^2$ do MQO de 0,66 a 0,70), mas, nos municípios com mais de 100.000 habitantes, o MQO não melhorou em relação à persistência (0,652 contra 0,660).
+
+\begin{table}[!t]
+\caption{\textbf{Priorização por Internações e por Óbitos, Teste Retrospectivo de 2023}}
+\label{tab:need}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcc@{}}
+\toprule
+(a) Estratégia, 30\% de cobertura & Internações evitadas & Óbitos alcançados (\%) \\
+\midrule
+Uniforme & 14.591 & 30,0 \\
+Persistência & 24.898 & 35,1 \\
+MQO por internações & 24.958 & 35,2 \\
+MQO por óbitos & 18.934 & 41,2 \\
+Composto & 24.036 & 39,3 \\
+Oráculo de internações & 25.855 & 35,3 \\
+Oráculo de óbitos & 18.371 & 44,5 \\
+\bottomrule
+\end{tabular*}
+
+\vspace{6pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+(b) População coberta (\%) & Pop. & MQO int. & MQO óbitos & Comp. \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Tercil de cobertura de planos privados (mediana)}} \\
+Inferior (1,1\%) & 13,1 & 43,9 & 30,8 & 39,0 \\
+Intermediário (5,6\%) & 15,4 & 44,7 & 42,5 & 45,9 \\
+Superior (20,4\%) & 71,5 & 24,3 & 27,2 & 24,9 \\
+\multicolumn{5}{@{}l}{\emph{População municipal}} \\
+Menos de 20.000 & 15,4 & 51,5 & 54,1 & 58,1 \\
+20.000 a 100.000 & 27,0 & 46,6 & 33,1 & 42,0 \\
+Mais de 100.000 & 57,6 & 16,5 & 22,1 & 16,8 \\
+\bottomrule
+\multicolumn{5}{@{}p{82mm}@{}}{\footnotesize $\rho=0{,}90$. Óbitos alcançados: parcela dos óbitos de 2023 pelas quatro condições (SIM, causa básica) entre residentes da população coberta; não se supõe efeito sobre os óbitos. Composto: média das posições percentuais dos escores de internação e de óbito do MQO. Pop.: parcela da população nacional (\%); tercis de municípios. Painel (b): 30\% de cobertura nacional.}
+\end{tabular*}
+\end{table}
+
+\subsection{Custos Evitados e Projeção para 2024}
+A Tabela~\ref{tab:cost} converte as internações evitadas em valores reembolsados e estende a análise para 2024. No teste retrospectivo de 2023, o ganho da priorização medido em custos foi menor que em internações: o ranking nacional da MLP evitou R\$ 11,85 milhões com 10\% de cobertura, contra R\$ 7,87 milhões da cobertura uniforme, uma razão de 1,51, comparada a 2,58 em internações. A diferença reflete valores médios reembolsados por internação mais baixos nos municípios priorizados (cerca de R\$ 940 no ranking nacional da MLP com 10\% de cobertura, contra cerca de R\$ 1.620 na média ponderada pela população implícita na cobertura uniforme), de modo que cada internação evitada economiza menos. Para o planejamento orçamentário, isso sugere que a priorização se justifica melhor pelas internações evitadas e pela equidade na necessidade que apenas pela economia hospitalar.
+
+Para 2024, o conjunto de MLPs foi retreinado com todos os anos-alvo até 2023 e aplicado aos preditores de 2023 com as estimativas populacionais do IBGE para 2024. Com $\rho=0{,}90$, um ranking nacional evitaria 12.212, 24.804 e 34.270 internações com 10\%, 30\% e 50\% de cobertura, contra 5.006, 15.018 e 25.030 da cobertura uniforme, e uma cota estadual evitaria 11.300, 23.766 e 32.969. As razões em relação à cobertura uniforme (2,44, 1,65 e 1,37) são próximas às do teste retrospectivo, o que indica que os ganhos projetados são da mesma ordem dos observados retrospectivamente.
+
+\subsection{Risco Previsto para 2024 e o Papel da Auditoria}
+A Fig.~\ref{fig:pred2024} mapeia a razão prevista para 2024. Dos 5.570 municípios, 926 tiveram razão prevista acima de 1,75 e 1.080 entre 1,25 e 1,75, enquanto 1.204 tiveram previsão abaixo de 0,75. A geografia reproduz os aglomerados da Fig.~\ref{fig:lisa}, como esperado pelo papel dominante da razão atual e da defasagem espacial.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_pred2024.pdf}
+\caption{\textbf{Razão de internação prevista para 2024 por município.} Conjunto de MLPs retreinado com todos os anos-alvo até 2023; contagens das classes entre parênteses. Os municípios acima de 1,75 formam aglomerados semelhantes aos aglomerados LISA históricos.}
+\label{fig:pred2024}
+\end{figure}
+
+O topo do ranking exige cautela. A Tabela~\ref{tab:top10} lista os dez municípios com as maiores razões previstas. Oito deles estão entre os 166 municípios marcados para auditoria, assim como 64 dos 100 primeiros e 154 dos 1.392 municípios do quartil superior previsto. A maioria dos municípios marcados combina um hospital dominante com permanências curtas, padrão que pode refletir internações registradas por razões administrativas, e não clínicas. Uma lista de implantação construída a partir do modelo deve, portanto, passar pela auditoria antes do comprometimento de recursos; caso contrário, um programa poderia ser dirigido a lugares cujo excesso pode ser um artefato de registro.
+
+\begin{table}[!t]
+\caption{\textbf{As Dez Maiores Razões de Internação Previstas para 2024}}
+\label{tab:top10}
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Município & UF & Razão 2023 & Prevista 2024 & Auditoria \\
+\midrule
+Irineópolis & SC & 16,30 & 12,39 & Sim \\
+Cedral & MA & 13,73 & 10,97 & Sim \\
+Maranhãozinho & MA & 12,12 & 9,22 & Sim \\
+Iraquara & BA & 10,73 & 9,03 & Sim \\
+Carolina & MA & 11,02 & 8,89 & Não \\
+Treze de Maio & SC & 10,83 & 8,51 & Sim \\
+Regeneração & PI & 10,18 & 7,96 & Sim \\
+Imaruí & SC & 9,43 & 7,32 & Não \\
+São Bernardo & MA & 8,75 & 7,03 & Sim \\
+Nova Colinas & MA & 8,63 & 6,99 & Sim \\
+\bottomrule
+\multicolumn{5}{@{}p{80mm}@{}}{\footnotesize Razões: internações observado/esperado, padronizadas por idade e suavizadas por Bayes empírico. Auditoria: um hospital com pelo menos 80\% das internações e permanências curtas, ou razão extrema.}
+\end{tabular}
+\end{table}
+
+\begin{table}[!t]
+\caption{\textbf{Internações Evitadas e Valores Reembolsados ($\rho=0{,}90$)}}
+\label{tab:cost}
+\centering
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Estratégia & 10\% & 30\% & 50\% \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{(a) Teste retrospectivo de 2023, valor evitado (R\$ milhões)}} \\
+Uniforme & 7,87 & 23,61 & 39,35 \\
+Persistência & 12,46 & 32,32 & 49,06 \\
+MQO nacional & 12,00 & 32,10 & 48,92 \\
+MQO com cota estadual & 11,56 & 29,53 & 45,46 \\
+MLP nacional & 11,85 & 31,55 & 47,88 \\
+MLP com cota estadual & 11,70 & 29,43 & 45,48 \\
+Oráculo & 13,15 & 33,66 & 50,50 \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{(b) Projeção para 2024, internações evitadas}} \\
+Uniforme & 5.006 & 15.018 & 25.030 \\
+MLP nacional & 12.212 & 24.804 & 34.270 \\
+MLP com cota estadual & 11.300 & 23.766 & 32.969 \\
+\multicolumn{4}{@{}l}{\emph{(c) Projeção para 2024, valor evitado (R\$ milhões)}} \\
+Uniforme & 8,24 & 24,71 & 41,19 \\
+MLP nacional & 12,00 & 31,97 & 49,60 \\
+MLP com cota estadual & 11,50 & 29,58 & 46,18 \\
+\bottomrule
+\multicolumn{4}{@{}p{80mm}@{}}{\footnotesize Colunas: parcela da população nacional coberta. Valores: internações evitadas multiplicadas pelo valor médio reembolsado por internação do município.}
+\end{tabular*}
+\end{table}
+
+%=====================================================================
+\section{Discussão}
+\label{sec:discussion}
+
+\subsection{Interpretação}
+Os resultados sustentam cada elo da cadeia de hipóteses. A carga foi grande e heterogênea, foi espacialmente estruturada além do acaso em todos os anos e regiões, foi previsível com um ano de antecedência e, sob as suposições adotadas, a priorização multiplicou as internações evitadas. Os resultados também indicam que a relação entre os indicadores atuais e o risco do ano seguinte é próxima da linear: o conjunto de MLPs não superou o MQO, seu ganho sobre a persistência foi semelhante ao do MQO e ele foi menos estável quando o período de treino mudou. Esse padrão é coerente com relatos de que conjuntos de árvores costumam superar redes profundas em dados tabulares de tamanho médio \cite{grinsztajn2022} e de que MLPs simples se tornam competitivos sobretudo quando cuidadosamente regularizados \cite{kadra2021}.
+
+Três características do problema podem explicar esse resultado, embora nenhuma tenha sido testada diretamente. Primeira: o alvo é uma razão suavizada cuja variação é dominada pelo nível municipal persistente; a razão atual sozinha explicou 63,4\% da variância de teste, o que deixa um sinal residual pequeno e ruidoso. Segunda: o conjunto de treino, embora grande em termos absolutos (27.850 linhas), contém apenas cinco anos-alvo, de modo que os padrões temporais disponíveis para um modelo flexível podem ser poucos e em parte distorcidos pela pandemia. Terceira: a suavização por Bayes empírico já encolhe as razões instáveis dos municípios pequenos em direção à média, uma operação não linear que pode deixar uma relação quase linear para o modelo preditivo. A pequena vantagem da MLP quando uma região inteira é deixada de fora (Fig.~\ref{fig:lorr}) sugere que ela capta algumas interações que se transferem entre regiões, mas essa vantagem (no máximo 0,016) tem o mesmo tamanho da incerteza da comparação principal (IC de 95\% da diferença de $-0,016$ a $0,008$).
+
+A Tabela~\ref{tab:sota} situa o estudo entre as análises brasileiras de condições sensíveis à atenção primária. Os estudos anteriores foram sobretudo análises explicativas em painel, coorte ou séries temporais sobre a expansão e a qualidade da atenção primária; relataram queda das taxas de internação e associações com a cobertura e a qualidade da ESF, e um deles aplicou um modelo bayesiano espaço-temporal em um único estado, mas nenhum avaliou previsão fora da amostra ou alocação. Os presentes resultados não são diretamente comparáveis em magnitude, mas são coerentes com a persistência das diferenças municipais que esses estudos documentaram, e acrescentam uma camada operacional: sugerem que a informação já disponível nos sistemas de rotina pode sustentar a ordenação dos municípios para um programa, desde que a medida seja padronizada por idade, suavizada e validada.
+
+\begin{table*}[!t]
+\caption{\textbf{Comparação com Estudos Brasileiros sobre Condições Sensíveis à Atenção Primária}}
+\label{tab:sota}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{24mm}p{30mm}p{34mm}p{46mm}p{36mm}@{}}
+\toprule
+Estudo & Unidade e período & Método & Principal resultado relatado & Escopo em relação a este estudo \\
+\midrule
+Macinko \emph{et al.} \cite{macinko2010} & Municípios, 1999--2007 & Regressão em painel sobre adesão à ESF & Internações crônicas sensíveis 13\% menores com alta adesão à ESF & Explicativo; sem previsão fora da amostra \\
+Dourado \emph{et al.} \cite{dourado2011} & País, regiões, estados, 1999--2007 & Painel binomial negativo com efeitos fixos & Internações sensíveis caíram 24\%, 2,5 vezes mais rápido que as demais & Nível estadual; sem inferência espacial \\
+Rasella \emph{et al.} \cite{rasella2014} & 1.622 municípios, 2000--2009 & Painel binomial negativo com efeitos fixos & Cobertura consolidada da ESF: razão de taxas de mortalidade de 0,79 (doenças cardíacas) & Desfecho de mortalidade; municípios selecionados \\
+da Silva e Powell-Jackson \cite{dasilva2017} & 5.506 municípios, 2000--2014 & Painel em primeiras diferenças & Sem redução significativa em nenhuma das 19 condições & Nacional; explicativo \\
+Pinto e Giovanella \cite{pinto2018} & País, 2001--2016 & Série temporal ecológica & Taxa padronizada de internações sensíveis caiu 45\% & Apenas tendência nacional \\
+Mrejen \emph{et al.} \cite{mrejen2021} & 5.411 municípios, 2000--2014 & Painel com efeitos fixos & Qualidade da atenção primária associada a 4 de 24 desfechos & Explicativo; qualidade em vez de cobertura \\
+Hone \emph{et al.} \cite{hone2022} & 1,2 milhão de adultos, Rio de Janeiro, 2012--2016 & Coorte de Poisson multinível ponderada & Cada consulta na ESF: taxa de internações sensíveis 3\% menor & Nível individual; uma cidade \\
+Santos \emph{et al.} \cite{santos2023} & 3.500 municípios, 2010--2019 & Equações de estimação generalizadas & $-2$\% ao ano por 10 pontos de qualidade; $+6,4$\% por leito por 1.000 & Explicativo; sem previsão \\
+Bonfim \emph{et al.} \cite{bonfim2024} & Municípios do Paraná, 2014--2019 & Modelo bayesiano espaço-temporal & Razão $>2$ em quase metade dos municípios pequenos e médios & Um estado; causas cardiovasculares; sem alocação \\
+Oliveira \emph{et al.} \cite{oliveira2026} & País, estados, 2000--2022 & Série temporal ecológica & 56,3 milhões de internações sensíveis; estagnação em 2015--2019 & Apenas tendência nacional \\
+Este estudo & 5.570 municípios, 2015--2023 & Razão padronizada por idade e suavizada; inferência espacial com FDR; previsão temporal e LORO; teste retrospectivo de alocação & $R^2$ de 0,683 (MQO); AUC de 0,928; priorização 1,71 vez a uniforme com 30\% de cobertura, empatada com a ordenação pela taxa atual & Preditivo e operacional; tamanho de efeito suposto \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Os controles de vazamento importam para essa interpretação. A validação cruzada aleatória no mesmo painel deixaria um modelo ver os vizinhos e os anos futuros de um município durante o treino, e, com autocorrelação espacial de 0,30 a 0,38, esse vazamento poderia inflar o desempenho \cite{roberts2017}. A mesma autocorrelação poderia tornar estreitos demais os intervalos que reamostram municípios; o \emph{bootstrap} espacial em blocos, porém, produziu intervalos de largura semelhante e as mesmas conclusões. A separação temporal e o protocolo que deixa uma região de fora garantiram que o desempenho fosse medido em anos e regiões que os modelos não tinham visto, e o controle com alvo permutado ($R^2\approx 0$) é compatível com a ausência de vazamento.
+
+\subsection{Relevância para o Domínio}
+Três achados podem ser relacionados ao conhecimento estabelecido. Primeiro, o padrão regional da Fig.~\ref{fig:regions} é coerente com a interpretação de que as internações públicas medem o uso do SUS, além da doença. A razão de internação baixa do Sudeste coincide com a maior cobertura de planos privados, enquanto os óbitos, que o SIM registra universalmente, variam menos, e o coeficiente negativo da cobertura de planos no MQO (Tabela~\ref{tab:coef}) aponta na mesma direção. Por serem associações ecológicas, elas não estabelecem que a cobertura privada causa a menor razão de internação pública. Se a interpretação se sustentar, a situação se assemelha ao problema do indicador indireto descrito por Obermeyer \emph{et al.} \cite{obermeyer2019}: um ranking baseado apenas nas internações públicas poderia subpriorizar populações cuja necessidade é atendida em outro lugar ou não é atendida. O teste retrospectivo reforça essa preocupação: os rankings de internação e de óbito foram apenas fracamente concordantes, o ranking de internações alcançou quase os mesmos óbitos que a cobertura uniforme e cobriu menos os municípios grandes e com muitos beneficiários de planos, embora suas razões de óbito fossem semelhantes às do restante do país (Tabela~\ref{tab:need}). Incluir a razão de óbitos e a cobertura de planos como preditores não elimina esse risco. Um ranking composto que dá peso igual às internações previstas e aos óbitos previstos perdeu 4\% das internações evitadas e alcançou cerca de quatro pontos percentuais a mais dos óbitos, o que torna explícito para o gestor o equilíbrio entre os dois objetivos.
+
+Segundo, os aglomerados espaciais e o coeficiente positivo da defasagem espacial sugerem que alguns determinantes do excesso de internações atuam em escala maior que a do município. Candidatos plausíveis incluem as redes hospitalares regionais, os padrões de referência e as condições sociais compartilhadas, mas nenhum deles foi medido neste estudo. A interpretação é coerente com o papel das características sociais nas internações evitáveis relatado para o Brasil \cite{goncalves2016} e com a associação ambígua entre cobertura da ESF e internações \cite{dasilva2017}; se o excesso for regional, a cobertura municipal sozinha pode ser insuficiente para reduzi-lo.
+
+Terceiro, a persistência do ranking pode explicar por que regras simples tiveram bom desempenho. Os mesmos municípios tenderam a permanecer no topo, o que sugere que um programa poderia ser planejado por vários anos com uma lista relativamente estável. No teste retrospectivo, todo o ganho veio da priorização: ordenar pela taxa bruta atual evitou tantas internações quanto o ranking do MQO e um pouco mais que o ranking da MLP. Os modelos continuam úteis para o que a taxa atual não oferece, ou seja, previsões para municípios cujas taxas estão mudando, probabilidades calibradas (MLP) e uma decomposição transparente do ranking (MQO).
+
+\subsection{Utilidade Prática}
+O fluxo pode apoiar um gestor estadual ou federal em três etapas. A cada ano, após a divulgação dos arquivos do SIH e do SIM, o painel é atualizado e validado contra o TabNet; as razões suavizadas, o mapa LISA e a razão prevista para o ano seguinte são calculados; e uma lista ordenada é produzida junto com as internações esperadas por habitante. O gestor então escolhe o nível de cobertura e a regra de equidade. Com um ranking nacional, a lista é desenhada para maximizar as internações evitadas previstas; com uma cota estadual, cada unidade federativa recebe cobertura proporcional à sua população, a um custo de 3,6\% a 8,2\% das internações evitadas (4,4\% a 7,5\% com o ranking do MQO). Os componentes interpretáveis (a razão, seu valor suavizado, os valores dos vizinhos e a decomposição aditiva do MQO) permitem ao gestor verificar por que um município aparece no topo, e as marcações de auditoria identificam municípios cuja razão alta pode refletir artefatos de registro, e não necessidade. Como a razão atual previu melhor os municípios grandes que os modelos (Tabela~\ref{tab:count}), um gestor poderia ordenar os municípios grandes pela razão atual e usar o modelo sobretudo onde a razão atual é ruidosa; essa regra híbrida não foi testada.
+
+A escolha entre um ranking nacional e uma cota estadual é uma decisão de política que o modelo deve informar, mas não tomar. O ranking nacional pode ser preferível quando o programa é financiado pela União e o objetivo é o maior número de internações evitadas; a cota estadual pode ser preferível quando o programa é cofinanciado pelos estados ou quando a equidade regional é um objetivo explícito. No teste retrospectivo, o custo da cota foi menor com coberturas intermediária e alta (4,0\% a 4,8\% com 30\% e 3,6\% a 4,4\% com 50\%, conforme o modelo), o que sugere que a cobertura regional igualitária tem um custo de eficiência pequeno quando o programa já ultrapassou a fase piloto. Com 10\% de cobertura o custo é maior (7,5\% a 8,2\%), e uma fase piloto pode, com justificativa, concentrar-se nos maiores aglomerados antes da introdução da cota.
+
+A estrutura espacial também sugere um modelo regional de oferta. Como os municípios de alto risco formam aglomerados contíguos (Fig.~\ref{fig:lisa}), uma central de monitoramento remoto poderia atender vários municípios vizinhos que compartilham hospitais e fluxos de referência, o que poderia reduzir os custos fixos por pessoa coberta; essa hipótese exige dados de custo que não foram analisados aqui. Por fim, estimativas orçamentárias baseadas em internações evitadas podem ser mais informativas que estimativas baseadas em gasto hospitalar evitado: os municípios priorizados tiveram valores reembolsados por internação mais baixos (Tabela~\ref{tab:cost}), de modo que, no teste retrospectivo, o valor evitado cresceu menos que as internações evitadas.
+
+\subsection{Limitações}
+O estudo tem seis limitações principais.
+
+\subsubsection{Internações públicas não são doença}
+O SIH registra apenas internações no SUS. Municípios com alta cobertura de planos privados parecem ter carga menor, e a variável de cobertura de planos é um retrato atual, e não uma série anual. Os óbitos foram usados como desfecho menos dependente do acesso, mas medem a necessidade apenas em parte: um óbito por essas condições também reflete a qualidade do cuidado, e a razão de óbitos foi muito menos previsível que a razão de internação. A oferta de leitos hospitalares (CNES), a cobertura da atenção primária e uma série anual da cobertura de planos não estavam disponíveis nos dados analisados e, por isso, não foram testadas como preditores ou estratos; elas devem ser incluídas antes que o ranking seja usado para alocar recursos.
+
+\subsubsection{Efeito suposto da intervenção}
+Os riscos relativos dos cenários de alocação são suposições informadas por ensaios e metanálises em insuficiência cardíaca \cite{koehler2018}, \cite{scholte2023}; o efeito de um programa sobre as internações por diabetes, hipertensão e DPOC pode ser diferente. A razão entre as estratégias não depende do efeito suposto, mas os números absolutos dependem.
+
+\subsubsection{Simplificações de mensuração}
+A estrutura etária do Censo de 2022 foi aplicada a todos os anos. Uma análise de sensibilidade com uma estrutura interpolada mostrou mudanças desprezíveis, mas a suposição permanece. O estimador de Bayes empírico é global, e não espacial; um modelo bayesiano espacial completo \cite{besag1991}, \cite{riebler2016} poderia fornecer estimativas melhores para os municípios pequenos.
+
+\subsubsection{Artefatos de registro}
+Dos 166 municípios marcados para auditoria, 121 apresentam padrão compatível com artefatos de registro, embora um pequeno hospital dominante com permanências curtas também possa refletir uso genuíno de baixa complexidade. Removê-los reduziu a variância explicada de todos os modelos e a razão entre cobertura priorizada e uniforme (de 1,71 para 1,65 com 30\%), sem mudar a ordem das estratégias; ainda assim, sua natureza deve ser verificada antes da implantação.
+
+\subsubsection{Estabilidade e escopo dos modelos}
+A MLP foi menos estável que o MQO entre períodos de treino e ficou abaixo da persistência com corte em 2019. Os dois modelos aprendidos foram treinados na razão suavizada com peso igual por município; na escala das contagens, não superaram a persistência nos municípios grandes e erraram o total de internações em cerca de 8\%, em direções opostas. Não se avaliou um modelo ajustado diretamente às contagens com perda de Poisson e \emph{offset} $E$. Não houve busca de hiperparâmetros nem avaliação de conjuntos de árvores, e nenhum método de atribuição \emph{post hoc} foi aplicado à MLP.
+
+\subsubsection{Ausência de validação externa ou prospectiva}
+O teste retrospectivo usa as internações realizadas em 2023. Nenhum programa foi implantado, de modo que as internações evitadas são estimativas contrafactuais sob as suposições adotadas, e não desfechos observados.
+
+%=====================================================================
+\section{Conclusão e Perspectivas}
+\label{sec:conclusion}
+
+\subsection{Conclusão}
+Este estudo construiu um fluxo validado, nacional e totalmente público para medir, localizar, prever e valorar a carga municipal das condições crônicas sensíveis à atenção primária no Brasil. A carga padronizada por idade foi espacialmente agrupada em todos os anos e regiões, o risco do ano seguinte foi previsto com $R^2$ de 0,68, e os municípios de alto risco foram identificados com AUC de 0,93. Um modelo linear transparente teve desempenho igual ao de um conjunto de redes neurais na previsão e na alocação e foi mais estável; por isso, nós o propomos como referência para a ordenação operacional, sujeita a validação externa e prospectiva, com o conjunto de redes como opção quando forem necessárias probabilidades calibradas. Sob as suposições adotadas, priorizar municípios evitou de 1,4 a 2,6 vezes mais internações que a cobertura uniforme no teste retrospectivo de 2023 (1,4 a 2,4 vezes sem os municípios de auditoria) e alcançou de 94\% a 98\% do teto do oráculo, e uma cota estadual equalizou a cobertura regional a um custo de 3,6\% a 8,2\% desse ganho. Ordenar pela taxa atual alcançou o mesmo ganho que os modelos aprendidos, de modo que a principal mensagem operacional é priorizar, mesmo com a taxa bruta atual, a partir de um painel validado e auditado; os modelos acrescentam previsões para os municípios pequenos, calibração e transparência, e não mais internações evitadas. Na escala das contagens observadas de internações, os modelos aprendidos igualaram a persistência no conjunto e foram piores nos municípios com mais de 100.000 habitantes.
+
+\subsection{Perspectivas}
+Três linhas de trabalho decorrem desses resultados.
+\begin{enumerate}
+\item \emph{Melhor mensuração:} substituir o estimador global de Bayes empírico por um modelo bayesiano espacial, incluir a cobertura anual da atenção primária e indicadores socioeconômicos e analisar cada condição separadamente.
+\item \emph{Apoio à decisão:} disponibilizar o ranking anual, os mapas de aglomerados e as explicações aditivas em um painel para gestores estaduais e federais, com a regra de equidade como escolha explícita do usuário.
+\item \emph{Avaliação causal:} quando um programa de monitoramento remoto for implantado, usar o ranking para desenhar uma implantação escalonada ou aleatorizada, de modo que os riscos relativos supostos possam ser substituídos por riscos estimados.
+\end{enumerate}
+
+%=====================================================================
+\section*{Disponibilidade de Dados e Código}
+Todos os dados de entrada são públicos: microdados do SIH e do SIM do DATASUS \cite{datasus}, população e malhas do IBGE \cite{ibge} e cobertura de planos da ANS \cite{ans}. O código de extração, validação, modelagem e figuras está disponível em \insertdata{URL do repositório público, por exemplo no GitHub, com a tag ou o commit usado neste artigo}.
+
+\section*{Agradecimentos}
+\insertdata{agradecimentos institucionais.} De acordo com a política da IEEE Access sobre inteligência artificial, os autores declaram que \insertdata{nome e versão do sistema de IA} foi usado para \insertdata{descrever o uso, por exemplo, redigir e revisar o texto das Seções I a VI e preparar o código das figuras}. Os autores revisaram e verificaram todo o conteúdo, os números e as referências e assumem total responsabilidade pelo artigo.
+
+\section*{Contribuições dos Autores}
+\insertdata{papéis CRediT de cada autor: conceituação; metodologia; software; validação; análise formal; investigação; curadoria de dados; escrita do rascunho original; escrita, revisão e edição; visualização; supervisão; administração do projeto; obtenção de financiamento.}
+
+\section*{Declaração do Comitê de Ética}
+Este estudo usou apenas dados secundários públicos, anonimizados e agregados. \insertdata{confirmar a regra aplicável, por exemplo, dispensa de apreciação ética nos termos da Resolução CNS 510/2016 para pesquisa com informações de domínio público, ou o número de aprovação do comitê.}
+
+\section*{Consentimento Informado}
+Não se aplica: nenhum indivíduo foi contatado e nenhum dado identificável foi usado.
+
+\section*{Conflito de Interesses}
+\insertdata{os autores declaram não haver conflito de interesses (confirmar).}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\begin{IEEEbiographynophoto}{\insertdata{primeiro autor}}
+\insertdata{titulação com área, instituição, cidade e ano; cargo e vínculo atuais; interesses de pesquisa. Substituir este ambiente por IEEEbiography e uma fotografia de 1 pol. $\times$ 1,25 pol., se disponível.}
+\end{IEEEbiographynophoto}
+
+\begin{IEEEbiographynophoto}{\insertdata{segundo autor}}
+\insertdata{titulação, cargo atual e interesses de pesquisa.}
+\end{IEEEbiographynophoto}
+
+\begin{IEEEbiographynophoto}{\insertdata{terceiro autor}}
+\insertdata{titulação, cargo atual e interesses de pesquisa.}
+\end{IEEEbiographynophoto}
+
+\EOD
+
+\end{document}

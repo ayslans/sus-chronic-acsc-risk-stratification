@@ -1,0 +1,39 @@
+\begin{table}[htbp]
+\centering
+\caption{Bateria de validação da amostra e das análises}\label{tab:checklist}
+\scriptsize
+\begin{tabular}{c p{6.4cm} p{5.2cm} c}
+\toprule
+Grupo & Teste & Resultado & Situação \\ \midrule
+A & A1 partições presentes & 3159/3159 & \textsc{ok} \\
+A & A2 campos-chave inválidos (pior ano, SIH/SIM) & 0.27\% & \textsc{ok} \\
+A & A3 registros repetidos de longa permanência (excluídos) & 14,535 de 4,356,940 & \textsc{ok} \\
+A & A3 N\_AIH repetido entre AIHs tipo 1 & 0 & \textsc{ok} \\
+A & A4 residência ignorada (máx. UF) & 0.00\% & \textsc{ok} \\
+A & A4 internações de residentes de outra UF (máx. UF) & 15.2\% (DF) — contadas na UF de residência & \textsc{ok} \\
+A & A5 SIH × TabNet: maior diferença (UF × ano × condição) & 0.000\%; total 3,613,761 × 3,613,761 & \textsc{ok} \\
+A & A5 SIM × TabNet: maior diferença (UF × ano × condição) & 0.000\%; total 1,750,990 × 1,750,990 & \textsc{ok} \\
+B & B1 municípios a auditar (hospital dominante ou O/E ≥ 5) & 166 (121 por hospital dominante) & \textbf{atenção} \\
+B & B2 valor zero / permanência > 60 dias & 0.00\% / 0.21\% & \textsc{ok} \\
+B & B3 CID incompatível com idade & 0.489\% & \textsc{ok} \\
+B & B4 município-anos com O/E bruta > 5 & 1,072 (346 municípios) & \textbf{atenção} \\
+B & B4 municípios com ≥ 3 anos seguidos sem internação & 5 & \textsc{ok} \\
+B & B5 quebras de série > 50\% fora da pandemia & 0 & \textsc{ok} \\
+C & C1 soma municipal vs total UF (máx.) & 0.000\% & \textsc{ok} \\
+C & C2 Spearman O/E (estrutura fixa × interpolada), pior ano & 0.999 & \textsc{ok} \\
+C & C2 municípios que mudam de quartil superior, pior ano & 0.8\% & \textsc{ok} \\
+C & C3 municípios com população em todos os anos & 5,570–5,570 & \textsc{ok} \\
+D & D1 Moran internação entre vizinhanças & 0.342–0.375 & \textsc{ok} \\
+D & D2 clusters Alto-Alto que sobrevivem ao FDR & 82 de 511 & \textsc{ok} \\
+D & D3 R² MLP nas variantes & 0.587–0.681 & \textbf{atenção} \\
+D & D4 IC95\% da diferença de R² MLP − MQO & [-0.017; 0.008] & \textsc{ok} \\
+D & D4 IC95\% focalizar/uniforme (30\%) & [1.64; 1.74] & \textsc{ok} \\
+E & E1 R² com alvo embaralhado & MQO 0.009 / MLP (1 seed) -0.016 & \textsc{ok} \\
+E & E2 Brier / erro médio de calibração & 0.087 / 0.007 & \textsc{ok} \\
+E & E3 R² MLP por ano de corte (2019–2021) & 0.667–0.681 & \textbf{atenção} \\
+E & E4 AUC MLP ≥ persistência em todos os limiares & P75 0.928, P80 0.937, P90 0.959 & \textsc{ok} \\
+E & E5 ganho da focalização estável entre RR 0,95–0,80 & 1.69–1.69 & \textsc{ok} \\
+\bottomrule
+\end{tabular}
+\fonte{Elaboração própria (2026), com dados do DATASUS (SIH, SIM), IBGE e TabNet/DATASUS.}
+\end{table}

@@ -1,0 +1,213 @@
+{
+  "ufs": 27,
+  "municipios": 5570,
+  "anos": [
+    2015,
+    2023
+  ],
+  "internacoes_total": 4339630,
+  "obitos_total": 1750573,
+  "custo_total_bilhoes": 5.34,
+  "razao_regiao": {
+    "Centro-Oeste": {
+      "razao_int": 1.026,
+      "razao_obito": 1.032,
+      "cobertura_planos": 0.271
+    },
+    "Nordeste": {
+      "razao_int": 1.025,
+      "razao_obito": 1.06,
+      "cobertura_planos": 0.133
+    },
+    "Norte": {
+      "razao_int": 1.187,
+      "razao_obito": 1.061,
+      "cobertura_planos": 0.113
+    },
+    "Sudeste": {
+      "razao_int": 0.84,
+      "razao_obito": 0.922,
+      "cobertura_planos": 0.361
+    },
+    "Sul": {
+      "razao_int": 1.338,
+      "razao_obito": 1.095,
+      "cobertura_planos": 0.255
+    }
+  },
+  "moran_I_medio": 0.295,
+  "moran_anos_signif": 9,
+  "moran_regiao": {
+    "Centro-Oeste": {
+      "I_internacao": 0.119,
+      "I_obito": 0.103
+    },
+    "Nordeste": {
+      "I_internacao": 0.389,
+      "I_obito": 0.439
+    },
+    "Norte": {
+      "I_internacao": 0.308,
+      "I_obito": 0.255
+    },
+    "Sudeste": {
+      "I_internacao": 0.354,
+      "I_obito": 0.379
+    },
+    "Sul": {
+      "I_internacao": 0.306,
+      "I_obito": 0.39
+    }
+  },
+  "lisa_int": {
+    "Não significativo": 3984,
+    "Baixo-Baixo": 916,
+    "Alto-Alto": 511,
+    "Baixo-Alto": 118,
+    "Alto-Baixo": 41
+  },
+  "regressao": {
+    "Persistência": {
+      "RMSE": 0.646,
+      "MAE": 0.374,
+      "R2": 0.634,
+      "R2_pond_pop": 0.718
+    },
+    "MQO (NumPy)": {
+      "RMSE": 0.601,
+      "MAE": 0.351,
+      "R2": 0.683,
+      "R2_pond_pop": 0.752
+    },
+    "MLP seed 1": {
+      "RMSE": 0.625,
+      "MAE": 0.398,
+      "R2": 0.658,
+      "R2_pond_pop": 0.591
+    },
+    "MLP seed 2": {
+      "RMSE": 0.614,
+      "MAE": 0.368,
+      "R2": 0.67,
+      "R2_pond_pop": 0.715
+    },
+    "MLP seed 3": {
+      "RMSE": 0.626,
+      "MAE": 0.375,
+      "R2": 0.657,
+      "R2_pond_pop": 0.7
+    },
+    "MLP seed 4": {
+      "RMSE": 0.646,
+      "MAE": 0.415,
+      "R2": 0.635,
+      "R2_pond_pop": 0.592
+    },
+    "MLP seed 5": {
+      "RMSE": 0.633,
+      "MAE": 0.39,
+      "R2": 0.649,
+      "R2_pond_pop": 0.662
+    },
+    "MLP ensemble": {
+      "RMSE": 0.606,
+      "MAE": 0.364,
+      "R2": 0.678,
+      "R2_pond_pop": 0.719
+    }
+  },
+  "fora_da_regiao_R2": {
+    "Centro-Oeste": {
+      "MLP ensemble": 0.606,
+      "MQO (NumPy)": 0.606,
+      "Persistência": 0.525
+    },
+    "Nordeste": {
+      "MLP ensemble": 0.762,
+      "MQO (NumPy)": 0.746,
+      "Persistência": 0.678
+    },
+    "Norte": {
+      "MLP ensemble": 0.689,
+      "MQO (NumPy)": 0.674,
+      "Persistência": 0.64
+    },
+    "Sudeste": {
+      "MLP ensemble": 0.666,
+      "MQO (NumPy)": 0.655,
+      "Persistência": 0.613
+    },
+    "Sul": {
+      "MLP ensemble": 0.607,
+      "MQO (NumPy)": 0.615,
+      "Persistência": 0.566
+    }
+  },
+  "classificacao": {
+    "Persistência": {
+      "f1": 0.74,
+      "recall": 0.74,
+      "precision": 0.74,
+      "AUC": 0.918
+    },
+    "MLP seed 1": {
+      "f1": 0.749,
+      "recall": 0.758,
+      "precision": 0.74,
+      "AUC": 0.925
+    },
+    "MLP seed 2": {
+      "f1": 0.736,
+      "recall": 0.817,
+      "precision": 0.67,
+      "AUC": 0.923
+    },
+    "MLP seed 3": {
+      "f1": 0.733,
+      "recall": 0.669,
+      "precision": 0.81,
+      "AUC": 0.927
+    },
+    "MLP seed 4": {
+      "f1": 0.717,
+      "recall": 0.841,
+      "precision": 0.625,
+      "AUC": 0.92
+    },
+    "MLP seed 5": {
+      "f1": 0.748,
+      "recall": 0.759,
+      "precision": 0.737,
+      "AUC": 0.927
+    },
+    "MLP ensemble (limiar 0.39)": {
+      "f1": 0.748,
+      "recall": 0.775,
+      "precision": 0.724,
+      "AUC": 0.928
+    }
+  },
+  "backtest_rr090": {
+    "0.1": {
+      "MLP cota por UF": 11536.0,
+      "MLP nacional": 12570.0,
+      "Oráculo": 13312.0,
+      "Persistência": 12632.0,
+      "Uniforme": 4864.0
+    },
+    "0.3": {
+      "MLP cota por UF": 23674.0,
+      "MLP nacional": 24671.0,
+      "Oráculo": 25855.0,
+      "Persistência": 24898.0,
+      "Uniforme": 14591.0
+    },
+    "0.5": {
+      "MLP cota por UF": 32602.0,
+      "MLP nacional": 33834.0,
+      "Oráculo": 34841.0,
+      "Persistência": 34116.0,
+      "Uniforme": 24319.0
+    }
+  }
+}

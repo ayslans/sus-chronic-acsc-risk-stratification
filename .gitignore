@@ -1,0 +1,32 @@
+# dados e saídas são gerados pelo fluxo (ver README); nunca versionar microdados
+/data/*
+!/data/README.md
+!/data/external/
+/output/
+*.parquet
+*.tmp
+
+# biblioteca MLP de terceiros (UFSC), instalada localmente (ver README)
+/rna_mlp/
+
+# ambiente e ferramentas locais
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.claude/
+.env
+*.ps1
+/paperorchestra_input/
+
+# LaTeX
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.log
+!/results/analyses/*.log
+*.out
+*.run.xml
+*.toc
+*.loq

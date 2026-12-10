@@ -1,0 +1,487 @@
+uf,ano,grupo,internacoes_pipeline
+AC,2015,Diabetes,453
+AC,2015,Insuficiência cardíaca,395
+AC,2016,Diabetes,430
+AC,2016,Insuficiência cardíaca,369
+AC,2017,Diabetes,390
+AC,2017,Insuficiência cardíaca,392
+AC,2018,Diabetes,497
+AC,2018,Insuficiência cardíaca,418
+AC,2019,Diabetes,450
+AC,2019,Insuficiência cardíaca,317
+AC,2020,Diabetes,417
+AC,2020,Insuficiência cardíaca,203
+AC,2021,Diabetes,545
+AC,2021,Insuficiência cardíaca,293
+AC,2022,Diabetes,519
+AC,2022,Insuficiência cardíaca,345
+AC,2023,Diabetes,689
+AC,2023,Insuficiência cardíaca,464
+AL,2015,Diabetes,2046
+AL,2015,Insuficiência cardíaca,2888
+AL,2016,Diabetes,2084
+AL,2016,Insuficiência cardíaca,2703
+AL,2017,Diabetes,1967
+AL,2017,Insuficiência cardíaca,2525
+AL,2018,Diabetes,1643
+AL,2018,Insuficiência cardíaca,2439
+AL,2019,Diabetes,1782
+AL,2019,Insuficiência cardíaca,2629
+AL,2020,Diabetes,1396
+AL,2020,Insuficiência cardíaca,1513
+AL,2021,Diabetes,1420
+AL,2021,Insuficiência cardíaca,1537
+AL,2022,Diabetes,1152
+AL,2022,Insuficiência cardíaca,1494
+AL,2023,Diabetes,1072
+AL,2023,Insuficiência cardíaca,1645
+AM,2015,Diabetes,2153
+AM,2015,Insuficiência cardíaca,2156
+AM,2016,Diabetes,2184
+AM,2016,Insuficiência cardíaca,2158
+AM,2017,Diabetes,2547
+AM,2017,Insuficiência cardíaca,2019
+AM,2018,Diabetes,2923
+AM,2018,Insuficiência cardíaca,2625
+AM,2019,Diabetes,3046
+AM,2019,Insuficiência cardíaca,2807
+AM,2020,Diabetes,2582
+AM,2020,Insuficiência cardíaca,2100
+AM,2021,Diabetes,3253
+AM,2021,Insuficiência cardíaca,2304
+AM,2022,Diabetes,4002
+AM,2022,Insuficiência cardíaca,3057
+AM,2023,Diabetes,3668
+AM,2023,Insuficiência cardíaca,4444
+AP,2015,Diabetes,290
+AP,2015,Insuficiência cardíaca,364
+AP,2016,Diabetes,270
+AP,2016,Insuficiência cardíaca,287
+AP,2017,Diabetes,259
+AP,2017,Insuficiência cardíaca,263
+AP,2018,Diabetes,306
+AP,2018,Insuficiência cardíaca,233
+AP,2019,Diabetes,274
+AP,2019,Insuficiência cardíaca,267
+AP,2020,Diabetes,223
+AP,2020,Insuficiência cardíaca,205
+AP,2021,Diabetes,343
+AP,2021,Insuficiência cardíaca,264
+AP,2022,Diabetes,363
+AP,2022,Insuficiência cardíaca,231
+AP,2023,Diabetes,528
+AP,2023,Insuficiência cardíaca,343
+BA,2015,Diabetes,15377
+BA,2015,Insuficiência cardíaca,17674
+BA,2016,Diabetes,11318
+BA,2016,Insuficiência cardíaca,15867
+BA,2017,Diabetes,11049
+BA,2017,Insuficiência cardíaca,15104
+BA,2018,Diabetes,10892
+BA,2018,Insuficiência cardíaca,14128
+BA,2019,Diabetes,11324
+BA,2019,Insuficiência cardíaca,14193
+BA,2020,Diabetes,11054
+BA,2020,Insuficiência cardíaca,11883
+BA,2021,Diabetes,11441
+BA,2021,Insuficiência cardíaca,12036
+BA,2022,Diabetes,11190
+BA,2022,Insuficiência cardíaca,13297
+BA,2023,Diabetes,11154
+BA,2023,Insuficiência cardíaca,14870
+CE,2015,Diabetes,4552
+CE,2015,Insuficiência cardíaca,7953
+CE,2016,Diabetes,4273
+CE,2016,Insuficiência cardíaca,7433
+CE,2017,Diabetes,4274
+CE,2017,Insuficiência cardíaca,7339
+CE,2018,Diabetes,4716
+CE,2018,Insuficiência cardíaca,7030
+CE,2019,Diabetes,5062
+CE,2019,Insuficiência cardíaca,6833
+CE,2020,Diabetes,4485
+CE,2020,Insuficiência cardíaca,5156
+CE,2021,Diabetes,4836
+CE,2021,Insuficiência cardíaca,5202
+CE,2022,Diabetes,5252
+CE,2022,Insuficiência cardíaca,7449
+CE,2023,Diabetes,5314
+CE,2023,Insuficiência cardíaca,6875
+DF,2015,Diabetes,1444
+DF,2015,Insuficiência cardíaca,2810
+DF,2016,Diabetes,1530
+DF,2016,Insuficiência cardíaca,2438
+DF,2017,Diabetes,1461
+DF,2017,Insuficiência cardíaca,2601
+DF,2018,Diabetes,1666
+DF,2018,Insuficiência cardíaca,2474
+DF,2019,Diabetes,1691
+DF,2019,Insuficiência cardíaca,2097
+DF,2020,Diabetes,1470
+DF,2020,Insuficiência cardíaca,1553
+DF,2021,Diabetes,1497
+DF,2021,Insuficiência cardíaca,1656
+DF,2022,Diabetes,1676
+DF,2022,Insuficiência cardíaca,1851
+DF,2023,Diabetes,1672
+DF,2023,Insuficiência cardíaca,1664
+ES,2015,Diabetes,2623
+ES,2015,Insuficiência cardíaca,3389
+ES,2016,Diabetes,2448
+ES,2016,Insuficiência cardíaca,3695
+ES,2017,Diabetes,2362
+ES,2017,Insuficiência cardíaca,3606
+ES,2018,Diabetes,2280
+ES,2018,Insuficiência cardíaca,3393
+ES,2019,Diabetes,2369
+ES,2019,Insuficiência cardíaca,3338
+ES,2020,Diabetes,2439
+ES,2020,Insuficiência cardíaca,3107
+ES,2021,Diabetes,2541
+ES,2021,Insuficiência cardíaca,3619
+ES,2022,Diabetes,2217
+ES,2022,Insuficiência cardíaca,4083
+ES,2023,Diabetes,2396
+ES,2023,Insuficiência cardíaca,4249
+GO,2015,Diabetes,4276
+GO,2015,Insuficiência cardíaca,7511
+GO,2016,Diabetes,3679
+GO,2016,Insuficiência cardíaca,7030
+GO,2017,Diabetes,3795
+GO,2017,Insuficiência cardíaca,6331
+GO,2018,Diabetes,3442
+GO,2018,Insuficiência cardíaca,5852
+GO,2019,Diabetes,3654
+GO,2019,Insuficiência cardíaca,5589
+GO,2020,Diabetes,3565
+GO,2020,Insuficiência cardíaca,4907
+GO,2021,Diabetes,3508
+GO,2021,Insuficiência cardíaca,4843
+GO,2022,Diabetes,3905
+GO,2022,Insuficiência cardíaca,5840
+GO,2023,Diabetes,3996
+GO,2023,Insuficiência cardíaca,6345
+MA,2015,Diabetes,8752
+MA,2015,Insuficiência cardíaca,4120
+MA,2016,Diabetes,7619
+MA,2016,Insuficiência cardíaca,3596
+MA,2017,Diabetes,8964
+MA,2017,Insuficiência cardíaca,4048
+MA,2018,Diabetes,9627
+MA,2018,Insuficiência cardíaca,3799
+MA,2019,Diabetes,10445
+MA,2019,Insuficiência cardíaca,3543
+MA,2020,Diabetes,8350
+MA,2020,Insuficiência cardíaca,2618
+MA,2021,Diabetes,9544
+MA,2021,Insuficiência cardíaca,2964
+MA,2022,Diabetes,10893
+MA,2022,Insuficiência cardíaca,4656
+MA,2023,Diabetes,10426
+MA,2023,Insuficiência cardíaca,4430
+MG,2015,Diabetes,15539
+MG,2015,Insuficiência cardíaca,31932
+MG,2016,Diabetes,14804
+MG,2016,Insuficiência cardíaca,31063
+MG,2017,Diabetes,15695
+MG,2017,Insuficiência cardíaca,30801
+MG,2018,Diabetes,16158
+MG,2018,Insuficiência cardíaca,30140
+MG,2019,Diabetes,16501
+MG,2019,Insuficiência cardíaca,30016
+MG,2020,Diabetes,16561
+MG,2020,Insuficiência cardíaca,27039
+MG,2021,Diabetes,16047
+MG,2021,Insuficiência cardíaca,24757
+MG,2022,Diabetes,17557
+MG,2022,Insuficiência cardíaca,30099
+MG,2023,Diabetes,17541
+MG,2023,Insuficiência cardíaca,30086
+MS,2015,Diabetes,1713
+MS,2015,Insuficiência cardíaca,2428
+MS,2016,Diabetes,1651
+MS,2016,Insuficiência cardíaca,2608
+MS,2017,Diabetes,1882
+MS,2017,Insuficiência cardíaca,2619
+MS,2018,Diabetes,2071
+MS,2018,Insuficiência cardíaca,2437
+MS,2019,Diabetes,2006
+MS,2019,Insuficiência cardíaca,2515
+MS,2020,Diabetes,1905
+MS,2020,Insuficiência cardíaca,2230
+MS,2021,Diabetes,1764
+MS,2021,Insuficiência cardíaca,2060
+MS,2022,Diabetes,1890
+MS,2022,Insuficiência cardíaca,3053
+MS,2023,Diabetes,1961
+MS,2023,Insuficiência cardíaca,3323
+MT,2015,Diabetes,2486
+MT,2015,Insuficiência cardíaca,3571
+MT,2016,Diabetes,2213
+MT,2016,Insuficiência cardíaca,3817
+MT,2017,Diabetes,2092
+MT,2017,Insuficiência cardíaca,3894
+MT,2018,Diabetes,1929
+MT,2018,Insuficiência cardíaca,3774
+MT,2019,Diabetes,1999
+MT,2019,Insuficiência cardíaca,3255
+MT,2020,Diabetes,1807
+MT,2020,Insuficiência cardíaca,2856
+MT,2021,Diabetes,1865
+MT,2021,Insuficiência cardíaca,2534
+MT,2022,Diabetes,2012
+MT,2022,Insuficiência cardíaca,2813
+MT,2023,Diabetes,2043
+MT,2023,Insuficiência cardíaca,2954
+PA,2015,Diabetes,5900
+PA,2015,Insuficiência cardíaca,5080
+PA,2016,Diabetes,5684
+PA,2016,Insuficiência cardíaca,4424
+PA,2017,Diabetes,5958
+PA,2017,Insuficiência cardíaca,4818
+PA,2018,Diabetes,6190
+PA,2018,Insuficiência cardíaca,4843
+PA,2019,Diabetes,6611
+PA,2019,Insuficiência cardíaca,4819
+PA,2020,Diabetes,5869
+PA,2020,Insuficiência cardíaca,3610
+PA,2021,Diabetes,6208
+PA,2021,Insuficiência cardíaca,3841
+PA,2022,Diabetes,7163
+PA,2022,Insuficiência cardíaca,5135
+PA,2023,Diabetes,6988
+PA,2023,Insuficiência cardíaca,5749
+PB,2015,Diabetes,3124
+PB,2015,Insuficiência cardíaca,3098
+PB,2016,Diabetes,2869
+PB,2016,Insuficiência cardíaca,3190
+PB,2017,Diabetes,3002
+PB,2017,Insuficiência cardíaca,3222
+PB,2018,Diabetes,3019
+PB,2018,Insuficiência cardíaca,2817
+PB,2019,Diabetes,2673
+PB,2019,Insuficiência cardíaca,2733
+PB,2020,Diabetes,2329
+PB,2020,Insuficiência cardíaca,1905
+PB,2021,Diabetes,2904
+PB,2021,Insuficiência cardíaca,1816
+PB,2022,Diabetes,3486
+PB,2022,Insuficiência cardíaca,2370
+PB,2023,Diabetes,3272
+PB,2023,Insuficiência cardíaca,2517
+PE,2015,Diabetes,5382
+PE,2015,Insuficiência cardíaca,8594
+PE,2016,Diabetes,5317
+PE,2016,Insuficiência cardíaca,8664
+PE,2017,Diabetes,5342
+PE,2017,Insuficiência cardíaca,9115
+PE,2018,Diabetes,5494
+PE,2018,Insuficiência cardíaca,8904
+PE,2019,Diabetes,5420
+PE,2019,Insuficiência cardíaca,8629
+PE,2020,Diabetes,5095
+PE,2020,Insuficiência cardíaca,6583
+PE,2021,Diabetes,5659
+PE,2021,Insuficiência cardíaca,7572
+PE,2022,Diabetes,5883
+PE,2022,Insuficiência cardíaca,10249
+PE,2023,Diabetes,5410
+PE,2023,Insuficiência cardíaca,10170
+PI,2015,Diabetes,4336
+PI,2015,Insuficiência cardíaca,4461
+PI,2016,Diabetes,3861
+PI,2016,Insuficiência cardíaca,4845
+PI,2017,Diabetes,3512
+PI,2017,Insuficiência cardíaca,4423
+PI,2018,Diabetes,3446
+PI,2018,Insuficiência cardíaca,4335
+PI,2019,Diabetes,3345
+PI,2019,Insuficiência cardíaca,4251
+PI,2020,Diabetes,2719
+PI,2020,Insuficiência cardíaca,3539
+PI,2021,Diabetes,2787
+PI,2021,Insuficiência cardíaca,3874
+PI,2022,Diabetes,2827
+PI,2022,Insuficiência cardíaca,3962
+PI,2023,Diabetes,2716
+PI,2023,Insuficiência cardíaca,3591
+PR,2015,Diabetes,7652
+PR,2015,Insuficiência cardíaca,21456
+PR,2016,Diabetes,7248
+PR,2016,Insuficiência cardíaca,22665
+PR,2017,Diabetes,7695
+PR,2017,Insuficiência cardíaca,21564
+PR,2018,Diabetes,7832
+PR,2018,Insuficiência cardíaca,22350
+PR,2019,Diabetes,7833
+PR,2019,Insuficiência cardíaca,22716
+PR,2020,Diabetes,7095
+PR,2020,Insuficiência cardíaca,19604
+PR,2021,Diabetes,6945
+PR,2021,Insuficiência cardíaca,15933
+PR,2022,Diabetes,7084
+PR,2022,Insuficiência cardíaca,19138
+PR,2023,Diabetes,7167
+PR,2023,Insuficiência cardíaca,19004
+RJ,2015,Diabetes,7926
+RJ,2015,Insuficiência cardíaca,13931
+RJ,2016,Diabetes,7322
+RJ,2016,Insuficiência cardíaca,12774
+RJ,2017,Diabetes,7184
+RJ,2017,Insuficiência cardíaca,10705
+RJ,2018,Diabetes,7426
+RJ,2018,Insuficiência cardíaca,9999
+RJ,2019,Diabetes,7770
+RJ,2019,Insuficiência cardíaca,9997
+RJ,2020,Diabetes,7271
+RJ,2020,Insuficiência cardíaca,8175
+RJ,2021,Diabetes,7068
+RJ,2021,Insuficiência cardíaca,8816
+RJ,2022,Diabetes,8314
+RJ,2022,Insuficiência cardíaca,12703
+RJ,2023,Diabetes,9112
+RJ,2023,Insuficiência cardíaca,12516
+RN,2015,Diabetes,2442
+RN,2015,Insuficiência cardíaca,1664
+RN,2016,Diabetes,2952
+RN,2016,Insuficiência cardíaca,1425
+RN,2017,Diabetes,2750
+RN,2017,Insuficiência cardíaca,1310
+RN,2018,Diabetes,2632
+RN,2018,Insuficiência cardíaca,1373
+RN,2019,Diabetes,2725
+RN,2019,Insuficiência cardíaca,1373
+RN,2020,Diabetes,2320
+RN,2020,Insuficiência cardíaca,1128
+RN,2021,Diabetes,2230
+RN,2021,Insuficiência cardíaca,1193
+RN,2022,Diabetes,2282
+RN,2022,Insuficiência cardíaca,1520
+RN,2023,Diabetes,2529
+RN,2023,Insuficiência cardíaca,1579
+RO,2015,Diabetes,1879
+RO,2015,Insuficiência cardíaca,1711
+RO,2016,Diabetes,1787
+RO,2016,Insuficiência cardíaca,1799
+RO,2017,Diabetes,1869
+RO,2017,Insuficiência cardíaca,1718
+RO,2018,Diabetes,2060
+RO,2018,Insuficiência cardíaca,1666
+RO,2019,Diabetes,1789
+RO,2019,Insuficiência cardíaca,1495
+RO,2020,Diabetes,1749
+RO,2020,Insuficiência cardíaca,1540
+RO,2021,Diabetes,1874
+RO,2021,Insuficiência cardíaca,1359
+RO,2022,Diabetes,1715
+RO,2022,Insuficiência cardíaca,1520
+RO,2023,Diabetes,1753
+RO,2023,Insuficiência cardíaca,1695
+RR,2015,Diabetes,596
+RR,2015,Insuficiência cardíaca,372
+RR,2016,Diabetes,595
+RR,2016,Insuficiência cardíaca,399
+RR,2017,Diabetes,579
+RR,2017,Insuficiência cardíaca,440
+RR,2018,Diabetes,575
+RR,2018,Insuficiência cardíaca,379
+RR,2019,Diabetes,762
+RR,2019,Insuficiência cardíaca,400
+RR,2020,Diabetes,526
+RR,2020,Insuficiência cardíaca,312
+RR,2021,Diabetes,554
+RR,2021,Insuficiência cardíaca,295
+RR,2022,Diabetes,541
+RR,2022,Insuficiência cardíaca,401
+RR,2023,Diabetes,553
+RR,2023,Insuficiência cardíaca,418
+RS,2015,Diabetes,9581
+RS,2015,Insuficiência cardíaca,17461
+RS,2016,Diabetes,8929
+RS,2016,Insuficiência cardíaca,17127
+RS,2017,Diabetes,8579
+RS,2017,Insuficiência cardíaca,16770
+RS,2018,Diabetes,8313
+RS,2018,Insuficiência cardíaca,15906
+RS,2019,Diabetes,8026
+RS,2019,Insuficiência cardíaca,16168
+RS,2020,Diabetes,7158
+RS,2020,Insuficiência cardíaca,14742
+RS,2021,Diabetes,6800
+RS,2021,Insuficiência cardíaca,13306
+RS,2022,Diabetes,7322
+RS,2022,Insuficiência cardíaca,15525
+RS,2023,Diabetes,7403
+RS,2023,Insuficiência cardíaca,15973
+SC,2015,Diabetes,4535
+SC,2015,Insuficiência cardíaca,9650
+SC,2016,Diabetes,4715
+SC,2016,Insuficiência cardíaca,9985
+SC,2017,Diabetes,4510
+SC,2017,Insuficiência cardíaca,9730
+SC,2018,Diabetes,4543
+SC,2018,Insuficiência cardíaca,9110
+SC,2019,Diabetes,4487
+SC,2019,Insuficiência cardíaca,9051
+SC,2020,Diabetes,3706
+SC,2020,Insuficiência cardíaca,7055
+SC,2021,Diabetes,3689
+SC,2021,Insuficiência cardíaca,6484
+SC,2022,Diabetes,4097
+SC,2022,Insuficiência cardíaca,8310
+SC,2023,Diabetes,4229
+SC,2023,Insuficiência cardíaca,8490
+SE,2015,Diabetes,1007
+SE,2015,Insuficiência cardíaca,903
+SE,2016,Diabetes,1073
+SE,2016,Insuficiência cardíaca,1014
+SE,2017,Diabetes,1125
+SE,2017,Insuficiência cardíaca,982
+SE,2018,Diabetes,1185
+SE,2018,Insuficiência cardíaca,832
+SE,2019,Diabetes,960
+SE,2019,Insuficiência cardíaca,879
+SE,2020,Diabetes,1088
+SE,2020,Insuficiência cardíaca,668
+SE,2021,Diabetes,1141
+SE,2021,Insuficiência cardíaca,687
+SE,2022,Diabetes,1042
+SE,2022,Insuficiência cardíaca,971
+SE,2023,Diabetes,1109
+SE,2023,Insuficiência cardíaca,1160
+SP,2015,Diabetes,21245
+SP,2015,Insuficiência cardíaca,42145
+SP,2016,Diabetes,20592
+SP,2016,Insuficiência cardíaca,41816
+SP,2017,Diabetes,21531
+SP,2017,Insuficiência cardíaca,41246
+SP,2018,Diabetes,21853
+SP,2018,Insuficiência cardíaca,38552
+SP,2019,Diabetes,22193
+SP,2019,Insuficiência cardíaca,38843
+SP,2020,Diabetes,20404
+SP,2020,Insuficiência cardíaca,34460
+SP,2021,Diabetes,20629
+SP,2021,Insuficiência cardíaca,33386
+SP,2022,Diabetes,21841
+SP,2022,Insuficiência cardíaca,40641
+SP,2023,Diabetes,22529
+SP,2023,Insuficiência cardíaca,41387
+TO,2015,Diabetes,1126
+TO,2015,Insuficiência cardíaca,1186
+TO,2016,Diabetes,1135
+TO,2016,Insuficiência cardíaca,1269
+TO,2017,Diabetes,919
+TO,2017,Insuficiência cardíaca,1139
+TO,2018,Diabetes,907
+TO,2018,Insuficiência cardíaca,1025
+TO,2019,Diabetes,1079
+TO,2019,Insuficiência cardíaca,1091
+TO,2020,Diabetes,1063
+TO,2020,Insuficiência cardíaca,1002
+TO,2021,Diabetes,996
+TO,2021,Insuficiência cardíaca,822
+TO,2022,Diabetes,1100
+TO,2022,Insuficiência cardíaca,1080
+TO,2023,Diabetes,1086
+TO,2023,Insuficiência cardíaca,1087

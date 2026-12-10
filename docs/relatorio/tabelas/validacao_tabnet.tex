@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\caption{Comparação externa com o TabNet/DATASUS, 2015--2023, por UF de residência}\label{tab:tabnet}
+\small
+\begin{tabular}{llrrrr}
+\toprule
+Sistema & Condição & Pipeline & TabNet & Diferença & Maior dif. UF × ano \\ \midrule
+SIH & Diabetes & 1.196.585 & 1.196.585 & +0 & 0,000\% \\
+SIH & Hipertensão & 632.445 & 632.445 & +0 & 0,000\% \\
+SIH & Insuficiência cardíaca & 1.784.731 & 1.784.731 & +0 & 0,000\% \\
+SIM & DPOC & 352.842 & 352.842 & +0 & 0,000\% \\
+SIM & Diabetes & 616.534 & 616.534 & +0 & 0,000\% \\
+SIM & Hipertensão & 521.217 & 521.217 & +0 & 0,000\% \\
+SIM & Insuficiência cardíaca & 260.397 & 260.397 & +0 & 0,000\% \\
+\bottomrule
+\end{tabular}
+\fonte{Elaboração própria (2026), com dados do DATASUS (SIH, SIM) e do TabNet.}
+\nota{SIH: internações (AIH tipo 1) por ano de processamento. SIM: óbitos por ano do óbito. A DPOC do SIH não é comparável, pois o TabNet a agrega a J40--J43.}
+\end{table}

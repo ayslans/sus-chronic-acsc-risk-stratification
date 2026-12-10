@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\caption{Brasil: classificação do quartil superior de risco em $t+1$ (teste 2022--2023)}\label{tab:br-classificacao}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Modelo & Acurácia & Precisão & Sensibilidade & Especificidade & F1 & AUC \\ \midrule
+Persistência & 0,870 & 0,740 & 0,740 & 0,913 & 0,740 & 0,918 \\
+MLP seed 1 & 0,873 & 0,740 & 0,758 & 0,911 & 0,749 & 0,925 \\
+MLP seed 2 & 0,854 & 0,670 & 0,817 & 0,866 & 0,736 & 0,923 \\
+MLP seed 3 & 0,878 & 0,810 & 0,669 & 0,948 & 0,733 & 0,927 \\
+MLP seed 4 & 0,834 & 0,625 & 0,841 & 0,832 & 0,717 & 0,920 \\
+MLP seed 5 & 0,872 & 0,737 & 0,759 & 0,910 & 0,748 & 0,927 \\
+MLP ensemble (limiar 0.39) & 0,870 & 0,724 & 0,775 & 0,901 & 0,748 & 0,928 \\
+\bottomrule
+\end{tabular}
+\fonte{Elaboração própria (2026), com dados do DATASUS (SIH, SIM).}
+\end{table}
