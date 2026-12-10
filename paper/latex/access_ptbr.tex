@@ -76,7 +76,7 @@ Os dados recentes indicam a dimensão do problema. Entre 2015 e 2023, os residen
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=\textwidth]{figures/fig_burden.pdf}
+\includegraphics[width=\textwidth]{figures_pt/fig_burden.pdf}
 \caption{\textbf{Carga das condições crônicas sensíveis à atenção primária no Brasil, 2015--2023.} (a) Taxa bruta de internação no SUS por condição. (b) Razão de internação observado/esperado (O/E) padronizada por idade, por região; linha tracejada: expectativa nacional. Faixa cinza: anos de pandemia. A insuficiência cardíaca responde pela maior parcela das internações, e as diferenças regionais persistem após a padronização por idade.}
 \label{fig:burden}
 \end{figure*}
@@ -133,7 +133,7 @@ O estudo avança pela cadeia de hipóteses da Fig.~\ref{fig:pipeline}, em que ca
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=\textwidth]{figures/fig_pipeline.pdf}
+\includegraphics[width=\textwidth]{figures_pt/fig_pipeline.pdf}
 \caption{\textbf{Fluxo metodológico.} Os microdados públicos são validados, padronizados por idade e suavizados, analisados quanto à estrutura espacial, usados para prever o risco do ano seguinte com validação temporal e com validação que deixa uma região de fora (LORO) e usados para comparar estratégias de alocação em um teste retrospectivo de 2023.}
 \label{fig:pipeline}
 \end{figure*}
@@ -437,7 +437,7 @@ A razão suavizada do período se distribui entre os municípios como mostra a F
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=\columnwidth]{figures/fig_oe_dist.pdf}
+\includegraphics[width=\columnwidth]{figures_pt/fig_oe_dist.pdf}
 \caption{\textbf{Distribuição da razão de internação suavizada, 2015--2023.} Valores acima de 5 aparecem em 5. Linha tracejada: expectativa; linha pontilhada: percentil 75, que define a classe de alto risco. A cauda direita justifica o encolhimento por Bayes empírico e a auditoria dos municípios extremos.}
 \label{fig:oedist}
 \end{figure}
@@ -447,7 +447,7 @@ Quando as razões de internação e de óbito são postas ao lado da cobertura d
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=\columnwidth]{figures/fig_regions.pdf}
+\includegraphics[width=\columnwidth]{figures_pt/fig_regions.pdf}
 \caption{\textbf{Razões de internação e de óbito e cobertura de planos privados por região, 2015--2023.} Barras: razões padronizadas por idade (linha tracejada: expectativa); losangos: cobertura de planos privados. A razão baixa do Sudeste coincide com a maior cobertura, enquanto o Sul apresenta excesso nos dois desfechos.}
 \label{fig:regions}
 \end{figure}
@@ -492,7 +492,7 @@ Os aglomerados locais aparecem na Fig.~\ref{fig:lisa}. Com $p<0{,}05$, 511 munic
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=\columnwidth]{figures/fig_lisa.pdf}
+\includegraphics[width=\columnwidth]{figures_pt/fig_lisa.pdf}
 \caption{\textbf{Aglomerados locais da razão de internação suavizada, 2015--2023.} Classes LISA com pseudo $p<0{,}05$, sem correção da FDR (999 permutações, contiguidade Queen); contagens entre parênteses. Após a correção da taxa de falsas descobertas, permanecem 82 municípios alto-alto e 397 baixo-baixo.}
 \label{fig:lisa}
 \end{figure}
@@ -583,7 +583,7 @@ A validação que deixa uma região de fora (Fig.~\ref{fig:lorr}) avaliou o dese
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=\columnwidth]{figures/fig_lorr.pdf}
+\includegraphics[width=\columnwidth]{figures_pt/fig_lorr.pdf}
 \caption{\textbf{Validação que deixa uma região de fora.} $R^2$ quando os modelos treinados em quatro regiões (anos-alvo até 2021) são testados na quinta (2022--2023). Os modelos aprendidos superam a persistência em todas as regiões; MLP e MQO diferem em no máximo 0,016.}
 \label{fig:lorr}
 \end{figure}
@@ -619,7 +619,7 @@ Qualquer que fosse o percentil usado para definir o alto risco, a AUC do conjunt
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=0.75\columnwidth]{figures/fig_calibration.pdf}
+\includegraphics[width=0.75\columnwidth]{figures_pt/fig_calibration.pdf}
 \caption{\textbf{Calibração do classificador do quartil superior no conjunto de teste.} Cada ponto é um decil da probabilidade prevista (1.114 municípios-ano). Erro absoluto médio de 0,007; escore de Brier de 0,087.}
 \label{fig:calib}
 \end{figure}
@@ -632,7 +632,7 @@ As matrizes de confusão da Fig.~\ref{fig:confusion} mostram onde os modelos ace
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=\columnwidth]{figures/fig_confusion.pdf}
+\includegraphics[width=\columnwidth]{figures_pt/fig_confusion.pdf}
 \caption{\textbf{Matrizes de confusão da classificação do quartil superior, teste 2022--2023.} Linhas: classe observada; colunas: classe prevista. O conjunto de MLPs encontra 98 municípios de alto risco a mais que a persistência, com 99 falsos alarmes a mais.}
 \label{fig:confusion}
 \end{figure}
@@ -720,7 +720,7 @@ Os municípios de auditoria contribuíram de forma desproporcional para as inter
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=\textwidth]{figures/fig_targeting.pdf}
+\includegraphics[width=\textwidth]{figures_pt/fig_targeting.pdf}
 \caption{\textbf{Eficiência e equidade das estratégias de alocação no teste retrospectivo de 2023.} (a) Internações evitadas com $\rho=0{,}90$ por cobertura nacional (rankings da MLP; ver a Tabela~\ref{tab:targeting} para o MQO). (b) Parcela de cada região coberta quando 30\% da população nacional é coberta: um ranking nacional concentra a cobertura no Sul, e uma cota estadual a equaliza.}
 \label{fig:targeting}
 \end{figure*}
@@ -816,7 +816,7 @@ O mapa da razão prevista para 2024 (Fig.~\ref{fig:pred2024}) apresenta distribu
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=\columnwidth]{figures/fig_pred2024.pdf}
+\includegraphics[width=\columnwidth]{figures_pt/fig_pred2024.pdf}
 \caption{\textbf{Razão de internação prevista para 2024 por município.} Conjunto de MLPs retreinado com todos os anos-alvo até 2023; contagens das classes entre parênteses. Os municípios acima de 1,75 formam aglomerados semelhantes aos aglomerados LISA históricos.}
 \label{fig:pred2024}
 \end{figure}

@@ -1,0 +1,29 @@
+% Fonte autônoma da Fig. 2 em português (compilada à parte porque o TikZ conflita com ieeeaccess.cls).
+\documentclass[border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  node distance=4mm and 5mm,
+  box/.style={draw, rounded corners=2pt, align=center, font=\scriptsize, minimum height=10mm, text width=27mm, fill=white},
+  stage/.style={font=\scriptsize\bfseries, align=center},
+  arr/.style={-{Stealth[length=2mm]}, thick}]
+\node[box] (src) {Microdados públicos\\SIH-RD, SIM-DO\\IBGE, ANS\\2015--2023};
+\node[box, right=of src] (val) {Agregação por\\residência $\times$ ano\\$\times$ condição $\times$ idade\\28 verificações};
+\node[box, right=of val] (std) {Padronização indireta\\por idade (O/E)\\Suavização por\\Bayes empírico};
+\node[box, right=of std] (sp) {Grafo de contiguidade Queen\\$I$ de Moran global\\LISA + FDR};
+\node[box, below=9mm of sp] (pred) {Preditores em $t$ $\to$ O/E em $t{+}1$\\Persistência, MQO, MLP, GBM\\Separação temporal + LORO};
+\node[box, left=of pred] (eval) {RMSE, MAE, $R^2$\\F1, AUC, calibração\\IC de 95\% por \emph{bootstrap}};
+\node[box, left=of eval] (cen) {Teste retrospectivo 2023\\estratégias de alocação\\cobertura $\times$ RR suposto};
+\node[box, left=of cen] (out) {Internações evitadas\\eficiência e equidade\\regional};
+\draw[arr] (src) -- (val); \draw[arr] (val) -- (std); \draw[arr] (std) -- (sp);
+\draw[arr] (sp) -- (pred); \draw[arr] (pred) -- (eval); \draw[arr] (eval) -- (cen); \draw[arr] (cen) -- (out);
+\node[stage, above=1mm of src] {Dados};
+\node[stage, above=1mm of std] {1. Medir};
+\node[stage, above=1mm of sp] {2. Localizar};
+\node[stage, below=1mm of pred] {3. Prever};
+\node[stage, below=1mm of cen] {4. Valorar};
+\end{tikzpicture}
+\end{document}
