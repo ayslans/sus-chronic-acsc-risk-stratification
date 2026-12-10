@@ -1,4 +1,4 @@
-# Estratificação Municipal de Risco das Condições Crônicas Sensíveis à Atenção Primária no Brasil: Estrutura Espacial, Predição e Priorização do Cuidado Digital
+# Estratificação Municipal de Risco das Condições Crônicas Sensíveis à Atenção Primária no Brasil: Estrutura Espacial, Predição e Direcionamento do Cuidado Digital
 
 ## Visão geral
 
@@ -82,7 +82,7 @@ Manuscrito no formato IEEE Access, em revisão, com versões em inglês e em por
 - fontes LaTeX em [`paper/latex/`](paper/latex);
 - revisão por pares simulada e auditoria de referências em [`paper/revisao/`](paper/revisao).
 
-*Spatially Structured and Predictable: Municipal Risk Stratification of Chronic Ambulatory Care-Sensitive Conditions in Brazil for Targeting Digital Care.*
+*Municipal Risk Stratification of Chronic Ambulatory Care-Sensitive Conditions in Brazil: Spatial Structure, Prediction and Targeting of Digital Care.*
 
 ## Licença
 

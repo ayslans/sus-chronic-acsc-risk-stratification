@@ -1,0 +1,112 @@
+{
+ "adjacency": {
+  "n": 5570,
+  "islands": 2,
+  "mean_neighbours": 5.925673249551167
+ },
+ "moran_eb_ratio": {
+  "I": 0.362938488969009,
+  "p": 0.001,
+  "perm_mean": 0.00027068639002382277
+ },
+ "moran_assuncao_reis": {
+  "I": 0.3630965306316793,
+  "p": 0.001,
+  "perm_mean": -0.0001358467276614358,
+  "a": 0.6064029881250329,
+  "b": 1.0
+ },
+ "lisa_999": {
+  "p<0.05": {
+   "LL": 933,
+   "HH": 540,
+   "LH": 126,
+   "HL": 42
+  },
+  "fdr": {
+   "LL": 346,
+   "HH": 108,
+   "LH": 18,
+   "HL": 9
+  },
+  "fdr_critical_p": 0.004,
+  "min_p": 0.001
+ },
+ "lisa_9999": {
+  "p<0.05": {
+   "LL": 938,
+   "HH": 543,
+   "LH": 133,
+   "HL": 46
+  },
+  "fdr": {
+   "LL": 400,
+   "HH": 130,
+   "LH": 26,
+   "HL": 13
+  },
+  "fdr_critical_p": 0.0051,
+  "min_p": 0.0001
+ },
+ "lisa_original_classes": {
+  "N\u00e3o significativo": 3984,
+  "Baixo-Baixo": 916,
+  "Alto-Alto": 511,
+  "Baixo-Alto": 118,
+  "Alto-Baixo": 41
+ },
+ "ols_without_crude_rate": {
+  "r2_test": 0.6855391963052937,
+  "r2_test_full": 0.6833805330700309,
+  "coef_eb_int": 0.9394669225748872,
+  "vif_eb_int": 4.655223823078131,
+  "coef_lag_esp": 0.04946603262975822,
+  "max_vif": 9.207543880212743
+ },
+ "temporal_early_stopping": {
+  "mlp_r2": 0.6877797679249951,
+  "gbm_r2": 0.6965786562505016,
+  "reference_random_holdout": {
+   "mlp": 0.678,
+   "gbm": 0.7
+  }
+ },
+ "sim_ill_defined": {
+  "all_deaths": 12952481,
+  "share_R00_R99": 0.05428187850651933,
+  "by_region": {
+   "Centro-Oeste": 0.0272,
+   "Nordeste": 0.0625,
+   "Norte": 0.0724,
+   "Sudeste": 0.0573,
+   "Sul": 0.0343
+  },
+  "by_year": {
+   "2015": 0.0567,
+   "2016": 0.0579,
+   "2017": 0.0547,
+   "2018": 0.0535,
+   "2019": 0.0555,
+   "2020": 0.058,
+   "2021": 0.0514,
+   "2022": 0.0535,
+   "2023": 0.0485
+  }
+ },
+ "sim_condition_deaths": {
+  "total": 1750990,
+  "valid_residence": 1750573,
+  "invalid_or_missing_residence": 417,
+  "missing_age": 0,
+  "examples_invalid": {
+   "330000": 163,
+   "290000": 52,
+   "350000": 38,
+   "310000": 23,
+   "320000": 22,
+   "260000": 20,
+   "150000": 18,
+   "220000": 17
+  }
+ }
+}

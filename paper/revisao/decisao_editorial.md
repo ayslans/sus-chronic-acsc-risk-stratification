@@ -200,6 +200,28 @@ REV-9 pedia só texto. Entrou uma nova subseção na discussão, "Deployment Uni
 - **Nomes na tabela dos dez maiores:** a escolha de mantê-los foi justificada pela transparência e pela reprodutibilidade, com a situação de auditoria ao lado. O texto recomenda verificar as listas operacionais com os municípios e considerar listas anonimizadas em relatórios públicos. A nota da tabela agora diz que uma razão alta não é julgamento da gestão local.
 - **Decisão do autor:** se preferir anonimizar a tabela, basta trocar os nomes por códigos; o texto já prevê essa alternativa.
 
+## Situação de REV-10 (10/12/2026)
+
+Análises com `src/analysis/rev10.py`; resultados em `results/analyses/rev10.json` e `rev10.log`.
+
+| Item | O que foi feito |
+|---|---|
+| p ≤ 0,001 e 9.999 permutações | Os valores p passaram a "≤ 0,001", o mínimo possível com 999 permutações. Com 9.999 permutações (implementação própria, que reproduziu o I global de 0,363), foram 543 municípios alto-alto com p < 0,05, e 130 alto-alto e 400 baixo-baixo após a FDR, contra 82 e 397. A contagem de 82 foi descrita como conservadora. |
+| Moran com Bayes empírico (Assunção–Reis) | I de 0,363 (p ≤ 0,001), igual ao da razão suavizada. Incluído em métodos e resultados. |
+| Hold-out temporal na parada antecipada | Com o ano-alvo de 2021 como validação, R² de 0,688 na MLP e 0,697 no GBM (contra 0,678 e 0,700). Na semente 5 da MLP houve overflow numérico no treino; a parada antecipada mantém os melhores pesos. |
+| Colinearidade | Sem a taxa bruta, R² de 0,686, VIF da razão atual de 4,7 e todos os VIF abaixo de 9,3. Incluído na interpretabilidade. |
+| Suposições do Bayes empírico | Explicitadas na padronização: Poisson, média a priori comum e ausência de estrutura espacial. |
+| Cobertura do SIM e causas mal definidas | 5,4% dos óbitos em 2015–2023 com causa R00–R99, de 2,7% no Centro-Oeste a 7,2% no Norte. Incluído nas limitações. |
+| PNAB 2017 e Previne Brasil | Portarias 2.436/2017 e 2.979/2019, conferidas em bvsms.saude.gov.br e incluídas nas referências. |
+| 417 óbitos | São óbitos com residência codificada só no nível estadual (código XX0000). A explicação entrou na validação. |
+| 0,678 e 0,681 | Já explicado na nota da Tabela de robustez (reajuste no fluxo de sensibilidade). |
+| "Within every region" | Agora com a ressalva "ainda que fraca no Centro-Oeste" (índice de 0,119). |
+| Legenda da Fig. 5 (LISA) | Agora diz "sem correção da FDR". |
+| Termo "risk" | Definido no desfecho como a razão de internação municipal, não o risco individual. |
+| Data da lista | Corrigida para 2008 no REV-7. |
+| Título | Trocado por um título descritivo, sem o "Spatially Structured and Predictable". |
+| Extensão (12 a 14 páginas) | Pendente. O artigo em inglês tem 22 páginas; a redução, com material suplementar, é a próxima tarefa. |
+
 ## Referências sugeridas pelos revisores
 
 R2 e R3 sugeriram Portaria SAS/MS 221/2008, Purdy et al. (2009), Caminal et al. (2004), Busby et al. (2015), Castro et al. (2019, Lancet), Rajkomar et al. (2018) e TIC Saúde (CETIC.br). Os próprios revisores marcaram todas como "a verificar". A Portaria 221/2008 foi conferida e incluída no REV-7; as demais não foram conferidas nem incluídas.
