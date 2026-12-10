@@ -149,6 +149,29 @@ Análise com `src/analysis/rev6.py`; resultados em `results/analyses/rev6.json` 
 - **Não feito:** ajustar um modelo diretamente nas contagens, com perda de Poisson e offset E. Isso foi registrado como limitação.
 - **Tamanho:** o PDF continua com 20 páginas.
 
-## Referências sugeridas pelos revisores (não verificadas)
+## Situação de REV-7 (10/12/2026)
 
-R2 e R3 sugeriram Portaria SAS/MS 221/2008, Purdy et al. (2009), Caminal et al. (2004), Busby et al. (2015), Castro et al. (2019, Lancet), Rajkomar et al. (2018) e TIC Saúde (CETIC.br). Os próprios revisores marcaram todas como "a verificar". Nenhuma foi conferida nem incluída no manuscrito.
+Análise com `src/analysis/rev7.py`; resultados em `results/analyses/rev7.json` e `rev7.log`. As internações de 2022 e 2023 foram recontadas a partir dos arquivos brutos do SIH, com as mesmas regras do painel. A recontagem coincidiu com o painel em 98,7% dos municípios em 2023, e o total diferiu em 0,07%.
+
+- **Portaria SAS/MS 221/2008:** texto lido em bvsms.saude.gov.br. A lista oficial tem 19 grupos; a proposta de Alfradique et al. (2009) tinha 20.
+  - O manuscrito dizia que o Brasil adotou a lista em 2009. Agora diz 2008, com a Portaria citada.
+  - A Portaria foi incluída nas referências (`portaria221`).
+- **Concordância dos códigos (nova Tabela `tab:icd`a):**
+  - Diabetes: E10–E14, igual ao grupo 13.
+  - DPOC: J44, igual ao subgrupo 8.7. O grupo 8 completo teria 399.840 internações, contra 167.776.
+  - Insuficiência cardíaca: a lista oficial inclui J81 (edema agudo de pulmão), com 40.220 internações a mais.
+  - Hipertensão: a lista oficial tem só I10 e I11. O estudo incluiu I12, I13 e I15, com 26.893 internações a mais.
+  - Diferença líquida: 1,4%.
+- **Sensibilidade com a lista exata:**
+  - Spearman das taxas municipais de 0,990 em 2023; 95,3% do quartil superior coincidem entre as duas definições.
+  - Teste retrospectivo a 30%: MQO/uniforme de 1,70 (IC 1,65 a 1,74); MQO contra persistência de +0,1% (IC −0,2% a 0,7%).
+- **RR por condição (`tab:icd`b):**
+  - Só insuficiência cardíaca, com ρ = 0,85: MQO/uniforme de 2,17 com 10% e 1,61 com 30% (IC 1,55 a 1,67); MQO contra persistência de −0,2% (IC −1,4% a 0,7%).
+  - Insuficiência cardíaca a 0,85 e demais condições a 0,95: 1,66 com 30% (IC 1,61 a 1,71); 0,0% (IC −0,6% a 0,5%).
+  - As conclusões principais se mantêm.
+- **Texto alterado (inglês e português):** introdução, revisão, condições, cenários de alocação, resultados (dois parágrafos e a tabela) e limitações.
+- **Não feito:** refazer todo o painel, com padronização e suavização, usando a lista oficial. A sensibilidade usa contagens brutas e os mesmos escores.
+
+## Referências sugeridas pelos revisores
+
+R2 e R3 sugeriram Portaria SAS/MS 221/2008, Purdy et al. (2009), Caminal et al. (2004), Busby et al. (2015), Castro et al. (2019, Lancet), Rajkomar et al. (2018) e TIC Saúde (CETIC.br). Os próprios revisores marcaram todas como "a verificar". A Portaria 221/2008 foi conferida e incluída no REV-7; as demais não foram conferidas nem incluídas.
