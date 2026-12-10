@@ -81,7 +81,7 @@ This article addresses the three questions with a nationwide, fully public and r
 \begin{enumerate}
 \item A validated municipal panel for 2015--2023 that reproduces the official DATASUS totals exactly and documents 28 data quality checks, including the removal of duplicated long-stay records and the correction of residence codes.
 \item Evidence that the age-standardised burden is spatially structured in every year and within every region, with clusters that survive false discovery rate correction and alternative neighbourhood definitions.
-\item A leakage-controlled comparison of persistence, ordinary least squares (OLS) and a multilayer perceptron (MLP) ensemble under temporal and leave-one-region-out validation, which indicates that the relationship between current indicators and next-year risk is close to linear and that OLS is a competitive reference model.
+\item A leakage-controlled comparison of persistence, ordinary least squares (OLS), a multilayer perceptron (MLP) ensemble and a gradient boosting ensemble under temporal and leave-one-region-out validation, which indicates that OLS is a competitive reference model and that the nonlinear learners did not improve the allocation decision.
 \item A counterfactual backtest that quantifies the averted admissions of seven allocation strategies against the current-rate rule that managers already use, with and without municipalities flagged for audit, and makes the trade-off between efficiency and regional equity explicit.
 \end{enumerate}
 
@@ -237,7 +237,8 @@ OLS regresses the target on the 17 standardised predictors with an intercept, so
 \subsubsection{Multilayer perceptron ensemble}
 The MLP was implemented from scratch in NumPy (input, 32 units, 16 units, one output). Hidden layers use the exponential linear unit (ELU) \cite{clevert2016} with He initialisation \cite{he2015}; the output layer uses Xavier initialisation \cite{glorot2010}, with an identity activation and mean squared error loss for regression, or a sigmoid activation with binary cross-entropy for classification. Training used mini-batch gradient descent. Because single networks trained on tabular data are sensitive to initialisation, the final predictor is the mean of five networks trained with different seeds \cite{lakshminarayanan2017}.
 
-Tree ensembles and deep tabular architectures were not included. The goal was not to find the most accurate learner but to test whether a nonlinear learner adds value over linear and persistence baselines; if a moderate MLP ensemble does not beat OLS, the relationship is close to linear and heavier models would be less likely to change the allocation decision, which depends on ranks rather than on exact values (Section~\ref{sec:discussion}). This expectation was not tested and is listed as a limitation.
+\subsubsection{Gradient boosting ensemble}
+Tree ensembles often outperform deep networks on medium-sized tabular data \cite{grinsztajn2022}, so a gradient boosting model \cite{friedman2001} was also fitted with LightGBM \cite{ke2017}. Its hyperparameters were fixed a priori (Table~\ref{tab:hyper}). As for the MLP, the number of trees was set by early stopping on a random 20\% of the training partition, the final predictor is the mean of five seeds, and the classification counterpart uses the logistic loss with the same F1 rule for the threshold. The aim of the comparison is to test whether nonlinear learners add value to the linear and persistence baselines for an allocation decision that depends on ranks rather than on exact values; deep tabular architectures were not evaluated.
 
 \subsection{Training and Validation Protocol}
 \subsubsection{Validation strategy}
@@ -295,6 +296,10 @@ OLS & Solver & Closed form; no regularisation needed with 17 predictors and 27,8
  & Validation & Random 20\% of the training partition \\
  & Ensemble & Mean of 5 seeds (1--5) to reduce variance \\
  & Threshold & Maximises F1 on validation; mean 0.39 \\
+\midrule
+\multirow{3}{*}{GBM} & Trees & Learning rate 0.05, 31 leaves, at least 50 rows per leaf, L2 penalty 1 \\
+ & Subsampling & 80\% of rows and of predictors per tree \\
+ & Stopping & Patience 100 on the validation hold-out; 5 seeds; threshold mean 0.38 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -477,7 +482,7 @@ Fig.~\ref{fig:lisa} maps the local clusters. At $p<0.05$, 511 municipalities wer
 
 \subsection{Comparative Analysis of Predictive Models}
 \subsubsection{Performance metrics}
-Table~\ref{tab:reg} reports the regression results on the 2022--2023 test set. Both learned models improved on persistence. OLS reached the best point estimates (RMSE 0.601, MAE 0.351, $R^2$ 0.683, population-weighted $R^2$ 0.752), and the MLP ensemble was close ($R^2$ 0.678). Individual MLP seeds ranged from 0.635 to 0.670, and the ensemble exceeded every single seed, which confirms the variance reduction expected from averaging. Relative to persistence, OLS gained 0.049 in $R^2$ (95\% CI 0.033 to 0.067) and the MLP ensemble 0.043 (0.022 to 0.066); both gains are significant but modest, since the current ratio alone already explains 63.4\% of the variance.
+Table~\ref{tab:reg} reports the regression results on the 2022--2023 test set. All learned models improved on persistence. OLS reached an $R^2$ of 0.683 (RMSE 0.601, MAE 0.351, population-weighted $R^2$ 0.752), and the MLP ensemble was close ($R^2$ 0.678). Individual MLP seeds ranged from 0.635 to 0.670, and the ensemble exceeded every single seed, which confirms the variance reduction expected from averaging. Relative to persistence, OLS gained 0.049 in $R^2$ (95\% CI 0.033 to 0.067) and the MLP ensemble 0.043 (0.022 to 0.066); both gains are significant but modest, since the current ratio alone already explains 63.4\% of the variance. The gradient boosting ensemble reached the best point estimates (RMSE 0.586, MAE 0.341, $R^2$ 0.700, weighted $R^2$ 0.763). Its gain over persistence was 0.065 (95\% CI 0.035 to 0.105), whereas its difference from OLS, 0.016 ($-0.002$ to 0.042), was not statistically detectable. The current ratio accounted for 74\% of the gain of its splits, followed by the crude admission rate (12\%) and the previous ratio (6\%).
 
 \begin{table*}[!t]
 \caption{\textbf{Regression of the Next-Year Admission Ratio, Test 2022--2023 ($n=11{,}140$)}}
@@ -489,18 +494,20 @@ Table~\ref{tab:reg} reports the regression results on the 2022--2023 test set. B
 Model & RMSE & MAE & $R^2$ & 95\% CI of $R^2$ & Weighted $R^2$ \\
 \midrule
 Persistence & 0.646 & 0.374 & 0.634 & 0.591--0.677 & 0.718 \\
-OLS & \textbf{0.601} & \textbf{0.351} & \textbf{0.683} & 0.646--0.719 & \textbf{0.752} \\
+OLS & 0.601 & 0.351 & 0.683 & 0.646--0.719 & 0.752 \\
 MLP ensemble & 0.606 & 0.364 & 0.678 & 0.643--0.711 & 0.719 \\
+GBM ensemble & \textbf{0.586} & \textbf{0.341} & \textbf{0.700} & -- & \textbf{0.763} \\
 \midrule
 MLP seeds 1--5 & 0.614--0.646 & 0.368--0.415 & 0.635--0.670 & -- & 0.591--0.715 \\
 \midrule
-\multicolumn{6}{@{}l@{}}{Gain over persistence, $\Delta R^2$ (95\% CI): OLS 0.049 (0.033--0.067); MLP ensemble 0.043 (0.022--0.066); MLP $-$ OLS $-0.006$ ($-0.016$--0.008)} \\
+\multicolumn{6}{@{}l@{}}{Gain over persistence, $\Delta R^2$ (95\% CI): OLS 0.049 (0.033--0.067); MLP ensemble 0.043 (0.022--0.066); GBM ensemble 0.065 (0.035--0.105)} \\
+\multicolumn{6}{@{}l@{}}{Difference from OLS, $\Delta R^2$ (95\% CI): MLP $-0.006$ ($-0.016$--0.008); GBM 0.016 ($-0.002$--0.042)} \\
 \bottomrule
 \multicolumn{6}{@{}p{150mm}@{}}{\footnotesize Bold: best value. Confidence intervals from 1,000 bootstrap resamples of municipalities. Weighted $R^2$: weighted by municipal population.}
 \end{tabular}
 \end{table*}
 
-On the count scale the order of the models changed (Table~\ref{tab:count}). Overall, OLS and persistence explained the same share of the Poisson deviance (0.792 and 0.795; difference in mean deviance 0.10, 95\% CI $-0.12$ to 0.29), and the MLP ensemble explained less (0.747). The size strata show why. In municipalities below 20,000 inhabitants, OLS improved on persistence (mean deviance 0.24 lower, 95\% CI 0.14 to 0.34). In municipalities above 100,000, which account for 44\% of the admissions, persistence was better than OLS (difference 5.2, 1.7 to 8.0) and than the MLP (25.3, 15.6 to 39.4). The learned models also missed the total: OLS predicted 7.6\% fewer admissions than observed in 2022--2023 and the MLP 8.0\% more, against 0.2\% fewer for persistence. The OLS shortfall was similar in every stratum (7\% to 9\%), which is consistent with the extrapolation of the negative trend and of the pandemic years in training. A uniform shift does not change the ranking, but predicted counts should be recalibrated before they are used for budgeting. The gains in $R^2$ therefore come mainly from small municipalities, where the additional predictors correct the noise of the current ratio; for large municipalities, whose counts are large and stable, the current ratio is the better forecast.
+On the count scale the order of the models changed (Table~\ref{tab:count}). Overall, OLS and persistence explained the same share of the Poisson deviance (0.792 and 0.795; difference in mean deviance 0.10, 95\% CI $-0.12$ to 0.29), and the MLP ensemble explained less (0.747). The size strata show why. In municipalities below 20,000 inhabitants, OLS improved on persistence (mean deviance 0.24 lower, 95\% CI 0.14 to 0.34). In municipalities above 100,000, which account for 44\% of the admissions, persistence was better than OLS (difference 5.2, 1.7 to 8.0) and than the MLP (25.3, 15.6 to 39.4). The learned models also missed the total: OLS predicted 7.6\% fewer admissions than observed in 2022--2023 and the MLP 8.0\% more, against 0.2\% fewer for persistence. The OLS shortfall was similar in every stratum (7\% to 9\%), which is consistent with the extrapolation of the negative trend and of the pandemic years in training. A uniform shift does not change the ranking, but predicted counts should be recalibrated before they are used for budgeting. The gains in $R^2$ therefore come mainly from small municipalities, where the additional predictors correct the noise of the current ratio; for large municipalities, whose counts are large and stable, the current ratio is the better forecast. Gradient boosting was the exception: it explained the largest share of the Poisson deviance (0.812), matched persistence in municipalities above 100,000 inhabitants (0.862 against 0.865) and predicted the total number of admissions within 0.3\%.
 
 \begin{table}[!t]
 \caption{\textbf{Count-Scale Evaluation by Municipal Size, Test 2022--2023}}
@@ -554,7 +561,7 @@ Permuted target (negative control) & -- & 0.009 & $-0.016^{b}$ \\
 \end{tabular}
 \end{table}
 
-Fig.~\ref{fig:lorr} shows the leave-one-region-out results. Both learned models beat persistence in every held-out region. The MLP ensemble was slightly better than OLS in the Northeast (0.762 versus 0.746), North (0.689 versus 0.674) and Southeast (0.666 versus 0.655), tied in the Center-West (0.606) and was slightly worse in the South (0.607 versus 0.615). Performance was lowest in the Center-West, which has the weakest within-region spatial autocorrelation, and in the South, which has the highest admission ratios.
+Fig.~\ref{fig:lorr} shows the leave-one-region-out results. Both learned models beat persistence in every held-out region. The MLP ensemble was slightly better than OLS in the Northeast (0.762 versus 0.746), North (0.689 versus 0.674) and Southeast (0.666 versus 0.655), tied in the Center-West (0.606) and was slightly worse in the South (0.607 versus 0.615). Gradient boosting exceeded OLS in four regions (Center-West 0.631, Northeast 0.766, North 0.684 and Southeast 0.686) and fell below it in the South (0.604). Performance was lowest in the Center-West, which has the weakest within-region spatial autocorrelation, and in the South, which has the highest admission ratios.
 
 \begin{figure}[!t]
 \centering
@@ -564,7 +571,7 @@ Fig.~\ref{fig:lorr} shows the leave-one-region-out results. Both learned models 
 \end{figure}
 
 \subsubsection{Top-quartile classification and threshold}
-Table~\ref{tab:clf} reports the classification of high-risk municipalities. Persistence already achieves an F1 of 0.740 and an AUC of 0.918. With their own validation-selected thresholds, the models sit at different operating points: the MLP ensemble (threshold 0.39) flagged 2,983 municipality-years and reached a recall of 0.775 and a precision of 0.724, whereas the logistic counterpart of OLS (threshold 0.34) flagged 2,366 and reached a recall of 0.680 and a precision of 0.801. At the matched operating point of 2,786 positives, F1 was 0.740 for persistence, 0.747 for the OLS score, 0.748 for the logistic model and 0.753 for the MLP ensemble. The gains over persistence were small but their confidence intervals excluded zero: in AUC, 0.008 (95\% CI 0.006 to 0.009) for OLS, 0.010 (0.008 to 0.012) for the logistic model and 0.009 (0.006 to 0.012) for the MLP; in matched F1, 0.007 (0.002 to 0.013) for OLS and 0.013 (0.005 to 0.021) for the MLP. Single MLP seeds varied widely in the precision-recall balance (recall from 0.669 to 0.841), which favours the ensemble over any single network.
+Table~\ref{tab:clf} reports the classification of high-risk municipalities. Persistence already achieves an F1 of 0.740 and an AUC of 0.918. With their own validation-selected thresholds, the models sit at different operating points: the MLP ensemble (threshold 0.39) flagged 2,983 municipality-years and reached a recall of 0.775 and a precision of 0.724, whereas the logistic counterpart of OLS (threshold 0.34) flagged 2,366 and reached a recall of 0.680 and a precision of 0.801. At the matched operating point of 2,786 positives, F1 was 0.740 for persistence, 0.747 for the OLS score, 0.748 for the logistic model and 0.753 for the MLP ensemble. The gains over persistence were small but their confidence intervals excluded zero: in AUC, 0.008 (95\% CI 0.006 to 0.009) for OLS, 0.010 (0.008 to 0.012) for the logistic model and 0.009 (0.006 to 0.012) for the MLP; in matched F1, 0.007 (0.002 to 0.013) for OLS and 0.013 (0.005 to 0.021) for the MLP. Single MLP seeds varied widely in the precision-recall balance (recall from 0.669 to 0.841), which favours the ensemble over any single network. The gradient boosting classifier reached an AUC of 0.929 (gain over persistence 0.011, 95\% CI 0.008 to 0.014), a matched F1 of 0.749 and a Brier score of 0.089.
 
 \begin{table*}[!t]
 \caption{\textbf{Classification of Top-Quartile Municipalities, Test 2022--2023}}
@@ -580,8 +587,8 @@ Logistic, OLS counterpart (0.34) & \textbf{0.878} & \textbf{0.801} & 0.680 & \te
 MLP ensemble (0.39) & 0.870 & 0.724 & \textbf{0.775} & 0.901 & \textbf{0.748} & \textbf{0.928} \\
 MLP seeds 1--5 & 0.834--0.878 & 0.625--0.810 & 0.669--0.841 & 0.832--0.948 & 0.717--0.749 & 0.920--0.927 \\
 \midrule
-\multicolumn{7}{@{}l@{}}{Matched operating point (top 25\% of each score, 2,786 positives), F1: persistence 0.740; OLS score 0.747; logistic 0.748; MLP 0.753} \\
-\multicolumn{7}{@{}l@{}}{$\Delta$AUC over persistence (95\% CI): OLS score 0.008 (0.006--0.009); logistic 0.010 (0.008--0.012); MLP 0.009 (0.006--0.012)} \\
+\multicolumn{7}{@{}l@{}}{Matched operating point (top 25\% of each score, 2,786 positives), F1: persistence 0.740; OLS score 0.747; logistic 0.748; MLP 0.753; GBM 0.749} \\
+\multicolumn{7}{@{}l@{}}{$\Delta$AUC over persistence (95\% CI): OLS score 0.008 (0.006--0.009); logistic 0.010 (0.008--0.012); MLP 0.009 (0.006--0.012); GBM 0.011 (0.008--0.014)} \\
 \midrule
 \multicolumn{7}{@{}l@{}}{Alternative risk definitions (AUC, MLP / persistence)$^{a}$:} \\
 \multicolumn{7}{@{}l@{}}{\quad top 25\%: 0.928 / 0.918;\; top 20\%: 0.937 / 0.929;\; top 10\%: 0.959 / 0.955} \\
@@ -653,7 +660,7 @@ Pandemic target year & 0.010 ($-0.004$, 0.024) & 4.0 \\
 \subsection{Value of Prioritisation}
 Table~\ref{tab:targeting} and Fig.~\ref{fig:targeting} report the 2023 backtest with $\rho=0.90$. Every prioritised strategy averted more admissions than uniform coverage: with the OLS national ranking, 2.58 times more at 10\% coverage, 1.71 times more at 30\% (95\% CI 1.66 to 1.75) and 1.41 times more at 50\%. The ratio was identical for $\rho=0.95$, $0.90$ and $0.80$, as expected from \eqref{eq:averted}.
 
-The realistic comparator, however, is persistence, and against it the learned models added nothing measurable. At 30\% coverage, the OLS ranking averted 0.2\% more admissions than persistence (95\% CI $-0.2$\% to 0.6\%), and the MLP ranking averted 0.9\% fewer ($-2.1$\% to $-0.1$\%). All three rankings reached 94\% to 98\% of the oracle ceiling. The small gains in $R^2$ and AUC therefore did not translate into more averted admissions, probably because the municipalities that contribute most to averted admissions, those with high current rates, are already identified by the current rate.
+The realistic comparator, however, is persistence, and against it the learned models added nothing measurable. At 30\% coverage, the OLS ranking averted 0.2\% more admissions than persistence (95\% CI $-0.2$\% to 0.6\%), and the MLP ranking averted 0.9\% fewer ($-2.1$\% to $-0.1$\%). The gradient boosting ranking averted 24,952 admissions, 0.05\% more than persistence ($-0.7$\% to 0.7\%). All three rankings reached 94\% to 98\% of the oracle ceiling. The small gains in $R^2$ and AUC therefore did not translate into more averted admissions, probably because the municipalities that contribute most to averted admissions, those with high current rates, are already identified by the current rate.
 
 \begin{table}[!t]
 \caption{\textbf{Admissions Averted in the 2023 Backtest ($\rho=0.90$)}}
@@ -669,6 +676,7 @@ Persistence & 12,632 & 24,898 & 34,116 \\
 OLS national & 12,547 & 24,958 & 34,186 \\
 OLS state quota & 11,610 & 23,757 & 32,668 \\
 MLP national & 12,570 & 24,671 & 33,834 \\
+GBM national & 12,551 & 24,952 & 34,158 \\
 MLP state quota & 11,536 & 23,674 & 32,602 \\
 Oracle (upper bound) & 13,312 & 25,855 & 34,841 \\
 \midrule
@@ -858,7 +866,7 @@ MLP state quota & 11.50 & 29.58 & 46.18 \\
 \label{sec:discussion}
 
 \subsection{Interpretation}
-The results support each link of the hypothesis chain. The burden was large and heterogeneous, it was spatially structured beyond chance in every year and region, it was predictable one year ahead, and, under the stated assumptions, prioritisation multiplied the averted admissions. The results also indicate that the relationship between current indicators and next-year risk is close to linear: the MLP ensemble did not outperform OLS, its gain over persistence was similar to that of OLS, and it was less stable when the training period changed. This pattern is consistent with reports that tree ensembles often outperform deep networks on medium-sized tabular data \cite{grinsztajn2022} and that simple MLPs become competitive mainly when carefully regularised \cite{kadra2021}.
+The results support each link of the hypothesis chain. The burden was large and heterogeneous, it was spatially structured beyond chance in every year and region, it was predictable one year ahead, and, under the stated assumptions, prioritisation multiplied the averted admissions. The comparison of learners gives no evidence that nonlinear models improve the allocation decision. The MLP ensemble did not outperform OLS, its gain over persistence was similar to that of OLS, and it was less stable when the training period changed. Gradient boosting reached the best point estimates and the best fit on the count scale, consistent with reports that tree ensembles often outperform deep networks on medium-sized tabular data \cite{grinsztajn2022} and that simple MLPs become competitive mainly when carefully regularised \cite{kadra2021}. Its gain over OLS, however, was within the uncertainty of the comparison, and its ranking averted the same number of admissions as persistence.
 
 Three features of the problem may explain this outcome, although none was tested directly. First, the target is a smoothed ratio whose variation is dominated by the persistent municipal level: the current ratio alone explained 63.4\% of the test variance, which leaves a small and noisy residual signal. Second, the training set, although large in absolute terms (27,850 rows), contains only five target years, so the temporal patterns available to a flexible model may be few and partly distorted by the pandemic. Third, the empirical Bayes smoothing already shrinks unstable ratios of small municipalities towards the mean, a nonlinear operation that may leave a nearly linear relationship for the predictive model. The MLP's slight advantage when an entire region is held out (Fig.~\ref{fig:lorr}) suggests that it captures some interactions that transfer across regions, but the advantage (at most 0.016) is of the same size as the uncertainty of the main comparison (95\% CI of the difference $-0.016$ to $0.008$).
 
@@ -920,7 +928,7 @@ The age structure of the 2022 Census was applied to all years. A sensitivity ana
 Of the 166 municipalities flagged for audit, 121 show a pattern compatible with registration artefacts, although a dominant small hospital with short stays may also reflect genuine low-complexity use. Removing them reduced the explained variance of all models and the ratio of prioritised to uniform coverage (from 1.71 to 1.65 at 30\%), without changing the ordering of strategies; their nature should still be verified before deployment.
 
 \subsubsection{Model stability and scope}
-The MLP was less stable than OLS across training periods and fell below persistence with a 2019 cut-off. Both learned models were trained on the smoothed ratio with equal weight per municipality; on the count scale they did not beat persistence in large municipalities and missed the total number of admissions by about 8\%, in opposite directions. A model fitted directly to counts with a Poisson loss and offset $E$ was not evaluated. No hyperparameter search and no tree ensembles were evaluated, and no post hoc attribution method was applied to the MLP.
+The MLP was less stable than OLS across training periods and fell below persistence with a 2019 cut-off. Both learned models were trained on the smoothed ratio with equal weight per municipality; on the count scale they did not beat persistence in large municipalities and missed the total number of admissions by about 8\%, in opposite directions. A model fitted directly to counts with a Poisson loss and offset $E$ was not evaluated. No hyperparameter search was performed for any model, deep tabular architectures were not evaluated, and no post hoc attribution method was applied to the MLP.
 
 \subsubsection{No external or prospective validation}
 The backtest is retrospective and uses the realised 2023 admissions. No programme was deployed, so the averted admissions are counterfactual estimates under the stated assumptions, not observed outcomes.
@@ -930,7 +938,7 @@ The backtest is retrospective and uses the realised 2023 admissions. No programm
 \label{sec:conclusion}
 
 \subsection{Conclusion}
-This study built a validated, nationwide and fully public pipeline to measure, locate, predict and value the municipal burden of chronic ambulatory care-sensitive conditions in Brazil. The age-standardised burden was spatially clustered in every year and region, next-year risk was predicted with an $R^2$ of 0.68, and high-risk municipalities were identified with an AUC of 0.93. A transparent linear model performed as well as a neural network ensemble in prediction and allocation and was more stable; we therefore propose it as the reference for operational ranking, pending external and prospective validation, with the ensemble as an option when calibrated probabilities are needed. Under the stated assumptions, prioritising municipalities averted 1.4 to 2.6 times more admissions than uniform coverage in the 2023 backtest (1.4 to 2.4 times without the audit municipalities) and reached 94\% to 98\% of an oracle ceiling, and a per-state quota equalised regional coverage at a cost of 3.6\% to 8.2\% of that gain. Ranking by the current rate achieved the same gain as the learned models, so the main operational message is to prioritise, even with the current crude rate, on a validated and audited panel; the models add forecasts for small municipalities, calibration and transparency rather than more averted admissions. On the scale of observed admission counts, the learned models matched persistence overall and were worse in municipalities above 100,000 inhabitants.
+This study built a validated, nationwide and fully public pipeline to measure, locate, predict and value the municipal burden of chronic ambulatory care-sensitive conditions in Brazil. The age-standardised burden was spatially clustered in every year and region, next-year risk was predicted with an $R^2$ of 0.68, and high-risk municipalities were identified with an AUC of 0.93. A transparent linear model performed as well as a neural network ensemble in prediction and allocation and was more stable. A gradient boosting ensemble reached slightly higher accuracy, without a statistically detectable gain over the linear model or a gain in allocation; we therefore propose it as the reference for operational ranking, pending external and prospective validation, with the ensemble as an option when calibrated probabilities are needed. Under the stated assumptions, prioritising municipalities averted 1.4 to 2.6 times more admissions than uniform coverage in the 2023 backtest (1.4 to 2.4 times without the audit municipalities) and reached 94\% to 98\% of an oracle ceiling, and a per-state quota equalised regional coverage at a cost of 3.6\% to 8.2\% of that gain. Ranking by the current rate achieved the same gain as the learned models, so the main operational message is to prioritise, even with the current crude rate, on a validated and audited panel; the models add forecasts for small municipalities, calibration and transparency rather than more averted admissions. On the scale of observed admission counts, the learned models matched persistence overall and were worse in municipalities above 100,000 inhabitants.
 
 \subsection{Future Scope}
 Three lines of work follow from these results.

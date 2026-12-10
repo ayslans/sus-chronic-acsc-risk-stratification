@@ -26,11 +26,13 @@ O MQO melhora a persistência em R², mas não em internações evitadas: o ganh
 | **Persistência** | 0,634 | 0,718 | 0,918 | 0,795 | 24.898 |
 | **MQO** | 0,683 | 0,752 | 0,928 (logístico) | 0,792 | 24.958 |
 | **Conjunto de MLPs** | 0,678 | 0,719 | 0,928 | 0,747 | 24.671 |
+| **Gradient boosting (LightGBM)** | 0,700 | 0,763 | 0,929 | 0,812 | 24.952 |
 | **Uniforme** | – | – | – | – | 14.591 |
 
 - A carga é espacialmente agrupada em todos os anos (Moran médio de 0,295; 82 municípios alto-alto após correção da FDR).
 - Com 30% da população coberta, priorizar evita 1,71 vez mais internações que a alocação uniforme (1,65 sem os 166 municípios marcados para auditoria).
 - A diferença de R² entre MLP e MQO fica entre −0,016 e 0,009 com reamostragem por municípios, por 150 aglomerados espaciais e pelas 27 UFs.
+- O gradient boosting teve as melhores estimativas pontuais, mas a diferença para o MQO (0,016; IC −0,002 a 0,042) não foi estatisticamente detectável, e seu ranking evitou o mesmo número de internações que a persistência.
 - Na escala das contagens, o MQO supera a persistência nos municípios com menos de 20 mil habitantes e perde nos com mais de 100 mil.
 
 Figuras em [`results/figures/`](results/figures), tabelas em [`results/tables/`](results/tables) e saídas das reanálises em [`results/analyses/`](results/analyses).

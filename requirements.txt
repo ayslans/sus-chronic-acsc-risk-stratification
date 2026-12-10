@@ -10,5 +10,6 @@ seaborn
 geopandas
 libpysal
 esda
+lightgbm
 jupyterlab
 pytest

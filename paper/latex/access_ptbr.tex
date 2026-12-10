@@ -89,7 +89,7 @@ Este artigo enfrenta as três questões com um fluxo de análise nacional, basea
 \begin{enumerate}
 \item Um painel municipal validado para 2015--2023, que coincide com os totais oficiais do DATASUS e documenta 28 verificações de qualidade, entre elas a remoção de registros duplicados de longa permanência e a correção de códigos de residência.
 \item Evidências de que a carga padronizada por idade tem estrutura espacial em todos os anos e dentro de todas as regiões, com aglomerados que resistem à correção da taxa de falsas descobertas e a definições alternativas de vizinhança.
-\item Uma comparação com controle de vazamento entre persistência, mínimos quadrados ordinários (MQO) e um conjunto de perceptrons multicamadas (MLP), sob validação temporal e validação que deixa uma região de fora. A comparação indica que a relação entre os indicadores atuais e o risco do ano seguinte é próxima da linear e que o MQO é um modelo de referência competitivo.
+\item Uma comparação com controle de vazamento entre persistência, mínimos quadrados ordinários (MQO), um conjunto de perceptrons multicamadas (MLP) e um conjunto de \emph{gradient boosting}, sob validação temporal e validação que deixa uma região de fora. A comparação indica que o MQO é um modelo de referência competitivo e que os aprendizes não lineares não melhoraram a decisão de alocação.
 \item Um teste retrospectivo contrafactual que mede as internações evitadas por sete estratégias de alocação diante da regra da taxa atual, já usada pelos gestores, com e sem os municípios marcados para auditoria, e que explicita a relação entre eficiência e equidade regional.
 \end{enumerate}
 
@@ -249,7 +249,8 @@ O MQO regride o alvo sobre os 17 preditores padronizados, com intercepto, em for
 \subsubsection{Conjunto de perceptrons multicamadas}
 A MLP foi implementada do zero em NumPy, com uma camada de entrada, duas ocultas de 32 e 16 unidades e uma saída. As camadas ocultas usam a unidade linear exponencial (ELU) \cite{clevert2016} com inicialização de He \cite{he2015}. A camada de saída usa inicialização de Xavier \cite{glorot2010}, com ativação identidade e perda de erro quadrático médio na regressão, ou ativação sigmoide e entropia cruzada binária na classificação. O treino usou gradiente descendente em minilotes. Como redes isoladas treinadas em dados tabulares são sensíveis à inicialização, o preditor final é a média de cinco redes treinadas com sementes diferentes \cite{lakshminarayanan2017}.
 
-Conjuntos de árvores e arquiteturas tabulares profundas ficaram de fora. A intenção era verificar se um aprendiz não linear acrescenta valor às referências linear e de persistência, sem buscar o modelo mais preciso possível. Se um conjunto moderado de MLPs não supera o MQO, a relação tende a ser próxima da linear, e seria menos provável que modelos mais complexos alterassem a decisão de alocação, que depende das posições no ranking e não dos valores exatos (Seção~\ref{sec:discussion}). Essa expectativa não foi testada e figura entre as limitações.
+\subsubsection{Conjunto de \emph{gradient boosting}}
+Em dados tabulares de tamanho médio, conjuntos de árvores costumam superar as redes profundas \cite{grinsztajn2022}. Por isso, ajustou-se também um modelo de \emph{gradient boosting} \cite{friedman2001} com a biblioteca LightGBM \cite{ke2017}, com hiperparâmetros fixados \emph{a priori} (Tabela~\ref{tab:hyper}). Como na MLP, o número de árvores foi definido por parada antecipada numa separação aleatória de 20\% do treino, o preditor final é a média de cinco sementes, e a versão de classificação usa a perda logística, com o limiar escolhido pela mesma regra do F1. A comparação busca verificar se aprendizes não lineares acrescentam valor às referências linear e de persistência numa decisão de alocação que depende das posições no ranking, e não dos valores exatos. Arquiteturas tabulares profundas não foram avaliadas.
 
 \subsection{Protocolo de Treino e Validação}
 \subsubsection{Estratégia de validação}
@@ -307,6 +308,10 @@ MQO & Solução & Forma fechada; sem regularização, com 17 preditores e 27.850
  & Validação & 20\% aleatórios da partição de treino \\
  & Conjunto & Média de 5 sementes (1 a 5) para reduzir a variância \\
  & Limiar & Maximiza o F1 na validação; média 0,39 \\
+\midrule
+\multirow{3}{*}{GBM} & Árvores & Taxa de aprendizado 0,05, 31 folhas, no mínimo 50 linhas por folha, penalização L2 de 1 \\
+ & Subamostragem & 80\% das linhas e dos preditores por árvore \\
+ & Parada & Paciência 100 na validação; 5 sementes; limiar médio 0,38 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -494,7 +499,7 @@ Os aglomerados locais aparecem na Fig.~\ref{fig:lisa}. Com $p<0{,}05$, 511 munic
 
 \subsection{Análise Comparativa dos Modelos Preditivos}
 \subsubsection{Métricas de desempenho}
-Identificada a estrutura espacial da carga, a questão seguinte é se ela pode ser antecipada. No conjunto de teste de 2022 e 2023 (Tabela~\ref{tab:reg}), os dois modelos aprendidos superaram a persistência. O MQO obteve as melhores estimativas pontuais (RMSE de 0,601, MAE de 0,351, $R^2$ de 0,683 e $R^2$ ponderado de 0,752), e o conjunto de MLPs ficou logo atrás ($R^2$ de 0,678). As sementes individuais da MLP variaram de 0,635 a 0,670, e o conjunto superou todas elas, como se espera da média de redes independentes. Em relação à persistência, o MQO ganhou 0,049 em $R^2$ (IC de 95\% de 0,033 a 0,067), e o conjunto de MLPs, 0,043 (0,022 a 0,066). São ganhos significativos, mas modestos, porque a razão atual sozinha já explica 63,4\% da variância.
+Identificada a estrutura espacial da carga, a questão seguinte é se ela pode ser antecipada. No conjunto de teste de 2022 e 2023 (Tabela~\ref{tab:reg}), todos os modelos aprendidos superaram a persistência. O MQO obteve $R^2$ de 0,683 (RMSE de 0,601, MAE de 0,351 e $R^2$ ponderado de 0,752), e o conjunto de MLPs ficou logo atrás ($R^2$ de 0,678). As sementes individuais da MLP variaram de 0,635 a 0,670, e o conjunto superou todas elas, como se espera da média de redes independentes. Em relação à persistência, o MQO ganhou 0,049 em $R^2$ (IC de 95\% de 0,033 a 0,067), e o conjunto de MLPs, 0,043 (0,022 a 0,066). São ganhos significativos, mas modestos, porque a razão atual sozinha já explica 63,4\% da variância. O conjunto de \emph{gradient boosting} obteve as melhores estimativas pontuais (RMSE de 0,586, MAE de 0,341, $R^2$ de 0,700 e $R^2$ ponderado de 0,763). Seu ganho sobre a persistência foi de 0,065 (IC de 95\% de 0,035 a 0,105), mas a diferença em relação ao MQO, de 0,016 ($-0,002$ a 0,042), não foi estatisticamente detectável. A razão atual respondeu por 74\% do ganho de suas partições, seguida da taxa bruta de internação (12\%) e da razão do ano anterior (6\%).
 
 \begin{table*}[!t]
 \caption{\textbf{Regressão da Razão de Internação do Ano Seguinte, Teste 2022--2023 ($n=11.140$)}}
@@ -506,12 +511,14 @@ Identificada a estrutura espacial da carga, a questão seguinte é se ela pode s
 Modelo & RMSE & MAE & $R^2$ & IC de 95\% do $R^2$ & $R^2$ ponderado \\
 \midrule
 Persistência & 0,646 & 0,374 & 0,634 & 0,591--0,677 & 0,718 \\
-MQO & \textbf{0,601} & \textbf{0,351} & \textbf{0,683} & 0,646--0,719 & \textbf{0,752} \\
+MQO & 0,601 & 0,351 & 0,683 & 0,646--0,719 & 0,752 \\
 Conjunto de MLPs & 0,606 & 0,364 & 0,678 & 0,643--0,711 & 0,719 \\
+Conjunto GBM & \textbf{0,586} & \textbf{0,341} & \textbf{0,700} & -- & \textbf{0,763} \\
 \midrule
 Sementes 1 a 5 da MLP & 0,614--0,646 & 0,368--0,415 & 0,635--0,670 & -- & 0,591--0,715 \\
 \midrule
-\multicolumn{6}{@{}l@{}}{Ganho sobre a persistência, $\Delta R^2$ (IC de 95\%): MQO 0,049 (0,033 a 0,067); MLPs 0,043 (0,022 a 0,066); MLP $-$ MQO $-0,006$ ($-0,016$ a 0,008)} \\
+\multicolumn{6}{@{}l@{}}{Ganho sobre a persistência, $\Delta R^2$ (IC de 95\%): MQO 0,049 (0,033 a 0,067); MLPs 0,043 (0,022 a 0,066); GBM 0,065 (0,035 a 0,105)} \\
+\multicolumn{6}{@{}l@{}}{Diferença em relação ao MQO, $\Delta R^2$ (IC de 95\%): MLP $-0,006$ ($-0,016$ a 0,008); GBM 0,016 ($-0,002$ a 0,042)} \\
 \bottomrule
 \multicolumn{6}{@{}p{150mm}@{}}{\footnotesize Negrito: melhor valor. Intervalos de confiança de 1.000 reamostragens \emph{bootstrap} de municípios. $R^2$ ponderado: ponderado pela população municipal.}
 \end{tabular}
@@ -519,7 +526,7 @@ Sementes 1 a 5 da MLP & 0,614--0,646 & 0,368--0,415 & 0,635--0,670 & -- & 0,591-
 
 O quadro muda quando se olha para as contagens de internações (Tabela~\ref{tab:count}). No conjunto, o MQO e a persistência explicaram praticamente a mesma parcela do desvio de Poisson (0,792 e 0,795; diferença no desvio médio de 0,10, IC de 95\% de $-0,12$ a 0,29), e o conjunto de MLPs explicou menos (0,747). A separação por porte ajuda a entender por quê. Nos municípios com menos de 20.000 habitantes, o MQO superou a persistência, com desvio médio 0,24 menor (IC de 95\% de 0,14 a 0,34). Nos municípios com mais de 100.000 habitantes, que concentram 44\% das internações, aconteceu o inverso: a persistência foi melhor que o MQO (diferença de 5,2; de 1,7 a 8,0) e que a MLP (25,3; de 15,6 a 39,4).
 
-Os modelos aprendidos também erraram o volume total. O MQO previu 7,6\% menos internações que as observadas em 2022 e 2023, e a MLP, 8,0\% mais, enquanto a persistência ficou apenas 0,2\% abaixo. A falta do MQO foi parecida em todos os estratos, de 7\% a 9\%, o que é compatível com a extrapolação da tendência de queda e dos anos de pandemia presentes no treino. Um deslocamento uniforme não altera o ranking, mas as contagens previstas precisam ser recalibradas antes de entrar num orçamento. Esses resultados sugerem que o ganho em $R^2$ provém sobretudo dos municípios pequenos, nos quais os preditores adicionais corrigem o ruído da razão atual. Nos grandes, cujas contagens são altas e estáveis, a razão atual apresentou o melhor desempenho preditivo.
+Os modelos aprendidos também erraram o volume total. O MQO previu 7,6\% menos internações que as observadas em 2022 e 2023, e a MLP, 8,0\% mais, enquanto a persistência ficou apenas 0,2\% abaixo. A falta do MQO foi parecida em todos os estratos, de 7\% a 9\%, o que é compatível com a extrapolação da tendência de queda e dos anos de pandemia presentes no treino. Um deslocamento uniforme não altera o ranking, mas as contagens previstas precisam ser recalibradas antes de entrar num orçamento. Esses resultados sugerem que o ganho em $R^2$ provém sobretudo dos municípios pequenos, nos quais os preditores adicionais corrigem o ruído da razão atual. Nos grandes, cujas contagens são altas e estáveis, a razão atual apresentou o melhor desempenho preditivo. O \emph{gradient boosting} foi a exceção: explicou a maior parcela do desvio de Poisson (0,812), igualou a persistência nos municípios com mais de 100.000 habitantes (0,862 contra 0,865) e previu o total de internações com diferença de 0,3\%.
 
 \begin{table}[!t]
 \caption{\textbf{Avaliação na Escala das Contagens por Porte Municipal, Teste 2022--2023}}
@@ -572,7 +579,7 @@ Alvo permutado (controle negativo) & -- & 0,009 & $-0,016^{b}$ \\
 \end{tabular}
 \end{table}
 
-A validação que deixa uma região de fora (Fig.~\ref{fig:lorr}) avaliou o desempenho em regiões ausentes do treino. Os dois modelos aprendidos superaram a persistência em todas as regiões. O conjunto de MLPs ficou ligeiramente à frente do MQO no Nordeste (0,762 contra 0,746), no Norte (0,689 contra 0,674) e no Sudeste (0,666 contra 0,655), empatou no Centro-Oeste (0,606) e ficou um pouco atrás no Sul (0,607 contra 0,615). Os piores desempenhos vieram do Centro-Oeste, que tem a autocorrelação espacial interna mais fraca, e do Sul, que tem as maiores razões de internação.
+A validação que deixa uma região de fora (Fig.~\ref{fig:lorr}) avaliou o desempenho em regiões ausentes do treino. Os dois modelos aprendidos superaram a persistência em todas as regiões. O conjunto de MLPs ficou ligeiramente à frente do MQO no Nordeste (0,762 contra 0,746), no Norte (0,689 contra 0,674) e no Sudeste (0,666 contra 0,655), empatou no Centro-Oeste (0,606) e ficou um pouco atrás no Sul (0,607 contra 0,615). O \emph{gradient boosting} superou o MQO em quatro regiões (Centro-Oeste 0,631, Nordeste 0,766, Norte 0,684 e Sudeste 0,686) e ficou abaixo dele no Sul (0,604). Os piores desempenhos vieram do Centro-Oeste, que tem a autocorrelação espacial interna mais fraca, e do Sul, que tem as maiores razões de internação.
 
 \begin{figure}[!t]
 \centering
@@ -582,7 +589,7 @@ A validação que deixa uma região de fora (Fig.~\ref{fig:lorr}) avaliou o dese
 \end{figure}
 
 \subsubsection{Classificação do quartil superior e limiar}
-Na tarefa de reconhecer os municípios de alto risco (Tabela~\ref{tab:clf}), a persistência alcançou F1 de 0,740 e AUC de 0,918. Com os limiares escolhidos na validação, cada modelo opera num ponto diferente. O conjunto de MLPs (limiar de 0,39) marcou 2.983 municípios-ano, com sensibilidade de 0,775 e precisão de 0,724; a contraparte logística do MQO (limiar de 0,34) marcou 2.366, com sensibilidade de 0,680 e precisão de 0,801. Para uma comparação equivalente, fixou-se o mesmo número de positivos, 2.786. Nesse ponto pareado, o F1 foi de 0,740 na persistência, 0,747 no escore do MQO, 0,748 no modelo logístico e 0,753 no conjunto de MLPs. Os ganhos sobre a persistência foram pequenos, mas seus intervalos de confiança excluíram o zero. Em AUC, foram de 0,008 (IC de 95\% de 0,006 a 0,009) para o MQO, 0,010 (0,008 a 0,012) para o modelo logístico e 0,009 (0,006 a 0,012) para a MLP; no F1 pareado, de 0,007 (0,002 a 0,013) para o MQO e 0,013 (0,005 a 0,021) para a MLP. As sementes isoladas da MLP variaram no equilíbrio entre precisão e sensibilidade, com sensibilidade de 0,669 a 0,841, o que favorece o uso do conjunto em vez de uma rede única.
+Na tarefa de reconhecer os municípios de alto risco (Tabela~\ref{tab:clf}), a persistência alcançou F1 de 0,740 e AUC de 0,918. Com os limiares escolhidos na validação, cada modelo opera num ponto diferente. O conjunto de MLPs (limiar de 0,39) marcou 2.983 municípios-ano, com sensibilidade de 0,775 e precisão de 0,724; a contraparte logística do MQO (limiar de 0,34) marcou 2.366, com sensibilidade de 0,680 e precisão de 0,801. Para uma comparação equivalente, fixou-se o mesmo número de positivos, 2.786. Nesse ponto pareado, o F1 foi de 0,740 na persistência, 0,747 no escore do MQO, 0,748 no modelo logístico e 0,753 no conjunto de MLPs. Os ganhos sobre a persistência foram pequenos, mas seus intervalos de confiança excluíram o zero. Em AUC, foram de 0,008 (IC de 95\% de 0,006 a 0,009) para o MQO, 0,010 (0,008 a 0,012) para o modelo logístico e 0,009 (0,006 a 0,012) para a MLP; no F1 pareado, de 0,007 (0,002 a 0,013) para o MQO e 0,013 (0,005 a 0,021) para a MLP. As sementes isoladas da MLP variaram no equilíbrio entre precisão e sensibilidade, com sensibilidade de 0,669 a 0,841, o que favorece o uso do conjunto em vez de uma rede única. O classificador de \emph{gradient boosting} alcançou AUC de 0,929 (ganho sobre a persistência de 0,011, IC de 95\% de 0,008 a 0,014), F1 pareado de 0,749 e escore de Brier de 0,089.
 
 \begin{table*}[!t]
 \caption{\textbf{Classificação dos Municípios do Quartil Superior, Teste 2022--2023}}
@@ -598,8 +605,8 @@ Logístico, contraparte do MQO (0,34) & \textbf{0,878} & \textbf{0,801} & 0,680 
 Conjunto de MLPs (0,39) & 0,870 & 0,724 & \textbf{0,775} & 0,901 & \textbf{0,748} & \textbf{0,928} \\
 Sementes 1 a 5 da MLP & 0,834--0,878 & 0,625--0,810 & 0,669--0,841 & 0,832--0,948 & 0,717--0,749 & 0,920--0,927 \\
 \midrule
-\multicolumn{7}{@{}l@{}}{Ponto de operação pareado (25\% superiores de cada escore, 2.786 positivos), F1: persistência 0,740; escore do MQO 0,747; logístico 0,748; MLP 0,753} \\
-\multicolumn{7}{@{}l@{}}{$\Delta$AUC sobre a persistência (IC de 95\%): escore do MQO 0,008 (0,006 a 0,009); logístico 0,010 (0,008 a 0,012); MLP 0,009 (0,006 a 0,012)} \\
+\multicolumn{7}{@{}l@{}}{Ponto de operação pareado (25\% superiores de cada escore, 2.786 positivos), F1: persistência 0,740; escore do MQO 0,747; logístico 0,748; MLP 0,753; GBM 0,749} \\
+\multicolumn{7}{@{}l@{}}{$\Delta$AUC sobre a persistência (IC de 95\%): escore do MQO 0,008 (0,006 a 0,009); logístico 0,010 (0,008 a 0,012); MLP 0,009 (0,006 a 0,012); GBM 0,011 (0,008 a 0,014)} \\
 \midrule
 \multicolumn{7}{@{}l@{}}{Definições alternativas de risco (AUC, MLP / persistência)$^{a}$:} \\
 \multicolumn{7}{@{}l@{}}{\quad 25\% superiores: 0,928 / 0,918;\; 20\% superiores: 0,937 / 0,929;\; 10\% superiores: 0,959 / 0,955} \\
@@ -671,7 +678,7 @@ Ano-alvo de pandemia & 0,010 ($-0,004$; 0,024) & 4,0 \\
 \subsection{Valor da Priorização}
 Resta a pergunta que motiva o estudo: quanto se ganha ao priorizar. No teste retrospectivo de 2023 com $\rho=0{,}90$ (Tabela~\ref{tab:targeting} e Fig.~\ref{fig:targeting}), todas as estratégias priorizadas evitaram mais internações que a cobertura uniforme. Com o ranking nacional do MQO, foram 2,58 vezes mais com 10\% de cobertura, 1,71 vez mais com 30\% (IC de 95\% de 1,66 a 1,75) e 1,41 vez mais com 50\%. Como prevê a equação \eqref{eq:averted}, a razão foi a mesma para $\rho=0{,}95$, $0{,}90$ e $0{,}80$.
 
-O comparador realista, contudo, é a persistência, e diante dela os modelos aprendidos não apresentaram ganho mensurável. Com 30\% de cobertura, o ranking do MQO evitou 0,2\% mais internações que a persistência (IC de 95\% de $-0,2$\% a 0,6\%), e o da MLP evitou 0,9\% menos ($-2,1$\% a $-0,1$\%). Os três rankings alcançaram de 94\% a 98\% do teto do oráculo. Os pequenos ganhos em $R^2$ e AUC, portanto, não se converteram em mais internações evitadas, provavelmente porque os municípios que mais contribuem para esse total, os de taxas atuais altas, já são identificados pela própria taxa atual.
+O comparador realista, contudo, é a persistência, e diante dela os modelos aprendidos não apresentaram ganho mensurável. Com 30\% de cobertura, o ranking do MQO evitou 0,2\% mais internações que a persistência (IC de 95\% de $-0,2$\% a 0,6\%), e o da MLP evitou 0,9\% menos ($-2,1$\% a $-0,1$\%). O ranking do \emph{gradient boosting} evitou 24.952 internações, 0,05\% mais que a persistência ($-0,7$\% a 0,7\%). Os três rankings alcançaram de 94\% a 98\% do teto do oráculo. Os pequenos ganhos em $R^2$ e AUC, portanto, não se converteram em mais internações evitadas, provavelmente porque os municípios que mais contribuem para esse total, os de taxas atuais altas, já são identificados pela própria taxa atual.
 
 \begin{table}[!t]
 \caption{\textbf{Internações Evitadas no Teste Retrospectivo de 2023 ($\rho=0{,}90$)}}
@@ -687,6 +694,7 @@ Persistência & 12.632 & 24.898 & 34.116 \\
 MQO nacional & 12.547 & 24.958 & 34.186 \\
 MQO com cota estadual & 11.610 & 23.757 & 32.668 \\
 MLP nacional & 12.570 & 24.671 & 33.834 \\
+GBM nacional & 12.551 & 24.952 & 34.158 \\
 MLP com cota estadual & 11.536 & 23.674 & 32.602 \\
 Oráculo (limite superior) & 13.312 & 25.855 & 34.841 \\
 \midrule
@@ -874,7 +882,7 @@ MLP com cota estadual & 11,50 & 29,58 & 46,18 \\
 \label{sec:discussion}
 
 \subsection{Interpretação}
-Os resultados são compatíveis com cada elo da cadeia de hipóteses. A carga mostrou-se elevada e heterogênea, apresentou estrutura espacial estatisticamente significativa em todos os anos e regiões, pôde ser prevista com um ano de antecedência e, sob as suposições adotadas, a priorização multiplicou as internações evitadas. Os resultados indicam ainda que a relação entre os indicadores atuais e o risco do ano seguinte é próxima da linear. O conjunto de MLPs não superou o MQO, teve sobre a persistência um ganho semelhante ao dele e se mostrou menos estável quando o período de treino mudou. Esse comportamento é coerente com evidências de que, em dados tabulares de tamanho médio, conjuntos de árvores costumam superar redes profundas \cite{grinsztajn2022} e MLPs simples se tornam competitivos sobretudo quando cuidadosamente regularizados \cite{kadra2021}.
+Os resultados são compatíveis com cada elo da cadeia de hipóteses. A carga mostrou-se elevada e heterogênea, apresentou estrutura espacial estatisticamente significativa em todos os anos e regiões, pôde ser prevista com um ano de antecedência e, sob as suposições adotadas, a priorização multiplicou as internações evitadas. A comparação entre os aprendizes não traz evidência de que modelos não lineares melhorem a decisão de alocação. O conjunto de MLPs não superou o MQO, teve sobre a persistência um ganho semelhante ao dele e se mostrou menos estável quando o período de treino mudou. O \emph{gradient boosting} obteve as melhores estimativas pontuais e o melhor ajuste na escala das contagens, resultado coerente com evidências de que, em dados tabulares de tamanho médio, conjuntos de árvores costumam superar redes profundas \cite{grinsztajn2022} e MLPs simples se tornam competitivos sobretudo quando cuidadosamente regularizados \cite{kadra2021}. Seu ganho sobre o MQO, contudo, ficou dentro da incerteza da comparação, e seu ranking evitou o mesmo número de internações que a persistência.
 
 Três características do problema podem explicar o resultado, embora nenhuma tenha sido testada diretamente. O alvo é uma razão suavizada cuja variação é determinada sobretudo por um nível municipal que se repete de um ano para o outro: a razão atual, sozinha, explicou 63,4\% da variância de teste, e o que sobra é um sinal residual pequeno e ruidoso. O treino, embora grande em números absolutos (27.850 linhas), cobre apenas cinco anos-alvo, de modo que os padrões temporais à disposição de um modelo flexível são poucos e em parte distorcidos pela pandemia. Por fim, a suavização por Bayes empírico já aproxima da média as razões instáveis dos municípios pequenos, uma operação não linear que pode deixar ao modelo preditivo uma relação quase linear. A pequena vantagem da MLP quando uma região inteira fica de fora (Fig.~\ref{fig:lorr}) sugere que ela capta interações que se transferem entre regiões. Essa vantagem, de no máximo 0,016, tem porém o mesmo tamanho da incerteza da comparação principal (IC de 95\% da diferença de $-0,016$ a $0,008$).
 
@@ -938,7 +946,7 @@ A estrutura etária do Censo de 2022 foi aplicada a todos os anos. Uma análise 
 Dos 166 municípios marcados para auditoria, 121 exibem padrão compatível com artefatos de registro, ainda que um pequeno hospital dominante com permanências curtas possa também refletir um uso genuíno de baixa complexidade. Retirá-los reduziu a variância explicada de todos os modelos e a razão entre cobertura priorizada e uniforme (de 1,71 para 1,65 com 30\%), sem alterar a ordem das estratégias. Sua natureza, ainda assim, precisa ser verificada antes de qualquer implantação.
 
 \subsubsection{Estabilidade e escopo dos modelos}
-A MLP foi menos estável que o MQO entre períodos de treino e caiu abaixo da persistência com corte em 2019. Os dois modelos aprendidos foram treinados na razão suavizada, com peso igual por município. Na escala das contagens, não superaram a persistência nos municípios grandes e erraram o total de internações em cerca de 8\%, em direções opostas. Um modelo ajustado diretamente às contagens, com perda de Poisson e \emph{offset} $E$, não foi avaliado. Também não houve busca de hiperparâmetros nem avaliação de conjuntos de árvores, e nenhum método de atribuição \emph{post hoc} foi aplicado à MLP.
+A MLP foi menos estável que o MQO entre períodos de treino e caiu abaixo da persistência com corte em 2019. Os dois modelos aprendidos foram treinados na razão suavizada, com peso igual por município. Na escala das contagens, não superaram a persistência nos municípios grandes e erraram o total de internações em cerca de 8\%, em direções opostas. Um modelo ajustado diretamente às contagens, com perda de Poisson e \emph{offset} $E$, não foi avaliado. Também não houve busca de hiperparâmetros em nenhum modelo nem avaliação de arquiteturas tabulares profundas, e nenhum método de atribuição \emph{post hoc} foi aplicado à MLP.
 
 \subsubsection{Ausência de validação externa ou prospectiva}
 O teste retrospectivo se apoia nas internações efetivamente ocorridas em 2023. Nenhum programa foi implantado, e as internações evitadas são, portanto, estimativas contrafactuais sob as suposições adotadas, e não desfechos observados.
@@ -948,7 +956,7 @@ O teste retrospectivo se apoia nas internações efetivamente ocorridas em 2023.
 \label{sec:conclusion}
 
 \subsection{Conclusão}
-Este estudo construiu um fluxo validado, nacional e baseado em dados públicos para medir, localizar, prever e valorar a carga municipal das condições crônicas sensíveis à atenção primária no Brasil. A carga padronizada por idade formou aglomerados espaciais em todos os anos e regiões, o risco do ano seguinte foi previsto com $R^2$ de 0,68, e os municípios de alto risco foram reconhecidos com AUC de 0,93. Um modelo linear transparente apresentou desempenho equivalente ao de um conjunto de redes neurais na previsão e na alocação e foi mais estável. Por isso, propomos que ele sirva de referência para a ordenação operacional, sujeita a validação externa e prospectiva, com o conjunto de redes como opção quando forem necessárias probabilidades calibradas.
+Este estudo construiu um fluxo validado, nacional e baseado em dados públicos para medir, localizar, prever e valorar a carga municipal das condições crônicas sensíveis à atenção primária no Brasil. A carga padronizada por idade formou aglomerados espaciais em todos os anos e regiões, o risco do ano seguinte foi previsto com $R^2$ de 0,68, e os municípios de alto risco foram reconhecidos com AUC de 0,93. Um modelo linear transparente apresentou desempenho equivalente ao de um conjunto de redes neurais na previsão e na alocação e foi mais estável. Um conjunto de \emph{gradient boosting} alcançou acurácia ligeiramente maior, sem ganho estatisticamente detectável sobre o modelo linear nem ganho na alocação. Por isso, propomos que ele sirva de referência para a ordenação operacional, sujeita a validação externa e prospectiva, com o conjunto de redes como opção quando forem necessárias probabilidades calibradas.
 
 Sob as suposições adotadas, priorizar municípios evitou de 1,4 a 2,6 vezes mais internações que a cobertura uniforme no teste retrospectivo de 2023 (de 1,4 a 2,4 vezes sem os municípios de auditoria) e alcançou de 94\% a 98\% do teto do oráculo; uma cota estadual igualou a cobertura regional ao custo de 3,6\% a 8,2\% desse ganho. Como ordenar pela taxa atual produziu o mesmo ganho que os modelos aprendidos, os resultados indicam que a principal implicação operacional é priorizar, mesmo com a taxa bruta atual, a partir de um painel validado e auditado. Os modelos contribuem com previsões para os municípios pequenos, calibração e transparência, mais do que com internações adicionais evitadas. Na escala das contagens observadas, igualaram a persistência no conjunto e foram piores nos municípios com mais de 100.000 habitantes.
 

@@ -172,6 +172,23 @@ Análise com `src/analysis/rev7.py`; resultados em `results/analyses/rev7.json` 
 - **Texto alterado (inglês e português):** introdução, revisão, condições, cenários de alocação, resultados (dois parágrafos e a tabela) e limitações.
 - **Não feito:** refazer todo o painel, com padronização e suavização, usando a lista oficial. A sensibilidade usa contagens brutas e os mesmos escores.
 
+## Situação de REV-8 (10/12/2026)
+
+Análise com `src/analysis/rev8.py`; resultados em `results/analyses/rev8.json` e `rev8.log`. O LightGBM 4.7.0 foi instalado no ambiente `paper_orchestra` com autorização do usuário. Os hiperparâmetros foram fixados a priori: taxa de aprendizado 0,05, 31 folhas, mínimo de 50 linhas por folha, subamostragem de 80% e L2 = 1. O número de árvores saiu da parada antecipada nos mesmos 20% de validação da MLP, e o modelo final é a média de 5 sementes.
+
+- **Regressão:** R² de 0,700, RMSE de 0,586 e R² ponderado de 0,763, as melhores estimativas pontuais. Ganho sobre a persistência de 0,065 (IC 0,035 a 0,105). A diferença para o MQO, de 0,016 (IC −0,002 a 0,042), não foi detectável.
+- **Contagens:** D² de 0,812, o maior entre os modelos. Nos municípios acima de 100 mil habitantes, 0,862, contra 0,865 da persistência. O total previsto ficou 0,3% acima do observado.
+- **Classificação:** AUC de 0,929 (ΔAUC sobre a persistência de 0,011, IC 0,008 a 0,014), F1 pareado de 0,749 e Brier de 0,089.
+- **Teste retrospectivo a 30%:** 24.952 internações evitadas; contra a persistência, +0,05% (IC −0,7% a 0,7%).
+- **Validação que deixa uma região de fora:** superou o MQO no Centro-Oeste, Nordeste, Norte e Sudeste, e ficou abaixo no Sul.
+- **Importância:** a razão atual responde por 74% do ganho, a taxa bruta por 12% e a razão do ano anterior por 6%.
+- **Texto alterado (inglês e português):**
+  - A frase "close to linear" foi substituída por "sem evidência de que aprendizes não lineares melhorem a decisão de alocação".
+  - Inclusões: nova subseção de método, linhas nas tabelas de hiperparâmetros, regressão, classificação e alocação, e parágrafos nos resultados.
+  - Ajustes na discussão, nas limitações e na conclusão.
+  - Novas referências, verificadas: Friedman (2001) e Ke et al. (2017).
+- **Não feito:** sensibilidade do GBM ao ano de corte, IC próprio do R² do GBM e reescrita do resumo, que segue sem mencionar o GBM por causa do limite de palavras.
+
 ## Referências sugeridas pelos revisores
 
 R2 e R3 sugeriram Portaria SAS/MS 221/2008, Purdy et al. (2009), Caminal et al. (2004), Busby et al. (2015), Castro et al. (2019, Lancet), Rajkomar et al. (2018) e TIC Saúde (CETIC.br). Os próprios revisores marcaram todas como "a verificar". A Portaria 221/2008 foi conferida e incluída no REV-7; as demais não foram conferidas nem incluídas.
