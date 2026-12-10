@@ -189,6 +189,17 @@ Análise com `src/analysis/rev8.py`; resultados em `results/analyses/rev8.json` 
   - Novas referências, verificadas: Friedman (2001) e Ke et al. (2017).
 - **Não feito:** sensibilidade do GBM ao ano de corte, IC próprio do R² do GBM e reescrita do resumo, que segue sem mencionar o GBM por causa do limite de palavras.
 
+## Situação de REV-9 (10/12/2026)
+
+REV-9 pedia só texto. Entrou uma nova subseção na discussão, "Deployment Unit and Governance" (em português, "Unidade de Implantação e Governança"), sem números novos nem referências novas.
+
+- **Unidade de implantação:** o ranking escolhe municípios, mas o programa inscreve pacientes. A elegibilidade seguiria critérios clínicos como os do TIM-HF2 (hospitalização por insuficiência cardíaca no ano anterior). O texto declara que o número de elegíveis, o custo por paciente e a conectividade não foram medidos, e que as internações evitadas indicam onde atuar, sem ser estimativa de custo-efetividade.
+- **Governança:**
+  - Manipulação do indicador: três salvaguardas (marcações de auditoria, razão de óbitos e médias de vários anos).
+  - Retroalimentação: manter os municípios cobertos até a avaliação, registrar a exposição ao programa e avaliar contra municípios não cobertos, por implantação escalonada.
+- **Nomes na tabela dos dez maiores:** a escolha de mantê-los foi justificada pela transparência e pela reprodutibilidade, com a situação de auditoria ao lado. O texto recomenda verificar as listas operacionais com os municípios e considerar listas anonimizadas em relatórios públicos. A nota da tabela agora diz que uma razão alta não é julgamento da gestão local.
+- **Decisão do autor:** se preferir anonimizar a tabela, basta trocar os nomes por códigos; o texto já prevê essa alternativa.
+
 ## Referências sugeridas pelos revisores
 
 R2 e R3 sugeriram Portaria SAS/MS 221/2008, Purdy et al. (2009), Caminal et al. (2004), Busby et al. (2015), Castro et al. (2019, Lancet), Rajkomar et al. (2018) e TIC Saúde (CETIC.br). Os próprios revisores marcaram todas como "a verificar". A Portaria 221/2008 foi conferida e incluída no REV-7; as demais não foram conferidas nem incluídas.
