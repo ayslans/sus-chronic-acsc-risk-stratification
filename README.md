@@ -1,4 +1,30 @@
-# Estratificação Municipal de Risco das Condições Crônicas Sensíveis à Atenção Primária no Brasil: Estrutura Espacial, Predição e Direcionamento do Cuidado Digital
+<div align="center">
+
+# Estratificação Municipal de Risco das Condições Crônicas Sensíveis à Atenção Primária no Brasil
+
+**Estrutura espacial, predição e direcionamento do cuidado digital no SUS, com dados públicos dos 5.570 municípios entre 2015 e 2023.**
+
+![Python](https://img.shields.io/badge/Python-3.11_a_3.13-3776AB?logo=python&logoColor=white)
+![Dados](https://img.shields.io/badge/Dados-DATASUS%2C_IBGE_e_ANS-2E7D32)
+![Licença](https://img.shields.io/badge/Licen%C3%A7a-MIT-green)
+
+</div>
+
+---
+
+## Sumário
+
+- [Visão geral](#visão-geral)
+- [Metodologia](#metodologia)
+- [Resultados](#resultados)
+- [Interpretabilidade](#interpretabilidade)
+- [Como executar](#como-executar)
+- [Dados](#dados)
+- [Artigo](#artigo)
+- [Fluxo de contribuição](#fluxo-de-contribuição)
+- [Licença](#licença)
+
+---
 
 ## Visão geral
 
@@ -49,7 +75,7 @@ A razão atual e a taxa bruta de internação são fortemente correlacionadas (r
 
 ## Como executar
 
-```
+```bash
 git clone https://github.com/ayslans/sus-chronic-acsc-risk-stratification.git
 cd sus-chronic-acsc-risk-stratification
 pip install -r requirements.txt
@@ -84,6 +110,13 @@ Manuscrito no formato IEEE Access, em revisão, com versões em inglês e em por
 
 *Municipal Risk Stratification of Chronic Ambulatory Care-Sensitive Conditions in Brazil: Spatial Structure, Prediction and Targeting of Digital Care.*
 
+## Fluxo de contribuição
+
+1. Crie uma branch a partir de `main`.
+2. Abra um pull request com o que mudou, por quê e como foi verificado.
+
+O Dependabot propõe atualizações semanais de pacotes e actions. O PR-Agent comenta a revisão nos pull requests quando o secret `OPENAI_KEY` está cadastrado; quem tem acesso ao repositório pode pedir outra com o comentário `/review`.
+
 ## Licença
 
-MIT License
+Distribuído sob a [licença MIT](LICENSE).
